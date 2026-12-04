@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan SAS Matematika Kelas 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, clear, like a good workbook for a 10-year-old — never babyish.
+   IDEA: a school exercise book with coloured tabs, one tab per tipe (A–D).
+   PICTURE: the working quiz itself; a big score ring in the header band.
+   COLOUR and TYPE: deep school blue + sunny yellow + coral accent; Baloo 2 headings, Nunito body.
+   LAYOUT: blue header band with tabs, then one calm column of question cards grouped by bentuk soal. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7ff,#0f1630);--card:light-dark(#ffffff,#18224a);--ink:light-dark(#152045,#e9eeff);--mute:light-dark(#5a6489,#a7b1d8);
+--blue:light-dark(#1f3fa8,#2a4bc4);--sun:#ffc93c;--coral:light-dark(#e2483b,#ff7a6c);--ok:light-dark(#178a55,#4fd39a);
+--line:light-dark(#dbe2f5,#2b3766);--soft:light-dark(#eef2ff,#212c5c);--en:light-dark(#6b7496,#9aa5cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.en{display:block;font-style:italic;font-size:14.5px;color:var(--en);line-height:1.45;margin-top:2px}
+body.noen .en{display:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+.topin{max-width:900px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.brand{font-size:14px;opacity:.85;font-weight:700}
+.top h1{font-size:clamp(30px,5vw,46px);margin:4px 0 6px;font-weight:800}
+.top p{margin:0;opacity:.9;font-size:16px;max-width:52ch}
+.ring{width:128px;height:128px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 34px/1 "Baloo 2",sans-serif}
+.ring small{display:block;font:700 12px/1.2 Nunito,sans-serif;opacity:.85}
+.tabs{max-width:900px;margin:22px auto 0;display:flex;gap:6px;overflow-x:auto}
+.tab{flex:1 0 auto;min-height:52px;border:0;border-radius:14px 14px 0 0;padding:8px 18px;background:rgba(255,255,255,.14);color:#fff;font:800 19px "Baloo 2",sans-serif}
+.tab span{display:block;font:600 12px Nunito,sans-serif;opacity:.85}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab[aria-selected=true] span{color:var(--mute)}
+@media(max-width:600px){.topin{grid-template-columns:1fr}.ring{width:104px;height:104px;justify-self:start}.ring b{font-size:28px}}
+</style>
+<header class="top">
+  <div class="topin">
+    <div>
+      <div class="brand">Math Tutoring by Deni · Kurikulum Merdeka · Kelas IV</div>
+      <h1>Latihan SAS Ganjil Matematika</h1>
+      <p>4 tipe × 25 soal = 100 soal, mengikuti kisi-kisi SAS Ganjil 2026/2027. Jawab, lalu tekan <b>Periksa</b>.
+        <span class="en" style="color:#cfd8ff">4 types × 25 questions = 100 questions, following the 2026/2027 odd-semester test blueprint. Answer, then press Check.</span></p>
+    </div>
+    <div class="ring" aria-live="polite">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#ffc93c" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .5s"/></svg>
+      <b><span><span id="nilai">0</span><small id="nilaiSub">Nilai · 0/25 diperiksa</small></span></b>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.barin{max-width:900px;margin:auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;font-weight:800;font-size:15px}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#1a1a1a}
+.btn.pri:hover{filter:brightness(1.05)}
+.jump{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.jump a{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--soft)}
+.jump a.ok{background:var(--ok);color:#fff}.jump a.no{background:var(--coral);color:#fff}
+@media(max-width:700px){.jump{display:none}}
+</style>
+<div class="bar"><div class="barin">
+  <button class="btn pri" id="checkAll">Periksa semua</button>
+  <button class="btn" id="reset">Ulangi tipe ini</button>
+  <button class="btn" id="enT" aria-pressed="true">Terjemahan English: tampil</button>
+  <nav class="jump" id="jump" aria-label="Lompat ke soal"></nav>
+</div></div>
+
+<style>
+main{max-width:900px;margin:auto;padding:20px max(5vw,16px) 60px}
+.sec{margin:34px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:28px}.sec span{color:var(--mute);font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px clamp(14px,3vw,26px);margin:14px 0;scroll-margin-top:80px}
+.q.ok{border-color:var(--ok);box-shadow:inset 5px 0 0 var(--ok)}.q.no{border-color:var(--coral);box-shadow:inset 5px 0 0 var(--coral)}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:8px}
+.num{font:800 20px "Baloo 2",sans-serif;color:var(--ink);background:var(--sun);color:#1a1a1a;border-radius:10px;min-width:40px;height:36px;display:grid;place-items:center;padding:0 8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-weight:700}
+.ind{flex-basis:100%;font-size:13px}
+.qt{font-weight:600;margin:4px 0 10px}
+.cards{display:flex;gap:8px;margin:8px 0}
+.cards i{font:800 26px "Baloo 2";font-style:normal;width:46px;height:56px;border-radius:10px;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0 12px;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+th{background:var(--soft);font-weight:800}th .en{font-size:12.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.opt .L{font-weight:800;min-width:1.4em}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.wrong{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.bs{display:grid;gap:8px}
+.bsr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.bsr.right{border-color:var(--ok)}.bsr.wrong{border-color:var(--coral)}
+.seg{display:flex;gap:6px}
+.seg button{min-width:72px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.inp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.inp input[type=text]{font:700 18px Nunito;width:9em;min-height:46px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.inp.right input{border-color:var(--ok)}.inp.wrong input{border-color:var(--coral)}
+.inp label{font-weight:700}
+textarea{width:100%;min-height:90px;font:16px Nunito;padding:10px;border-radius:10px;border:2px dashed var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.act{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fb{font-weight:800}.fb.ok{color:var(--ok)}.fb.no{color:var(--coral)}
+.ex{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 16px;display:none}
+.ex.show{display:block}
+.ex h3{font-size:18px;margin-bottom:4px}
+.ex ol{margin:6px 0 0;padding-left:1.3em}.ex li{margin:4px 0}
+.done{text-align:center;margin-top:40px;color:var(--mute);font-size:15px}
+@media(max-width:600px){.bsr{grid-template-columns:1fr}.seg button{flex:1}table{font-size:14px}th,td{padding:5px 8px}}
+</style>
+<main id="main" aria-live="off"></main>
+<p class="done">Soal disusun berdasarkan kisi-kisi SAS Ganjil Kelas IV · Math Tutoring by Deni</p>
+
+<script>
+{
+//BUILD-START
+const T=(id,en)=>({id,en});
+const F=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const SI=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+function wID(n){if(n<12)return SI[n];if(n<20)return wID(n-10)+' belas';if(n<100)return wID(Math.floor(n/10))+' puluh'+(n%10?' '+wID(n%10):'');if(n<200)return 'seratus'+(n-100?' '+wID(n-100):'');if(n<1000)return wID(Math.floor(n/100))+' ratus'+(n%100?' '+wID(n%100):'');if(n<2000)return 'seribu'+(n-1000?' '+wID(n-1000):'');return wID(Math.floor(n/1000))+' ribu'+(n%1000?' '+wID(n%1000):'')}
+const EO=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],ET=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function wEN(n){if(n<20)return EO[n];if(n<100)return ET[Math.floor(n/10)]+(n%10?'-'+EO[n%10]:'');if(n<1000)return EO[Math.floor(n/100)]+' hundred'+(n%100?' '+wEN(n%100):'');return wEN(Math.floor(n/1000))+' thousand'+(n%1000?' '+wEN(n%1000):'')}
+const MID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function place(correct,ds,k){const o=ds.slice();o.splice(k,0,correct);return{opts:o,ans:k}}
+const expand=n=>{const d=String(n).split('').map(Number),L=d.length;return d.map((x,i)=>x*10**(L-1-i)).filter(x=>x)};
+const digitVal=(n,d)=>{const s=String(n),i=s.indexOf(String(d));return d*10**(s.length-1-i)};
+const mult=(k,a,b)=>{const r=[];for(let x=a+1;x<b;x++)if(x%k===0)r.push(x);return r};
+const factors=n=>{const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r};
+const PLV=[T('ribuan','thousands'),T('ratusan','hundreds'),T('puluhan','tens'),T('satuan','ones')];
+
+const items=[
+// 1
+v=>{const d=[[4,7,0,2],[3,8,1,5],[6,0,9,4],[2,9,5,8]][v];const desc=d.slice().sort((a,b)=>b-a);const asc=d.slice().sort((a,b)=>a-b);if(asc[0]===0){const i=asc.findIndex(x=>x>0);asc.unshift(asc.splice(i,1)[0])}
+ const N=a=>+a.join('');const s=(a,i,j)=>{a=a.slice();[a[i],a[j]]=[a[j],a[i]];return a};
+ const P=place(N(desc),[N(asc),N(s(desc,1,2)),N(s(desc,2,3))],(v+1)%4);
+ return{type:'pg',lvl:'C2',ind:'Menyusun angka menjadi bilangan terbesar.',cards:d,
+ q:T('Dari empat kartu angka di atas akan disusun sebuah bilangan empat angka. Setiap kartu hanya boleh dipakai satu kali. Bilangan terbesar yang dapat disusun adalah ....','Four number cards above are used to make a four-digit number. Each card may be used only once. The greatest number that can be made is ....'),
+ opts:P.opts.map(F),ans:P.ans,
+ ex:[T(`Agar bilangan terbesar, angka paling besar diletakkan di tempat ribuan, lalu ratusan, puluhan, dan satuan.`,`To get the greatest number, put the largest digit in the thousands place, then hundreds, tens and ones.`),
+ T(`Urutan angka dari terbesar: ${desc.join(' > ')}.`,`Digits from greatest: ${desc.join(' > ')}.`),T(`Jadi bilangan terbesar adalah ${F(N(desc))}.`,`So the greatest number is ${F(N(desc))}.`)]}},
+// 2
+v=>{const D=[{n:['Dina','Raka','Sinta','Bima'],x:[6452,6524,6425,6542],most:1},{n:['Lala','Tono','Rudi','Maya'],x:[8307,8370,8073,8703],most:0},{n:['Ayu','Doni','Fikri','Nadia'],x:[5968,5986,5896,5869],most:1},{n:['Putri','Gilang','Salsa','Yoga'],x:[7215,7152,7251,7125],most:0}][v];
+ const idx=D.x.map((x,i)=>i).sort((a,b)=>D.x[b]-D.x[a]);const a=D.most?idx[0]:idx[3];
+ return{type:'pg',lvl:'C2',ind:'Disajikan tabel jumlah langkah, membandingkan bilangan.',
+ tbl:{h:[T('Nama','Name'),T('Jumlah langkah dalam sehari','Steps in one day')],r:D.n.map((n,i)=>[n,F(D.x[i])])},
+ q:D.most?T('Tabel di atas menunjukkan jumlah langkah empat anak dalam satu hari. Anak yang berjalan dengan langkah <b>paling banyak</b> adalah ....','The table shows the number of steps four children walked in one day. The child who walked the <b>most</b> steps is ....'):T('Tabel di atas menunjukkan jumlah langkah empat anak dalam satu hari. Anak yang berjalan dengan langkah <b>paling sedikit</b> adalah ....','The table shows the number of steps four children walked in one day. The child who walked the <b>fewest</b> steps is ....'),
+ opts:D.n,ans:a,
+ ex:[T('Semua bilangan memiliki angka ribuan yang sama, jadi bandingkan angka ratusan, lalu puluhan.','All numbers have the same thousands digit, so compare the hundreds digit, then the tens.'),
+ T(`Urutan dari terbesar: ${idx.map(i=>D.n[i]+' ('+F(D.x[i])+')').join(' > ')}.`,`Order from greatest: ${idx.map(i=>D.n[i]+' ('+F(D.x[i])+')').join(' > ')}.`),
+ T(`Jadi jawabannya ${D.n[a]}.`,`So the answer is ${D.n[a]}.`)]}},
+// 3
+v=>{const D=[{x:5039,c:[T('Angka ribuannya 5.','The thousands digit is 5.'),T('Angka ratusannya 0.','The hundreds digit is 0.'),T('Angka puluhannya 2 kurang dari angka ribuan.','The tens digit is 2 less than the thousands digit.'),T('Angka satuannya 9.','The ones digit is 9.')],d:[5093,5309,5390]},
+ {x:7481,c:[T('Angka ribuannya 7.','The thousands digit is 7.'),T('Angka ratusannya 4.','The hundreds digit is 4.'),T('Angka puluhannya 1 lebih dari angka ribuan.','The tens digit is 1 more than the thousands digit.'),T('Angka satuannya 1.','The ones digit is 1.')],d:[7418,7841,4781]},
+ {x:3602,c:[T('Angka ribuannya 3.','The thousands digit is 3.'),T('Angka ratusannya dua kali angka ribuan.','The hundreds digit is twice the thousands digit.'),T('Angka puluhannya 0.','The tens digit is 0.'),T('Angka satuannya 2.','The ones digit is 2.')],d:[3620,3062,6302]},
+ {x:9257,c:[T('Angka ribuannya angka terbesar (satu angka).','The thousands digit is the greatest single digit.'),T('Angka ratusannya 2.','The hundreds digit is 2.'),T('Angka puluhannya 5.','The tens digit is 5.'),T('Angka satuannya 2 lebih dari angka puluhan.','The ones digit is 2 more than the tens digit.')],d:[9275,9527,2957]}][v];
+ const P=place(D.x,D.d,(v+2)%4);const dg=String(D.x).split('');
+ return{type:'pg',lvl:'C2',ind:'Disajikan ciri-ciri bilangan, menentukan bilangan yang sesuai.',list:D.c,
+ q:T('Sebuah bilangan empat angka memiliki ciri-ciri seperti di atas. Bilangan tersebut adalah ....','A four-digit number has the clues above. The number is ....'),
+ opts:P.opts.map(F),ans:P.ans,
+ ex:[T(`Isi setiap tempat: ribuan = ${dg[0]}, ratusan = ${dg[1]}, puluhan = ${dg[2]}, satuan = ${dg[3]}.`,`Fill each place: thousands = ${dg[0]}, hundreds = ${dg[1]}, tens = ${dg[2]}, ones = ${dg[3]}.`),T(`Jadi bilangannya ${F(D.x)}.`,`So the number is ${F(D.x)}.`)]}},
+// 4
+v=>{const D=[{p:T('kebun binatang','the zoo'),m:[0,1,2,3],x:[4375,4735,4537,4357]},{p:T('perpustakaan kota','the city library'),m:[4,5,6,7],x:[3096,3906,3609,3069]},{p:T('taman bermain','the playground park'),m:[8,9,10,11],x:[6218,6281,6128,6812]},{p:T('museum','the museum'),m:[8,9,10,11],x:[2940,2409,2904,2490]}][v];
+ const nI=D.m.map(i=>MID[i]),nE=D.m.map(i=>MEN[i]);const idx=[0,1,2,3].sort((a,b)=>D.x[b]-D.x[a]);
+ const mk=o=>T(o.map(i=>nI[i]).join(', '),o.map(i=>nE[i]).join(', '));const sw=(a,i,j)=>{a=a.slice();[a[i],a[j]]=[a[j],a[i]];return a};
+ const P=place(mk(idx),[mk(idx.slice().reverse()),mk(sw(idx,0,1)),mk(sw(idx,2,3))],(v+3)%4);
+ return{type:'pg',lvl:'C3',ind:'Disajikan data pengunjung, mengurutkan bilangan dari terbesar ke terkecil.',
+ tbl:{h:[T('Bulan','Month'),T('Banyak pengunjung','Number of visitors')],r:D.m.map((m,i)=>[T(MID[m],MEN[m]),F(D.x[i])])},
+ q:T(`Tabel di atas adalah data pengunjung ${D.p.id} selama empat bulan. Urutan bulan dari pengunjung <b>terbanyak ke paling sedikit</b> adalah ....`,`The table shows the number of visitors to ${D.p.en} over four months. The months in order from the <b>most to the fewest</b> visitors are ....`),
+ opts:P.opts,ans:P.ans,
+ ex:[T('Bandingkan nilai tempat dari kiri: ribuan sama, jadi lihat ratusan, lalu puluhan.','Compare place values from the left: the thousands are equal, so look at the hundreds, then the tens.'),
+ T(`${idx.map(i=>F(D.x[i])).join(' > ')}`,`${idx.map(i=>F(D.x[i])).join(' > ')}`),T(`Urutannya: ${mk(idx).id}.`,`The order: ${mk(idx).en}.`)]}},
+// 5
+v=>{const D=[{x:6358,d:['6.000 + 3.000 + 500 + 8','600 + 300 + 50 + 8','6.000 + 300 + 5 + 80']},{x:8047,d:['8.000 + 400 + 7','800 + 40 + 7','8.000 + 4 + 70']},{x:9604,d:['9.000 + 60 + 4','9.000 + 600 + 40','900 + 600 + 4']},{x:4730,d:['4.000 + 700 + 3','400 + 700 + 30','4.000 + 70 + 300']}][v];
+ const c=expand(D.x).map(F).join(' + ');const P=place(c,D.d,v%4);const dg=String(D.x).split('');
+ return{type:'pg',lvl:'C2',ind:'Menentukan nilai tempat dalam bentuk panjang bilangan.',
+ q:T(`Bentuk panjang dari bilangan ${F(D.x)} adalah ....`,`The expanded form of ${F(D.x)} is ....`),opts:P.opts,ans:P.ans,
+ ex:[T(dg.map((d,i)=>`${d} ${PLV[i].id} = ${F(d*10**(3-i))}`).join('; ')+'.',dg.map((d,i)=>`${d} ${PLV[i].en} = ${F(d*10**(3-i))}`).join('; ')+'.'),T(`Angka 0 bernilai 0, jadi tidak perlu ditulis. Bentuk panjangnya ${c}.`,`A digit 0 has value 0, so it is not written. The expanded form is ${c}.`)]}},
+// 6
+v=>{const D=[{c:T('Perpustakaan sekolah menerima sumbangan {a} buku cerita, {b} buku pelajaran, dan {c} komik. Banyak seluruh buku yang diterima adalah ....','The school library receives {a} storybooks, {b} textbooks and {c} comics. The total number of books received is ....'),x:[245,318,176],u:T('buku','books')},
+ {c:T('Pak Rahmat memanen {a} jeruk, {b} apel, dan {c} mangga. Banyak seluruh buah yang dipanen adalah ....','Mr Rahmat harvests {a} oranges, {b} apples and {c} mangoes. The total number of fruits harvested is ....'),x:[286,347,159],u:T('buah','fruits')},
+ {c:T('Tiket pentas seni yang terjual hari Jumat {a} lembar, Sabtu {b} lembar, dan Minggu {c} lembar. Banyak tiket yang terjual seluruhnya adalah ....','Art show tickets sold: {a} on Friday, {b} on Saturday and {c} on Sunday. The total number of tickets sold is ....'),x:[198,365,287],u:T('lembar','tickets')},
+ {c:T('Kelas 4A mengumpulkan {a} botol plastik, kelas 4B {b} botol, dan kelas 4C {c} botol. Banyak botol yang terkumpul adalah ....','Class 4A collects {a} plastic bottles, class 4B {b} bottles and class 4C {c} bottles. The number of bottles collected is ....'),x:[214,196,255],u:T('botol','bottles')}][v];
+ const s=D.x[0]+D.x[1]+D.x[2];const f=t=>t.replace('{a}',D.x[0]).replace('{b}',D.x[1]).replace('{c}',D.x[2]);const P=place(s,[s-100,s+10,s+100],(v+2)%4);
+ return{type:'pg',lvl:'C3',ind:'Disajikan masalah kontekstual, menjumlahkan tiga bilangan.',q:T(f(D.c.id),f(D.c.en)),opts:P.opts.map(x=>F(x)+' '+D.u.id),optsEn:P.opts.map(x=>F(x)+' '+D.u.en),ans:P.ans,
+ ex:[T(`${D.x[0]} + ${D.x[1]} = ${D.x[0]+D.x[1]}`,`${D.x[0]} + ${D.x[1]} = ${D.x[0]+D.x[1]}`),T(`${D.x[0]+D.x[1]} + ${D.x[2]} = ${s}`,`${D.x[0]+D.x[1]} + ${D.x[2]} = ${s}`),T(`Jadi seluruhnya ${s} ${D.u.id}.`,`So the total is ${s} ${D.u.en}.`)]}},
+// 7
+v=>{const D=[{t:T('Kelurahan menyiapkan {N} paket sembako. Hari pertama dibagikan {a} paket dan hari kedua {b} paket. Sisa paket sembako adalah ....','The village office prepares {N} food parcels. {a} parcels are given out on day one and {b} on day two. The number of parcels left is ....'),N:850,a:325,b:278,u:T('paket','parcels')},
+ {t:T('Sebuah toko memiliki {N} buku tulis. Pada bulan Juli terjual {a} buku dan bulan Agustus {b} buku. Sisa buku tulis di toko adalah ....','A shop has {N} exercise books. {a} are sold in July and {b} in August. The number of exercise books left is ....'),N:920,a:356,b:287,u:T('buku','books')},
+ {t:T('Panitia menyiapkan {N} paket makanan. Paket dibagikan kepada {a} peserta pagi dan {b} peserta siang. Sisa paket makanan adalah ....','The committee prepares {N} meal packs. They are given to {a} morning participants and {b} afternoon participants. The number of meal packs left is ....'),N:700,a:248,b:195,u:T('paket','packs')},
+ {t:T('Puskesmas memiliki {N} masker. Sebanyak {a} masker dibagikan ke SD Melati dan {b} masker ke SD Mawar. Sisa masker adalah ....','The health centre has {N} masks. {a} masks go to Melati Primary and {b} masks to Mawar Primary. The number of masks left is ....'),N:1000,a:435,b:389,u:T('masker','masks')}][v];
+ const s=D.N-D.a-D.b;const f=t=>t.replace('{N}',F(D.N)).replace('{a}',D.a).replace('{b}',D.b);const P=place(s,[D.N-D.a,s+10,s-100],(v+3)%4);
+ return{type:'pg',lvl:'C3',ind:'Disajikan cerita pembagian paket, menentukan sisa bilangan.',q:T(f(D.t.id),f(D.t.en)),opts:P.opts.map(x=>F(x)+' '+D.u.id),optsEn:P.opts.map(x=>F(x)+' '+D.u.en),ans:P.ans,
+ ex:[T(`Banyak yang dibagikan: ${D.a} + ${D.b} = ${D.a+D.b}.`,`Given out: ${D.a} + ${D.b} = ${D.a+D.b}.`),T(`Sisa: ${F(D.N)} − ${D.a+D.b} = ${s}.`,`Left: ${F(D.N)} − ${D.a+D.b} = ${s}.`)]}},
+// 8
+v=>{const D=[{a:735,r:368,form:1},{b:245,r:512,form:0},{a:900,r:457,form:1},{b:386,r:427,form:0}][v];
+ let q,ans,wrong,ex;
+ if(D.form){ans=D.a-D.r;wrong=D.a+D.r;q=`${D.a} − ▢ = ${D.r}`;ex=[T(`Bilangan yang dikurangkan = ${D.a} − ${D.r} = ${ans}.`,`The number subtracted = ${D.a} − ${D.r} = ${ans}.`),T(`Cek: ${D.a} − ${ans} = ${D.r}. ✓`,`Check: ${D.a} − ${ans} = ${D.r}. ✓`)]}
+ else{ans=D.r+D.b;wrong=D.r-D.b;q=`▢ − ${D.b} = ${D.r}`;ex=[T(`Bilangan awal = hasil + pengurang = ${D.r} + ${D.b} = ${ans}.`,`Starting number = result + amount subtracted = ${D.r} + ${D.b} = ${ans}.`),T(`Cek: ${ans} − ${D.b} = ${D.r}. ✓`,`Check: ${ans} − ${D.b} = ${D.r}. ✓`)]}
+ const P=place(ans,[F(wrong)===F(ans)?ans+20:wrong,ans+10,ans-10],(v+1)%4);
+ return{type:'pg',lvl:'C3',ind:'Menentukan bilangan yang belum diketahui pada operasi pengurangan.',big:q,q:T('Bilangan yang tepat untuk mengisi kotak ▢ adalah ....','The number that goes in the box ▢ is ....'),opts:P.opts.map(F),ans:P.ans,ex}},
+// 9
+v=>{const D=[[625,'+',248,'−',379],[812,'−',465,'+',137],[540,'+',296,'−',418],[903,'−',357,'−',228]][v];
+ const op=(a,o,b)=>o==='+'?a+b:a-b;const m=op(D[0],D[1],D[2]);const s=op(m,D[3],D[4]);const P=place(s,[s+100,s-10,s+20],(v+2)%4);
+ return{type:'pg',lvl:'C3',ind:'Menyelesaikan operasi hitung bilangan.',big:`${D[0]} ${D[1]} ${D[2]} ${D[3]} ${D[4]} = ....`,q:T('Hasil dari operasi hitung di atas adalah ....','The result of the calculation above is ....'),opts:P.opts.map(F),ans:P.ans,
+ ex:[T('Penjumlahan dan pengurangan dikerjakan berurutan dari kiri.','Addition and subtraction are worked from left to right.'),T(`${D[0]} ${D[1]} ${D[2]} = ${m}`,`${D[0]} ${D[1]} ${D[2]} = ${m}`),T(`${m} ${D[3]} ${D[4]} = ${s}`,`${m} ${D[3]} ${D[4]} = ${s}`)]}},
+// 10
+v=>{const D=[{e:'6 × 8 = 8 × 6',a:0},{e:'(2 × 5) × 7 = 2 × (5 × 7)',a:1},{e:'4 × (10 + 3) = (4 × 10) + (4 × 3)',a:2},{e:'9 × 1 = 9',a:3}][v];
+ const O=[T('Komutatif (pertukaran)','Commutative'),T('Asosiatif (pengelompokan)','Associative'),T('Distributif (penyebaran)','Distributive'),T('Identitas (perkalian dengan 1)','Identity (multiplying by 1)')];
+ const E=[T('Urutan bilangan yang dikalikan ditukar, hasilnya tetap sama: sifat komutatif.','The order of the factors is swapped and the product stays the same: commutative property.'),T('Pengelompokan (tanda kurung) dipindah, hasilnya tetap sama: sifat asosiatif.','The grouping (brackets) changes and the product stays the same: associative property.'),T('Perkalian disebar ke setiap suku penjumlahan: sifat distributif.','The multiplication is spread over each term of the sum: distributive property.'),T('Bilangan dikali 1 hasilnya bilangan itu sendiri: sifat identitas.','A number times 1 equals itself: identity property.')];
+ return{type:'pg',lvl:'C2',ind:'Mengidentifikasi sifat operasi hitung pada perkalian.',big:D.e,q:T('Pernyataan di atas menunjukkan sifat perkalian ....','The statement above shows the ____ property of multiplication.'),opts:O,ans:D.a,ex:[E[D.a]]}},
+// 11
+v=>{const D=[{t:T('Ibu membeli 4 lusin gelas. Saat dibawa pulang, 7 gelas pecah. Banyak gelas yang masih utuh adalah ....','Mum buys 4 dozen glasses. On the way home, 7 glasses break. The number of glasses still whole is ....'),a:41,d:[48,55,34],ex:[T('1 lusin = 12 buah, jadi 4 lusin = 4 × 12 = 48 gelas.','1 dozen = 12, so 4 dozen = 4 × 12 = 48 glasses.'),T('48 − 7 = 41 gelas.','48 − 7 = 41 glasses.')]},
+ {t:T('Toko alat tulis memiliki 6 lusin pensil. Hari ini terjual 25 pensil. Sisa pensil adalah ....','A stationery shop has 6 dozen pencils. 25 pencils are sold today. The number of pencils left is ....'),a:47,d:[72,97,37],ex:[T('6 lusin = 6 × 12 = 72 pensil.','6 dozen = 6 × 12 = 72 pencils.'),T('72 − 25 = 47 pensil.','72 − 25 = 47 pencils.')]},
+ {t:T('Bu Guru membeli 5 lusin buku tulis untuk dibagikan sama banyak kepada 6 kelompok. Setiap kelompok mendapat ....','The teacher buys 5 dozen exercise books to share equally among 6 groups. Each group gets ....'),a:10,d:[12,5,60],ex:[T('5 lusin = 5 × 12 = 60 buku.','5 dozen = 5 × 12 = 60 books.'),T('60 : 6 = 10 buku untuk setiap kelompok.','60 ÷ 6 = 10 books per group.')]},
+ {t:T('Kak Rina membeli 2 lusin telur, lalu membeli lagi 18 butir telur. Banyak telur Kak Rina sekarang adalah ....','Rina buys 2 dozen eggs, then buys 18 more eggs. The number of eggs she has now is ....'),a:42,d:[20,38,30],ex:[T('2 lusin = 2 × 12 = 24 butir.','2 dozen = 2 × 12 = 24 eggs.'),T('24 + 18 = 42 butir.','24 + 18 = 42 eggs.')]}][v];
+ const P=place(D.a,D.d,(v+3)%4);return{type:'pg',lvl:'C3',ind:'Disajikan konteks lusin, menghitung hasil operasi hitung bilangan.',q:D.t,opts:P.opts.map(String),ans:P.ans,ex:D.ex}},
+// 12
+v=>{const D=[[6,20,50],[7,30,60],[8,40,80],[9,10,50]][v];const [k,a,b]=D;const c=mult(k,a,b);const nx=c.slice(1).concat(c[c.length-1]+k);
+ const P=place(c.join(', '),[mult(k+1,a,b).join(', '),nx.join(', '),mult(k-1,a,b).join(', ')],(v+1)%4);
+ return{type:'pg',lvl:'C2',ind:'Menentukan kelipatan bilangan pada rentang tertentu.',q:T(`Kelipatan ${k} yang terletak di antara ${a} dan ${b} adalah ....`,`The multiples of ${k} between ${a} and ${b} are ....`),opts:P.opts,ans:P.ans,
+ ex:[T(`Kelipatan ${k}: ${[1,2,3,4,5,6,7,8,9,10].map(i=>i*k).join(', ')}, ...`,`Multiples of ${k}: ${[1,2,3,4,5,6,7,8,9,10].map(i=>i*k).join(', ')}, ...`),T(`Yang lebih dari ${a} dan kurang dari ${b}: ${c.join(', ')}.`,`Those greater than ${a} and less than ${b}: ${c.join(', ')}.`)]}},
+// 13
+v=>{const D=[{t:T('Ibu membuat 96 kue. Kue dimasukkan ke dalam 8 kotak sama banyak. Banyak kue di setiap kotak adalah ....','Mum bakes 96 cakes and puts them equally into 8 boxes. The number of cakes in each box is ....'),N:96,k:8,u:T('kue','cakes')},
+ {t:T('Ada 91 buku yang disusun sama banyak di 7 rak. Banyak buku di setiap rak adalah ....','91 books are arranged equally on 7 shelves. The number of books on each shelf is ....'),N:91,k:7,u:T('buku','books')},
+ {t:T('Dimas memiliki 75 kelereng yang dibagikan sama banyak kepada 5 temannya. Setiap teman mendapat ....','Dimas shares 75 marbles equally among 5 friends. Each friend gets ....'),N:75,k:5,u:T('kelereng','marbles')},
+ {t:T('Sebanyak 64 siswa dibagi menjadi 4 kelompok sama banyak. Banyak siswa dalam setiap kelompok adalah ....','64 students are split into 4 equal groups. The number of students in each group is ....'),N:64,k:4,u:T('siswa','students')}][v];
+ const a=D.N/D.k;const P=place(a,[a-1,a+1,a+3],(v+2)%4);
+ return{type:'pg',lvl:'C3',ind:'Disajikan cerita, menentukan hasil operasi hitung pembagian bilangan.',q:D.t,opts:P.opts.map(x=>x+' '+D.u.id),optsEn:P.opts.map(x=>x+' '+D.u.en),ans:P.ans,
+ ex:[T(`${D.N} : ${D.k} = ${a}`,`${D.N} ÷ ${D.k} = ${a}`),T(`Cek: ${D.k} × ${a} = ${D.N}. ✓`,`Check: ${D.k} × ${a} = ${D.N}. ✓`)]}},
+// 14
+v=>{const D=[{x:[4508,4085,4850,4058],asc:1,k:3},{x:[6372,6723,6237,6732],asc:0,k:2},{x:[9140,9014,9410,9041],asc:1,k:2},{x:[2689,2986,2869,2698],asc:0,k:3}][v];
+ const o=D.x.slice().sort((a,b)=>D.asc?a-b:b-a);const a=o[D.k-1];
+ return{type:'isian',lvl:'C3',ind:'Mengurutkan bilangan.',big:D.x.map(F).join('   ·   '),
+ q:D.asc?T(`Bilangan di atas diurutkan dari yang <b>terkecil</b>. Bilangan pada urutan ke-${D.k} adalah ....`,`The numbers above are ordered from <b>smallest</b>. The number in position ${D.k} is ....`):T(`Bilangan di atas diurutkan dari yang <b>terbesar</b>. Bilangan pada urutan ke-${D.k} adalah ....`,`The numbers above are ordered from <b>greatest</b>. The number in position ${D.k} is ....`),ans:a,
+ ex:[T(`Urutan: ${o.map(F).join(D.asc?' < ':' > ')}.`,`Order: ${o.map(F).join(D.asc?' < ':' > ')}.`),T(`Urutan ke-${D.k} adalah ${F(a)}.`,`Position ${D.k} is ${F(a)}.`)]}},
+// 15
+v=>{const D=[[468,357],[579,264],[386,447],[295,539]][v];const s=D[0]+D[1];
+ return{type:'isian',lvl:'C3',ind:'Menentukan hasil operasi penjumlahan bilangan.',big:`${D[0]} + ${D[1]} = ....`,q:T('Hasil penjumlahan di atas adalah ....','The answer to the addition above is ....'),ans:s,
+ ex:[T(`Satuan: ${D[0]%10} + ${D[1]%10} = ${D[0]%10+D[1]%10}. Puluhan dan ratusan dijumlahkan dengan memperhatikan simpanan.`,`Ones: ${D[0]%10} + ${D[1]%10} = ${D[0]%10+D[1]%10}. Add the tens and hundreds, remembering to carry.`),T(`${D[0]} + ${D[1]} = ${s}.`,`${D[0]} + ${D[1]} = ${s}.`)]}},
+// 16
+v=>{const D=[[902,548],[760,384],[845,569],[603,275]][v];const s=D[0]-D[1];
+ return{type:'isian',lvl:'C3',ind:'Menentukan hasil operasi pengurangan bilangan.',big:`${D[0]} − ${D[1]} = ....`,q:T('Hasil pengurangan di atas adalah ....','The answer to the subtraction above is ....'),ans:s,
+ ex:[T('Kurangkan mulai dari satuan; jika angka atas lebih kecil, pinjam 1 dari tempat di sebelah kirinya.','Subtract starting from the ones; if the top digit is smaller, borrow 1 from the place on its left.'),T(`${D[0]} − ${D[1]} = ${s}. Cek: ${s} + ${D[1]} = ${D[0]}. ✓`,`${D[0]} − ${D[1]} = ${s}. Check: ${s} + ${D[1]} = ${D[0]}. ✓`)]}},
+// 17
+v=>{const [a,b]=[[24,36],[18,30],[20,30],[16,40]][v];const fa=factors(a),fb=factors(b),c=fa.filter(x=>fb.includes(x));const g=c[c.length-1];
+ return{type:'isian',lvl:'C2',ind:'Menentukan faktor persekutuan dari dua bilangan.',q:T(`Faktor persekutuan <b>terbesar</b> dari ${a} dan ${b} adalah ....`,`The <b>greatest</b> common factor of ${a} and ${b} is ....`),ans:g,
+ ex:[T(`Faktor ${a}: ${fa.join(', ')}.`,`Factors of ${a}: ${fa.join(', ')}.`),T(`Faktor ${b}: ${fb.join(', ')}.`,`Factors of ${b}: ${fb.join(', ')}.`),T(`Faktor persekutuan: ${c.join(', ')}. Yang terbesar adalah ${g}.`,`Common factors: ${c.join(', ')}. The greatest is ${g}.`)]}},
+// 18
+v=>{const D=[{e:'7 × 9 = 9 × ▢',a:7},{e:'▢ × 6 = 6 × 8',a:8},{e:'12 × 5 = ▢ × 12',a:5},{e:'4 × ▢ = 9 × 4',a:9}][v];
+ return{type:'isian',lvl:'C3',ind:'Menentukan bilangan yang belum diketahui berdasarkan sifat komutatif perkalian.',big:D.e,q:T('Bilangan yang tepat untuk mengisi kotak ▢ adalah ....','The number that goes in the box ▢ is ....'),ans:D.a,
+ ex:[T('Sifat komutatif: a × b = b × a. Urutan boleh ditukar, bilangannya tetap sama.','Commutative property: a × b = b × a. The order may change, the numbers stay the same.'),T(`Jadi ▢ = ${D.a}.`,`So ▢ = ${D.a}.`)]}},
+// 19
+v=>{const D=[{t:[['Elang',3,1,0],['Harimau',2,1,1],['Banteng',1,1,2],['Rajawali',0,1,3]],s:[['p','Elang',10],['m','Harimau','Banteng'],['d','Harimau','Rajawali',5],['j','Harimau']]},
+ {t:[['Merah',2,1,1],['Biru',3,0,1],['Hijau',1,2,1],['Kuning',0,1,3]],s:[['p','Biru',9],['m','Hijau','Merah'],['d','Biru','Kuning',8],['j','Merah']]},
+ {t:[['Kancil',3,1,0],['Kijang',2,1,1],['Garuda',1,2,1],['Singa',0,0,4]],s:[['p','Kijang',8],['m','Garuda','Singa'],['d','Kancil','Garuda',5],['j','Kancil']]},
+ {t:[['Mawar',3,0,1],['Anggrek',2,2,0],['Melati',1,2,1],['Tulip',0,0,4]],s:[['p','Melati',5],['m','Anggrek','Mawar'],['d','Mawar','Tulip',9],['j','Anggrek']]}][v];
+ const P={};D.t.forEach(r=>P[r[0]]=r[1]*3+r[2]);const top=Object.keys(P).sort((a,b)=>P[b]-P[a])[0];
+ const st=D.s.map(s=>s[0]==='p'?{t:T(`Tim ${s[1]} memperoleh ${s[2]} poin.`,`Team ${s[1]} scores ${s[2]} points.`),v:P[s[1]]===s[2]}:s[0]==='m'?{t:T(`Poin tim ${s[1]} lebih banyak daripada poin tim ${s[2]}.`,`Team ${s[1]} has more points than team ${s[2]}.`),v:P[s[1]]>P[s[2]]}:s[0]==='d'?{t:T(`Selisih poin tim ${s[1]} dan tim ${s[2]} adalah ${s[3]} poin.`,`The difference between team ${s[1]} and team ${s[2]} is ${s[3]} points.`),v:Math.abs(P[s[1]]-P[s[2]])===s[3]}:{t:T(`Tim ${s[1]} menjadi juara (poin tertinggi).`,`Team ${s[1]} is the champion (highest points).`),v:top===s[1]});
+ return{type:'bs',lvl:'C4',ind:'Disajikan tabel hasil turnamen dan aturan poin, menghitung serta membandingkan total poin.',
+ tbl:{h:[T('Tim','Team'),T('Menang','Win'),T('Seri','Draw'),T('Kalah','Loss')],r:D.t.map(r=>[r[0],r[1],r[2],r[3]])},
+ q:T('Tabel di atas adalah hasil turnamen futsal antarkelas. Aturan poin: <b>menang = 3</b>, <b>seri = 1</b>, <b>kalah = 0</b>. Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan.','The table shows the results of an inter-class futsal tournament. Points: <b>win = 3</b>, <b>draw = 1</b>, <b>loss = 0</b>. Mark each statement <b>True</b> or <b>False</b>.'),
+ stm:st.map(s=>s.t),ans:st.map(s=>s.v),
+ ex:[T('Total poin = (menang × 3) + (seri × 1).','Total points = (wins × 3) + (draws × 1).'),...D.t.map(r=>T(`${r[0]}: (${r[1]} × 3) + (${r[2]} × 1) = ${P[r[0]]} poin`,`${r[0]}: (${r[1]} × 3) + (${r[2]} × 1) = ${P[r[0]]} points`))]}},
+// 20
+v=>{const D=[{t:[['Suka',6,10,12],['Maju',8,5,10],['Asri',7,10,14],['Damai',9,5,9]],s:[['t','Asri',70],['k','Maju',5],['m','Suka','Damai'],['k','Damai',5]]},
+ {t:[['Bahagia',5,10,10],['Lestari',8,10,16],['Sejahtera',6,5,10],['Makmur',4,10,8]],s:[['t','Lestari',80],['k','Sejahtera',5],['m','Makmur','Sejahtera'],['a',190]]},
+ {t:[['Mekar',9,10,15],['Indah',7,5,7],['Jaya',8,10,10],['Ceria',6,10,12]],s:[['t','Mekar',90],['k','Jaya',8],['m','Indah','Ceria'],['k','Mekar',9]]},
+ {t:[['Permai',4,10,5],['Sentosa',9,5,9],['Rukun',6,10,10],['Damai',5,5,5]],s:[['t','Sentosa',45],['k','Permai',4],['m','Rukun','Sentosa'],['k','Rukun',6]]}][v];
+ const W={},K={};D.t.forEach(r=>{W[r[0]]=r[1]*r[2];K[r[0]]=W[r[0]]/r[3]});const all=D.t.reduce((s,r)=>s+W[r[0]],0);
+ const st=D.s.map(s=>s[0]==='t'?{t:T(`Desa ${s[1]} menerima ${s[2]} kg beras.`,`${s[1]} village receives ${s[2]} kg of rice.`),v:W[s[1]]===s[2]}:s[0]==='k'?{t:T(`Jika dibagi rata, setiap keluarga di Desa ${s[1]} mendapat ${s[2]} kg beras.`,`Shared equally, each family in ${s[1]} village gets ${s[2]} kg of rice.`),v:K[s[1]]===s[2]}:s[0]==='m'?{t:T(`Desa ${s[1]} menerima beras lebih banyak daripada Desa ${s[2]}.`,`${s[1]} village receives more rice than ${s[2]} village.`),v:W[s[1]]>W[s[2]]}:{t:T(`Berat seluruh beras yang dikirim ke empat desa adalah ${s[1]} kg.`,`The total rice sent to the four villages is ${s[1]} kg.`),v:all===s[1]});
+ return{type:'bs',lvl:'C4',ind:'Disajikan data distribusi beras, mengidentifikasi hasil perkalian dan pembagian bilangan.',
+ tbl:{h:[T('Desa','Village'),T('Banyak karung','Sacks'),T('Berat per karung (kg)','Kg per sack'),T('Banyak keluarga','Families')],r:D.t.map(r=>[r[0],r[1],r[2],r[3]])},
+ q:T('Tabel di atas menunjukkan data pembagian beras bantuan ke empat desa. Beras di setiap desa dibagi rata kepada keluarga di desa itu. Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan.','The table shows aid rice sent to four villages. In each village the rice is shared equally among its families. Mark each statement <b>True</b> or <b>False</b>.'),
+ stm:st.map(s=>s.t),ans:st.map(s=>s.v),
+ ex:[T('Berat beras = banyak karung × berat per karung. Bagian tiap keluarga = berat beras : banyak keluarga.','Rice weight = sacks × kg per sack. Each family\'s share = rice weight ÷ families.'),...D.t.map(r=>T(`${r[0]}: ${r[1]} × ${r[2]} = ${W[r[0]]} kg; ${W[r[0]]} : ${r[3]} = ${K[r[0]]} kg per keluarga`,`${r[0]}: ${r[1]} × ${r[2]} = ${W[r[0]]} kg; ${W[r[0]]} ÷ ${r[3]} = ${K[r[0]]} kg per family`)),T(`Jumlah seluruhnya: ${all} kg.`,`Total: ${all} kg.`)]}},
+// 21
+v=>{const D=[{t:[['Renang','Swimming',3405],['Atletik','Athletics',2076],['Bulu tangkis','Badminton',4520],['Senam','Gymnastics',1938]],s:[['e',0,[3000,400,5]],['r',1,2706],['v',2,5,500],['x','most',0]]},
+ {t:[['Sepak bola','Football',6250],['Voli','Volleyball',5083],['Tenis meja','Table tennis',2917],['Panahan','Archery',1604]],s:[['r',1,5083],['e',3,[1000,600,40]],['v',2,9,90],['x','least',3]]},
+ {t:[['Pencak silat','Pencak silat',4738],['Karate','Karate',3092],['Taekwondo','Taekwondo',4387],['Judo','Judo',2560]],s:[['e',1,[3000,90,2]],['r',3,2506],['v',0,7,700],['x','most',2]]},
+ {t:[['Balap sepeda','Cycling',1475],['Dayung','Rowing',2809],['Catur','Chess',3150],['Panjat tebing','Climbing',1057]],s:[['r',1,2809],['e',2,[3000,100,50]],['v',0,7,7],['x','least',0]]}][v];
+ const X=D.t.map(r=>r[2]);const mo=X.indexOf(Math.max(...X)),le=X.indexOf(Math.min(...X));
+ const st=D.s.map(s=>{const r=D.t[s[1]];
+  if(s[0]==='e')return{t:T(`Bentuk panjang banyak atlet ${r[0]} adalah ${s[2].map(F).join(' + ')}.`,`The expanded form of the number of ${r[1]} athletes is ${s[2].map(F).join(' + ')}.`),v:s[2].reduce((a,b)=>a+b,0)===r[2]};
+  if(s[0]==='r')return{t:T(`Banyak atlet ${r[0]} dibaca "${wID(s[2])}".`,`The number of ${r[1]} athletes is read "${wEN(s[2])}".`),v:s[2]===r[2]};
+  if(s[0]==='v')return{t:T(`Nilai angka ${s[2]} pada banyak atlet ${r[0]} adalah ${F(s[3])}.`,`The value of the digit ${s[2]} in the number of ${r[1]} athletes is ${F(s[3])}.`),v:digitVal(r[2],s[2])===s[3]};
+  const q=D.t[s[2]];return s[1]==='most'?{t:T(`Cabang olahraga dengan atlet paling banyak adalah ${q[0]}.`,`The sport with the most athletes is ${q[1]}.`),v:s[2]===mo}:{t:T(`Cabang olahraga dengan atlet paling sedikit adalah ${q[0]}.`,`The sport with the fewest athletes is ${q[1]}.`),v:s[2]===le}});
+ return{type:'pgk',lvl:'C4',ind:'Disajikan tabel jumlah atlet, mengidentifikasi bilangan dan bentuk panjang.',
+ tbl:{h:[T('Cabang olahraga','Sport'),T('Banyak atlet','Athletes')],r:D.t.map(r=>[T(r[0],r[1]),F(r[2])])},
+ q:T('Tabel di atas menunjukkan banyak atlet peserta pekan olahraga daerah. Pilih <b>semua</b> pernyataan yang benar.','The table shows the number of athletes at a regional sports week. Choose <b>all</b> the correct statements.'),
+ stm:st.map(s=>s.t),ans:st.map(s=>s.v),
+ ex:D.t.map(r=>T(`${r[0]}: ${F(r[2])} = ${expand(r[2]).map(F).join(' + ')}, dibaca "${wID(r[2])}".`,`${r[1]}: ${F(r[2])} = ${expand(r[2]).map(F).join(' + ')}, read "${wEN(r[2])}".`)).concat([T(`Paling banyak: ${D.t[mo][0]}; paling sedikit: ${D.t[le][0]}.`,`Most: ${D.t[mo][1]}; fewest: ${D.t[le][1]}.`)])}},
+// 22
+v=>{const D=[{t:[['Buku tulis','Exercise books',450,286],['Pensil','Pencils',380,195],['Penghapus','Erasers',240,158],['Penggaris','Rulers',175,96]],s:[['s',0,164],['a',1,2,620],['j',2,1],['l',2]]},
+ {t:[['Pulpen','Pens',520,347],['Spidol','Markers',260,185],['Map','Folders',315,128],['Lem','Glue',140,97]],s:[['s',2,187],['j',1,2],['a',0,3,650],['h',0]]},
+ {t:[['Krayon','Crayons',290,174],['Buku gambar','Sketchbooks',410,265],['Rautan','Sharpeners',330,219],['Cat air','Watercolours',185,88]],s:[['s',2,121],['a',0,3,475],['j',1,2],['l',3]]},
+ {t:[['Kertas lipat','Origami paper',600,438],['Gunting','Scissors',150,87],['Selotip','Tape',275,169],['Stabilo','Highlighters',360,245]],s:[['s',1,63],['a',2,3,625],['j',3,2],['h',3]]}][v];
+ const S=D.t.map(r=>r[2]-r[3]);const hi=S.indexOf(Math.max(...S)),lo=S.indexOf(Math.min(...S));
+ const st=D.s.map(s=>{const r=D.t[s[1]];
+  if(s[0]==='s')return{t:T(`Sisa ${r[0].toLowerCase()} adalah ${s[2]}.`,`${r[1]} left: ${s[2]}.`),v:S[s[1]]===s[2]};
+  if(s[0]==='a'){const q=D.t[s[2]];return{t:T(`Jumlah stok awal ${r[0].toLowerCase()} dan ${q[0].toLowerCase()} adalah ${s[3]}.`,`The total starting stock of ${r[1].toLowerCase()} and ${q[1].toLowerCase()} is ${s[3]}.`),v:r[2]+q[2]===s[3]}}
+  if(s[0]==='j'){const q=D.t[s[2]];return{t:T(`${r[0]} terjual lebih banyak daripada ${q[0].toLowerCase()}.`,`More ${r[1].toLowerCase()} were sold than ${q[1].toLowerCase()}.`),v:r[3]>q[3]}}
+  if(s[0]==='l')return{t:T(`Barang yang sisanya paling sedikit adalah ${r[0].toLowerCase()}.`,`The item with the fewest left is ${r[1].toLowerCase()}.`),v:s[1]===lo};
+  return{t:T(`Barang yang sisanya paling banyak adalah ${r[0].toLowerCase()}.`,`The item with the most left is ${r[1].toLowerCase()}.`),v:s[1]===hi}});
+ return{type:'pgk',lvl:'C4',ind:'Disajikan tabel persediaan koperasi, mengidentifikasi jumlah, perbandingan, dan sisa barang.',
+ tbl:{h:[T('Barang','Item'),T('Stok awal','Starting stock'),T('Terjual','Sold')],r:D.t.map(r=>[T(r[0],r[1]),r[2],r[3]])},
+ q:T('Tabel di atas adalah persediaan koperasi sekolah selama satu bulan. Pilih <b>semua</b> pernyataan yang benar.','The table shows the school co-op stock for one month. Choose <b>all</b> the correct statements.'),
+ stm:st.map(s=>s.t),ans:st.map(s=>s.v),
+ ex:[T('Sisa = stok awal − terjual.','Left = starting stock − sold.'),...D.t.map((r,i)=>T(`${r[0]}: ${r[2]} − ${r[3]} = ${S[i]}`,`${r[1]}: ${r[2]} − ${r[3]} = ${S[i]}`))]}},
+// 23
+v=>{const D=[{N:48,w:[[6,8],[4,12],[5,9],[7,7]]},{N:36,w:[[4,9],[6,6],[5,7],[3,12]]},{N:60,w:[[5,12],[8,8],[6,10],[7,9]]},{N:72,w:[[9,8],[6,12],[7,10],[8,9]]}][v];
+ return{type:'pgk',lvl:'C4',ind:'Disajikan masalah jumlah ayam dan kandang, menentukan pembagian yang tepat.',
+ q:T(`Pak Darto memiliki ${D.N} ekor ayam. Semua ayam akan dimasukkan ke dalam beberapa kandang dengan isi <b>sama banyak</b> dan tidak ada ayam yang tersisa. Pilih <b>semua</b> cara yang tepat.`,`Mr Darto has ${D.N} chickens. All of them go into some coops with the <b>same number</b> in each coop and none left over. Choose <b>all</b> the correct ways.`),
+ stm:D.w.map(w=>T(`${w[0]} kandang, setiap kandang berisi ${w[1]} ekor ayam.`,`${w[0]} coops with ${w[1]} chickens in each.`)),ans:D.w.map(w=>w[0]*w[1]===D.N),
+ ex:[T(`Cara yang tepat jika banyak kandang × isi tiap kandang = ${D.N}.`,`A way is correct if coops × chickens per coop = ${D.N}.`),...D.w.map(w=>T(`${w[0]} × ${w[1]} = ${w[0]*w[1]} ${w[0]*w[1]===D.N?'✓ tepat':'✗ tidak tepat'}`,`${w[0]} × ${w[1]} = ${w[0]*w[1]} ${w[0]*w[1]===D.N?'✓ correct':'✗ not correct'}`))]}},
+// 24
+v=>{const D=[{a:T('sapi','cows'),ka:3,ea:5,b:T('kambing','goats'),kb:4,eb:7,r:2},{a:T('sapi','cows'),ka:4,ea:6,b:T('kambing','goats'),kb:3,eb:9,r:2},{a:T('sapi','cows'),ka:5,ea:4,b:T('domba','sheep'),kb:6,eb:5,r:3},{a:T('kerbau','buffaloes'),ka:3,ea:6,b:T('kambing','goats'),kb:7,eb:4,r:2}][v];
+ const A=D.ka*D.ea,B=D.kb*D.eb,S=A+B,R=S*D.r;
+ return{type:'uraian',lvl:'C3',ind:'Disajikan data kandang dan hewan ternak, menghitung jumlah tiap jenis, seluruh hewan, dan kebutuhan rumput mingguan.',
+ tbl:{h:[T('Jenis hewan','Animal'),T('Banyak kandang','Pens'),T('Isi tiap kandang','Animals per pen')],r:[[D.a,D.ka,D.ea],[D.b,D.kb,D.eb]]},
+ q:T(`Tabel di atas adalah data peternakan Pak Joko. Setiap ekor hewan membutuhkan ${D.r} ikat rumput setiap minggu. Hitunglah:`,`The table shows Mr Joko's farm. Each animal needs ${D.r} bundles of grass every week. Work out:`),
+ parts:[{l:T(`a. banyak ${D.a.id}`,`a. the number of ${D.a.en}`),a:A,u:T('ekor','animals')},{l:T(`b. banyak ${D.b.id}`,`b. the number of ${D.b.en}`),a:B,u:T('ekor','animals')},{l:T('c. banyak seluruh hewan','c. the total number of animals'),a:S,u:T('ekor','animals')},{l:T('d. kebutuhan rumput seminggu','d. grass needed per week'),a:R,u:T('ikat','bundles')}],
+ ex:[T(`a. ${D.a.id}: ${D.ka} × ${D.ea} = ${A} ekor`,`a. ${D.a.en}: ${D.ka} × ${D.ea} = ${A}`),T(`b. ${D.b.id}: ${D.kb} × ${D.eb} = ${B} ekor`,`b. ${D.b.en}: ${D.kb} × ${D.eb} = ${B}`),T(`c. ${A} + ${B} = ${S} ekor`,`c. ${A} + ${B} = ${S} animals`),T(`d. ${S} × ${D.r} = ${R} ikat rumput setiap minggu`,`d. ${S} × ${D.r} = ${R} bundles of grass each week`)]}},
+// 25
+v=>{const D=[{g:[[T('siswa laki-laki','boys'),345],[T('siswa perempuan','girls'),318]],p:485,d:T('tablet','a tablet')},{g:[[T('siswa kelas IV','Grade 4 students'),128],[T('siswa kelas V','Grade 5 students'),136],[T('siswa kelas VI','Grade 6 students'),142]],p:259,d:T('laptop','a laptop')},{g:[[T('siswa laki-laki','boys'),276],[T('siswa perempuan','girls'),289]],p:398,d:T('tablet','a tablet')},{g:[[T('siswa kelas IV','Grade 4 students'),154],[T('siswa kelas V','Grade 5 students'),147],[T('siswa kelas VI','Grade 6 students'),163]],p:287,d:T('laptop','a laptop')}][v];
+ const S=D.g.reduce((s,x)=>s+x[1],0),B=S-D.p;const li=D.g.map(x=>`${x[1]} ${x[0].id}`),le=D.g.map(x=>`${x[1]} ${x[0].en}`);
+ const jn=(a,w)=>a.length>2?a.slice(0,-1).join(', ')+`, ${w} `+a[a.length-1]:a.join(` ${w} `);
+ return{type:'uraian',lvl:'C3',ind:'Disajikan masalah jumlah siswa dan kepemilikan perangkat, menghitung siswa yang belum memiliki perangkat.',
+ q:T(`Sebuah sekolah memiliki ${jn(li,'dan')}. Sebanyak ${D.p} siswa sudah memiliki ${D.d.id} untuk belajar daring. Hitunglah:`,`A school has ${jn(le,'and')}. ${D.p} students already have ${D.d.en} for online learning. Work out:`),
+ parts:[{l:T('a. banyak seluruh siswa','a. the total number of students'),a:S,u:T('siswa','students')},{l:T(`b. banyak siswa yang belum memiliki ${D.d.id}`,`b. the number of students who do not have ${D.d.en} yet`),a:B,u:T('siswa','students')}],
+ ex:[T(`a. ${D.g.map(x=>x[1]).join(' + ')} = ${S} siswa`,`a. ${D.g.map(x=>x[1]).join(' + ')} = ${S} students`),T(`b. ${S} − ${D.p} = ${B} siswa belum memiliki ${D.d.id}`,`b. ${S} − ${D.p} = ${B} students do not have ${D.d.en} yet`)]}}
+];
+const TIPE=['A','B','C','D'].map((L,v)=>({L,qs:items.map(f=>f(v))}));
+//BUILD-END
+
+const SEC=[{f:0,t:'pg',h:'Pilihan Ganda',e:'Pilih satu jawaban yang benar.',en:'Choose one correct answer.'},{f:13,t:'isian',h:'Isian',e:'Tulis jawaban berupa bilangan.',en:'Write the answer as a number.'},{f:18,t:'bs',h:'Benar atau Salah',e:'Tentukan benar/salah setiap pernyataan.',en:'Mark each statement true or false.'},{f:20,t:'pgk',h:'Pilihan Ganda Kompleks',e:'Pilih semua jawaban yang benar (bisa lebih dari satu).',en:'Choose all correct answers (more than one may be correct).'},{f:23,t:'uraian',h:'Uraian',e:'Tulis cara pengerjaan, lalu isi jawaban akhirnya.',en:'Show your working, then fill in the final answers.'}];
+const TN={pg:'Pilihan Ganda',isian:'Isian',bs:'Benar-Salah',pgk:'PG Kompleks',uraian:'Uraian'};
+const L='ABCD';
+const tx=t=>typeof t==='string'||typeof t==='number'?String(t):`${t.id}<span class="en">${t.en}</span>`;
+let cur=0,S;
+const KEY='sas4-latihan-v1';
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||!S.a)S={cur:0,en:true,a:[{},{},{},{}],c:[{},{},{},{}]};
+cur=S.cur||0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const main=document.getElementById('main'),tabs=document.getElementById('tabs');
+
+tabs.innerHTML=TIPE.map((t,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===cur}">Tipe ${t.L}<span>Soal ${i*25+1}–${i*25+25}</span></button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=+b.id.slice(3);S.cur=cur;save();render()});
+
+function tblH(t){return`<div class="scroll"><table><thead><tr>${t.h.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>{const num=typeof c==='number'||/^[\d.]+$/.test(c);return`<td class="${num?'n':''}">${tx(c)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+function qH(q,i){
+ const no=i+1,id=`q${no}`,A=S.a[cur][no];
+ let body='';
+ if(q.cards)body+=`<div class="cards">${q.cards.map(d=>`<i>${d}</i>`).join('')}</div>`;
+ if(q.list)body+=`<ul>${q.list.map(c=>`<li>${tx(c)}</li>`).join('')}</ul>`;
+ if(q.tbl)body+=tblH(q.tbl);
+ if(q.big)body+=`<p style="font:800 24px 'Baloo 2',sans-serif;margin:6px 0">${q.big}</p>`;
+ body+=`<div class="qt">${tx(q.q)}</div>`;
+ if(q.type==='pg')body+=`<div class="opts">${q.opts.map((o,k)=>`<label class="opt" data-k="${k}"><input type="radio" name="${id}" value="${k}" ${A===k?'checked':''}><span class="L">${L[k]}.</span><span>${q.optsEn?`${o}<span class="en">${q.optsEn[k]}</span>`:tx(o)}</span></label>`).join('')}</div>`;
+ if(q.type==='isian')body+=`<div class="inp"><label for="${id}i">Jawaban:</label><input type="text" inputmode="numeric" id="${id}i" data-p="0" value="${A&&A[0]!=null?A[0]:''}" autocomplete="off"></div>`;
+ if(q.type==='bs')body+=`<div class="bs">${q.stm.map((s,k)=>`<div class="bsr" data-k="${k}"><div>${k+1}. ${tx(s)}</div><div class="seg"><button data-k="${k}" data-v="1" aria-pressed="${A&&A[k]===true}">Benar</button><button data-k="${k}" data-v="0" aria-pressed="${A&&A[k]===false}">Salah</button></div></div>`).join('')}</div>`;
+ if(q.type==='pgk')body+=`<div class="opts">${q.stm.map((s,k)=>`<label class="opt" data-k="${k}"><input type="checkbox" value="${k}" ${A&&A[k]?'checked':''}><span>${tx(s)}</span></label>`).join('')}</div>`;
+ if(q.type==='uraian')body+=`<textarea placeholder="Tulis cara pengerjaanmu di sini (tidak dinilai otomatis) · Show your working here" data-w>${A&&A.w?A.w.replace(/</g,'&lt;'):''}</textarea>`+q.parts.map((p,k)=>`<div class="inp" data-k="${k}"><label for="${id}p${k}" style="flex-basis:100%">${tx(p.l)}</label><input type="text" inputmode="numeric" id="${id}p${k}" data-p="${k}" value="${A&&A[k]!=null?A[k]:''}" autocomplete="off"><span>${tx(p.u)}</span></div>`).join('');
+ return`<article class="q" id="${id}" data-i="${i}"><div class="qh"><span class="num">${no}</span><span class="chip">${TN[q.type]}</span><span class="chip">${q.lvl}</span><span class="ind">Indikator: ${q.ind}</span></div>${body}
+ <div class="act"><button class="btn pri" data-check>Periksa</button><span class="fb" aria-live="polite"></span></div>
+ <div class="ex"><h3>Pembahasan <span style="font-weight:600;font-size:14px;color:var(--mute)">· Solution</span></h3><ol>${q.ex.map(e=>`<li>${tx(e)}</li>`).join('')}</ol></div></article>`}
+
+const num=s=>{if(s==null)return NaN;s=String(s).replace(/[.\s,]/g,'');return /^\d+$/.test(s)?+s:NaN};
+function grade(q,A){
+ if(q.type==='pg')return{ok:A===q.ans,any:A!=null};
+ if(q.type==='isian')return{ok:num(A&&A[0])===q.ans,any:!!(A&&A[0]),parts:[num(A&&A[0])===q.ans]};
+ if(q.type==='bs'){const p=q.ans.map((v,k)=>A&&A[k]===v);return{ok:p.every(Boolean),any:!!A&&q.ans.some((_,k)=>A[k]!=null),parts:p}}
+ if(q.type==='pgk'){const p=q.ans.map((v,k)=>!!(A&&A[k])===v);return{ok:p.every(Boolean),any:!!A&&q.ans.some((_,k)=>A[k]),parts:p}}
+ const p=q.parts.map((x,k)=>num(A&&A[k])===x.a);return{ok:p.every(Boolean),any:!!A&&q.parts.some((_,k)=>A[k]),parts:p}}
+
+function show(i){
+ const q=TIPE[cur].qs[i],no=i+1,el=document.getElementById('q'+no),A=S.a[cur][no],g=grade(q,A),fb=el.querySelector('.fb');
+ el.classList.remove('ok','no');el.classList.add(g.ok?'ok':'no');
+ const nk=q.type==='pg'?'':q.type==='bs'?` (${g.parts.filter(Boolean).length}/${g.parts.length} pernyataan tepat)`:q.type==='pgk'?' (periksa pilihan yang ditandai)':q.type==='uraian'?` (${g.parts.filter(Boolean).length}/${g.parts.length} bagian benar)`:'';
+ fb.className='fb '+(g.ok?'ok':'no');fb.textContent=g.ok?'✓ Benar! Hebat.':(g.any?'✗ Belum tepat'+nk+'. Lihat pembahasan.':'Belum dijawab. Lihat pembahasan.');
+ el.querySelector('.ex').classList.add('show');
+ if(q.type==='pg')el.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.k;o.classList.toggle('right',k===q.ans);o.classList.toggle('wrong',k===A&&k!==q.ans)});
+ if(q.type==='pgk')el.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.k;o.classList.toggle('right',q.ans[k]);o.classList.toggle('wrong',!q.ans[k]&&!!(A&&A[k]))});
+ if(q.type==='bs')el.querySelectorAll('.bsr').forEach(o=>{const k=+o.dataset.k;o.classList.toggle('right',g.parts[k]);o.classList.toggle('wrong',!g.parts[k])});
+ if(q.type==='isian')el.querySelector('.inp').className='inp '+(g.ok?'right':'wrong');
+ if(q.type==='uraian')el.querySelectorAll('.inp').forEach(o=>{const k=+o.dataset.k;o.className='inp '+(g.parts[k]?'right':'wrong')});
+}
+function score(){
+ const qs=TIPE[cur].qs,C=S.c[cur];let n=0,ok=0;
+ const jump=qs.map((q,i)=>{const no=i+1;let cls='';if(C[no]){n++;const g=grade(q,S.a[cur][no]);if(g.ok){ok++;cls='ok'}else cls='no'}return`<a href="#q${no}" class="${cls}">${no}</a>`}).join('');
+ document.getElementById('jump').innerHTML=jump;
+ const nilai=Math.round(ok/25*100);
+ document.getElementById('nilai').textContent=nilai;
+ document.getElementById('nilaiSub').textContent=`Nilai · ${ok} benar · ${n}/25 diperiksa`;
+ document.getElementById('arc').style.strokeDashoffset=326.7*(1-ok/25);
+}
+function render(){
+ tabs.querySelectorAll('.tab').forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
+ const qs=TIPE[cur].qs;
+ main.innerHTML=SEC.map((s,j)=>{const to=j<SEC.length-1?SEC[j+1].f:25;return`<div class="sec"><h2>${s.h}</h2><span>Soal ${s.f+1}–${to} · ${s.e}<span class="en">${s.en}</span></span></div>`+qs.slice(s.f,to).map((q,k)=>qH(q,s.f+k)).join('')}).join('');
+ Object.keys(S.c[cur]).forEach(no=>{if(S.c[cur][no])show(+no-1)});
+ score();
+}
+const setA=(no,fn)=>{const a=S.a[cur];a[no]=fn(a[no]);save()};
+main.addEventListener('change',e=>{const el=e.target.closest('.q');if(!el)return;const i=+el.dataset.i,no=i+1,q=TIPE[cur].qs[i];
+ if(q.type==='pg'&&e.target.type==='radio')setA(no,()=>+e.target.value);
+ if(q.type==='pgk'&&e.target.type==='checkbox')setA(no,a=>{a=a||{};a[+e.target.value]=e.target.checked;return a});});
+main.addEventListener('input',e=>{const el=e.target.closest('.q');if(!el)return;const no=+el.dataset.i+1;
+ if(e.target.dataset.p!=null)setA(no,a=>{a=a||{};a[+e.target.dataset.p]=e.target.value;return a});
+ if(e.target.hasAttribute('data-w'))setA(no,a=>{a=a||{};a.w=e.target.value;return a});});
+main.addEventListener('click',e=>{const el=e.target.closest('.q');if(!el)return;const i=+el.dataset.i,no=i+1;
+ const sb=e.target.closest('.seg button');if(sb){const k=+sb.dataset.k,v=sb.dataset.v==='1';setA(no,a=>{a=a||{};a[k]=v;return a});sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));return}
+ if(e.target.closest('[data-check]')){S.c[cur][no]=true;save();show(i);score()}});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text]')){const el=e.target.closest('.q');el.querySelector('[data-check]').click()}});
+document.getElementById('checkAll').onclick=()=>{for(let no=1;no<=25;no++)S.c[cur][no]=true;save();render()};
+const R=document.getElementById('reset');let rArm=0;
+R.onclick=()=>{if(!rArm){rArm=1;R.textContent='Yakin? Tekan lagi';setTimeout(()=>{rArm=0;R.textContent='Ulangi tipe ini'},3000);return}rArm=0;R.textContent='Ulangi tipe ini';S.a[cur]={};S.c[cur]={};save();render();window.scrollTo({top:0})};
+const enB=document.getElementById('enT');
+const applyEn=()=>{document.body.classList.toggle('noen',!S.en);enB.textContent='Terjemahan English: '+(S.en?'tampil':'sembunyi');enB.setAttribute('aria-pressed',S.en)};
+enB.onclick=()=>{S.en=!S.en;save();applyEn()};
+applyEn();render();
+}
+</script>
+</body>
+</html>
