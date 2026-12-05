@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan SAS Matematika Kelas 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ramah, jelas, seperti guru les yang sabar
+   IDEA: buku latihan bergaris kotak — tiap poin kisi-kisi satu halaman
+   PICTURE: papan nomor soal 1–25 berwarna per bab + kartu latihan
+   COLOUR and TYPE: biru langit (dominan), kuning pensil (aksen), hijau/merah untuk umpan balik; Baloo 2 + Nunito
+   LAYOUT: header + meter skor, papan nomor, satu kolom halaman poin */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#0d1424);--card:light-dark(#fff,#16203a);--ink:light-dark(#14213d,#e8eefc);--mut:light-dark(#5a6785,#9fb0d4);--line:light-dark(#d9e3f5,#2a3757);--blue:light-dark(#1f6feb,#5b9bff);--blue2:light-dark(#e6efff,#1b2b50);--yel:#ffc83d;--ok:light-dark(#16a34a,#4ade80);--okb:light-dark(#e9f9ef,#123222);--no:light-dark(#dc2626,#f87171);--nob:light-dark(#fdecec,#3a1717);--b1:#1f6feb;--b2:#f08a24;--b3:#8b5cf6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.en{font-style:italic;font-size:14px;color:var(--mut);margin:2px 0 0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 26px;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px}
+.top .in{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end}
+.brand{font-weight:800;font-size:14px;opacity:.9}
+.top h1{font-size:clamp(30px,4.6vw,46px);margin:6px 0 6px}
+.top p{margin:0;opacity:.92;max-width:60ch}
+.top .en{color:#dbe8ff}
+.score{background:#fff;color:#14213d;border-radius:18px;padding:14px 18px;min-width:210px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.score b{font-family:"Baloo 2";font-size:34px;line-height:1}
+.bar{height:12px;border-radius:9px;background:#e6efff;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+.score small{display:block;color:#5a6785;font-size:13px;margin-top:6px}
+.score button{margin-top:8px;border:0;background:none;color:#1f6feb;font-weight:700;font-size:13px;padding:6px 0;min-height:32px}
+@media(max-width:640px){.top .in{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="in">
+ <div>
+  <div class="brand">Math Tutoring by Deni · Kurikulum Merdeka</div>
+  <h1>Latihan SAS Ganjil Matematika Kelas 4</h1>
+  <p>25 poin kisi-kisi, masing-masing dengan pembahasan inti dan 3 latihan soal — total 75 soal.</p>
+  <p class="en">25 blueprint points, each with a core explanation and 3 practice questions — 75 questions in total.</p>
+ </div>
+ <div class="score" aria-live="polite">
+  <div><b id="sc">0</b> / 75 benar</div>
+  <div class="bar"><i id="scb"></i></div>
+  <small id="scp">Poin tuntas: 0 / 25</small>
+  <button id="reset" type="button">Ulangi semua jawaban</button>
+ </div>
+</div></header>
+
+<style>
+.board{max-width:1080px;margin:22px auto 0;padding:0 max(5vw,16px)}
+@media(min-width:1180px){.board{padding:0}}
+.bab{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
+.bab h3{font-size:17px;width:100%;display:flex;gap:8px;align-items:center}
+.bab h3 span{display:inline-block;width:12px;height:12px;border-radius:4px}
+.chip{width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Baloo 2";font-weight:700;font-size:18px;position:relative}
+.chip.on{color:#fff;border-color:transparent}
+.chip .d{position:absolute;right:-4px;top:-4px;font-size:10px;line-height:1;border-radius:9px;padding:3px 5px;background:var(--ok);color:#fff;font-family:Nunito;font-weight:800}
+</style>
+<nav class="board" id="board" aria-label="Pilih poin"></nav>
+
+<style>
+main{max-width:1080px;margin:10px auto 60px;padding:0 max(5vw,16px)}
+@media(min-width:1180px){main{padding:0}}
+.page{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,33,61,.06)}
+.ph{padding:22px clamp(16px,3vw,32px);color:#fff}
+.ph .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{background:rgba(255,255,255,.2);border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
+.ph h2{font-size:clamp(26px,3.6vw,36px)}
+.ph .en{color:rgba(255,255,255,.85);font-size:15px}
+.ph .ind{margin:10px 0 0;font-size:15px;opacity:.95}
+.sec{padding:22px clamp(16px,3vw,32px);border-top:1px solid var(--line)}
+.sec>h3{font-size:22px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.sec>h3 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--yel);color:#14213d;font-size:17px}
+.teori p{margin:0 0 4px}.teori .blk{margin-bottom:12px}
+.key{background:var(--blue2);border-radius:14px;padding:14px 16px;margin-top:6px}
+.key b.t{font-family:"Baloo 2";font-size:17px;display:block;margin-bottom:4px}
+.ex{border:2px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.ex .h{font-weight:800;color:var(--blue)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre;line-height:1.35;background:var(--bg);border-radius:10px;padding:10px 14px;display:inline-block;margin:6px 0;font-size:15px}
+table.dt{border-collapse:collapse;margin:10px 0;font-size:15px}
+.dt th,.dt td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.dt td:not(:first-child),.dt th:not(:first-child){text-align:right}
+.dt th{background:var(--blue2)}
+.tw{overflow-x:auto}
+</style>
+<main id="main"></main>
+
+<style>
+.q{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;background:var(--card)}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--no)}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.qn{flex:none;font-family:"Baloo 2";font-weight:800;background:var(--blue);color:#fff;border-radius:10px;padding:0 10px;font-size:15px}
+.qt{font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:12px 0}
+.op{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:46px}
+.op .L{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--blue2);font-weight:800}
+.op.sel{border-color:var(--blue);background:var(--blue2)}
+.op.sel .L{background:var(--blue);color:#fff}
+.op.right{border-color:var(--ok);background:var(--okb)}.op.wrong{border-color:var(--no);background:var(--nob)}
+.bs{width:100%;border-collapse:collapse;margin:12px 0}
+.bs td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:middle}
+.bs td.c{width:1%;white-space:nowrap}
+.tg{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;min-height:40px;min-width:62px}
+.tg.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.tg.right{background:var(--ok);border-color:var(--ok);color:#fff}.tg.wrong{background:var(--no);border-color:var(--no);color:#fff}
+.inp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.inp input{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,320px);min-height:46px}
+.hint{font-size:13.5px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px;background:var(--blue);color:#fff}
+.btn.g{background:var(--blue2);color:var(--ink)}
+.fb{font-weight:800;margin-left:4px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--no)}
+.pb{display:none;margin-top:12px;background:var(--bg);border-left:4px solid var(--yel);border-radius:10px;padding:12px 14px}
+.pb.show{display:block}
+.pb p{margin:0 0 6px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:18px clamp(16px,3vw,32px);border-top:1px solid var(--line);flex-wrap:wrap}
+.foot{max-width:1080px;margin:0 auto 40px;padding:0 max(5vw,16px);color:var(--mut);font-size:13.5px}
+</style>
+<p class="foot">Disusun berdasarkan Kisi-kisi SAS Ganjil Matematika Kelas IV 2026/2027. Jawaban tersimpan di peramban ini saja.</p>
+
+<script>
+{
+const T=(h,r)=>`<div class="tw"><table class="dt"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(w=>`<tr>${w.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const BAB=[
+ {n:1,c:'var(--b1)',t:'Bilangan Cacah sampai 10.000',e:'Whole numbers up to 10,000'},
+ {n:2,c:'var(--b2)',t:'Penjumlahan dan Pengurangan',e:'Addition and subtraction'},
+ {n:3,c:'var(--b3)',t:'Perkalian dan Pembagian',e:'Multiplication and division'}];
+
+const P=[
+/* ============ BAB 1 ============ */
+{no:1,bab:1,j:'Menyusun Bilangan Terbesar',je:'Forming the greatest number',ind:'Murid dapat menyusun angka menjadi bilangan terbesar.',lv:'C2',bt:'Pilihan Ganda',
+teori:[['Untuk membuat <b>bilangan terbesar</b>, letakkan angka paling besar di tempat paling depan (ribuan), lalu angka berikutnya dari besar ke kecil.','To make the greatest number, put the largest digit in the thousands place, then the next digits from largest to smallest.'],
+['Untuk membuat <b>bilangan terkecil</b>, susun angka dari kecil ke besar. Hati-hati: angka <b>0 tidak boleh di depan</b>, jadi letakkan angka terkecil selain 0 di ribuan, lalu 0 di ratusan.','For the smallest number, order digits from smallest to largest, but 0 cannot be first — put the smallest non-zero digit first, then 0.']],
+key:'Terbesar → urut turun (9, 8, 7 …). Terkecil → urut naik, 0 jangan di depan.',
+ex:'Angka 5, 0, 3, 8<br>Terbesar: 8 &gt; 5 &gt; 3 &gt; 0 → <b>8.530</b><br>Terkecil: 3 (bukan 0) lalu 0, 5, 8 → <b>3.058</b>',
+q:[
+{t:'pg',q:'Dari angka 6, 1, 8, dan 3, bilangan empat angka terbesar yang dapat disusun adalah …',e:'Using 6, 1, 8, 3, the greatest 4-digit number is …',o:['8.613','8.631','6.831','1.368'],a:1,p:'Urutkan dari terbesar: 8, 6, 3, 1 → <b>8.631</b>.'},
+{t:'pg',q:'Rani memiliki kartu angka 0, 7, 4, dan 9. Bilangan terbesar yang dapat ia susun adalah …',e:'Rani has digit cards 0, 7, 4, 9. The greatest number she can make is …',o:['9.704','9.470','9.740','7.940'],a:2,p:'Urutan turun: 9, 7, 4, 0 → <b>9.740</b>. Angka 0 paling kecil, jadi diletakkan di satuan.'},
+{t:'pg',q:'Bilangan empat angka <b>terkecil</b> yang dapat disusun dari angka 5, 2, 0, dan 6 adalah …',e:'The smallest 4-digit number from 5, 2, 0, 6 is …',o:['0.256','2.056','2.506','2.065'],a:1,p:'0 tidak boleh di depan. Angka terkecil selain 0 adalah 2, lalu 0, 5, 6 → <b>2.056</b>.'}]},
+
+{no:2,bab:1,j:'Membandingkan Bilangan',je:'Comparing numbers',ind:'Disajikan tabel jumlah langkah, murid dapat membandingkan bilangan.',lv:'C2',bt:'Pilihan Ganda',
+teori:[['Bandingkan dulu <b>banyaknya angka</b>. Bilangan dengan angka lebih banyak lebih besar (contoh 10.000 &gt; 9.999).','First compare how many digits; more digits means a bigger number.'],
+['Jika banyak angkanya sama, bandingkan angka dari <b>nilai tempat terbesar</b>: ribuan → ratusan → puluhan → satuan. Angka pertama yang berbeda menentukan bilangan mana yang lebih besar.','If they have the same number of digits, compare from the largest place value. The first different digit decides.'],
+['Gunakan lambang <b>&gt;</b> (lebih dari), <b>&lt;</b> (kurang dari), dan <b>=</b> (sama dengan).','Use the symbols > (greater than), < (less than) and = (equal to).']],
+key:'Mulut lambang &gt; atau &lt; selalu “membuka” ke bilangan yang lebih besar.',
+ex:'7.845 dan 7.854<br>Ribuan sama (7), ratusan sama (8), puluhan: 4 &lt; 5 → <b>7.845 &lt; 7.854</b>',
+q:[
+{t:'pg',q:'Tabel jumlah langkah dalam satu hari:'+T(['Nama','Langkah'],[['Rina','7.845'],['Doni','7.854'],['Sari','7.548'],['Tono','7.485']])+'Siapa yang berjalan paling banyak?',e:'Who walked the most steps?',o:['Rina','Doni','Sari','Tono'],a:1,p:'Semua ribuan 7. Ratusan: 8, 8, 5, 4 → Rina atau Doni. Puluhan Rina 4, Doni 5 → <b>Doni (7.854)</b>.'},
+{t:'pg',q:'Jumlah langkah Pak Amir:'+T(['Hari','Langkah'],[['Senin','6.209'],['Selasa','6.290'],['Rabu','6.092']])+'Pernyataan yang benar adalah …',e:'Which statement is true?',o:['6.209 > 6.290','6.290 > 6.209','6.092 > 6.209','6.290 < 6.092'],a:1,p:'Ribuan sama (6). Ratusan: 2, 2, 0. Bandingkan 6.209 dan 6.290: puluhan 0 &lt; 9, jadi <b>6.290 &gt; 6.209</b>.'},
+{t:'pg',q:'Lambang yang tepat untuk mengisi titik-titik: <b>9.010 … 9.001</b> adalah …',e:'Which symbol fits: 9,010 … 9,001?',o:['>','<','=','+'],a:0,p:'Ribuan dan ratusan sama. Puluhan: 1 &gt; 0, jadi <b>9.010 &gt; 9.001</b>.'}]},
+
+{no:3,bab:1,j:'Menebak Bilangan dari Ciri-cirinya',je:'Finding a number from its clues',ind:'Disajikan ciri-ciri bilangan, murid dapat menentukan bilangan yang sesuai.',lv:'C2',bt:'Pilihan Ganda',
+teori:[['Buat kotak nilai tempat: <b>Ribuan | Ratusan | Puluhan | Satuan</b>. Baca ciri satu per satu dan isi kotaknya.','Draw place-value boxes (thousands, hundreds, tens, ones) and fill them clue by clue.'],
+['Jika ciri berkaitan dengan angka lain (misal “ratusan 2 lebih dari ribuan”), isi dulu angka yang sudah pasti.','If a clue depends on another digit, fill in the certain digits first.'],
+['Cek jawaban dengan mencocokkan <b>semua</b> ciri, atau coret pilihan yang tidak cocok (eliminasi).','Check that every clue fits, or cross out options that don’t.']],
+key:'Bilangan genap: angka satuannya 0, 2, 4, 6, atau 8. Bilangan ganjil: 1, 3, 5, 7, 9.',
+ex:'Ciri: ribuan 5; ratusan 2 lebih dari ribuan; puluhan 0; satuan = ribuan − 1.<br>Ribuan 5 → ratusan 7 → puluhan 0 → satuan 4 → <b>5.704</b>',
+q:[
+{t:'pg',q:'Ciri-ciri sebuah bilangan: angka ribuan 3, angka ratusan 6, angka puluhan 0, angka satuan 9. Bilangan itu adalah …',e:'Thousands 3, hundreds 6, tens 0, ones 9. The number is …',o:['3.690','3.609','6.309','3.069'],a:1,p:'Isi kotak: 3 | 6 | 0 | 9 → <b>3.609</b>.'},
+{t:'pg',q:'Ciri-ciri bilangan: terletak antara 4.000 dan 5.000; angka ratusannya 8; angka puluhannya sama dengan angka ribuan; angka satuannya 1. Bilangan itu adalah …',e:'Between 4,000 and 5,000; hundreds digit 8; tens = thousands; ones digit 1.',o:['4.841','4.814','8.441','4.481'],a:0,p:'Antara 4.000–5.000 → ribuan 4. Ratusan 8. Puluhan = ribuan = 4. Satuan 1 → <b>4.841</b>.'},
+{t:'pg',q:'Ciri-ciri bilangan: bilangan genap; angka ribuan 2; angka ratusan 2 kali angka ribuan; angka puluhan 5; angka satuan adalah angka genap terbesar. Bilangan itu adalah …',e:'Even; thousands 2; hundreds = 2 × thousands; tens 5; ones = greatest even digit.',o:['2.548','4.258','2.459','2.458'],a:3,p:'Ribuan 2 → ratusan 2×2 = 4 → puluhan 5 → angka genap terbesar 8 → <b>2.458</b>.'}]},
+
+{no:4,bab:1,j:'Mengurutkan Data Pengunjung',je:'Ordering visitor data',ind:'Disajikan data pengunjung, murid dapat mengurutkan bilangan dari terbesar ke terkecil.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['<b>Urutan turun</b> = dari terbesar ke terkecil. <b>Urutan naik</b> = dari terkecil ke terbesar.','Descending = largest to smallest; ascending = smallest to largest.'],
+['Cara mudah: cari bilangan terbesar dulu dengan membandingkan nilai tempat, tulis, coret dari daftar, lalu cari terbesar berikutnya.','Find the biggest, write it, cross it out, repeat.'],
+['Pada soal tabel, perhatikan apakah yang ditanya <b>bilangannya</b> atau <b>nama</b> (bulan/hari) yang sesuai.','In table questions, check whether the answer is the numbers or the matching names.']],
+key:'Tulis bilangan bersusun dengan nilai tempat lurus, lalu bandingkan kolom demi kolom.',
+ex:'3.425, 3.542, 3.254, 3.452 → ratusan: 4, 5, 2, 4<br>Terbesar 3.542, lalu 3.452 dan 3.425 (puluhan 5 &gt; 2), terakhir 3.254<br>Urutan turun: <b>3.542; 3.452; 3.425; 3.254</b>',
+q:[
+{t:'pg',q:'Data pengunjung museum:'+T(['Bulan','Pengunjung'],[['Januari','3.425'],['Februari','3.542'],['Maret','3.254'],['April','3.452']])+'Urutan jumlah pengunjung dari terbesar ke terkecil adalah …',e:'Order the visitors from greatest to least.',o:['3.254; 3.425; 3.452; 3.542','3.542; 3.425; 3.452; 3.254','3.542; 3.452; 3.425; 3.254','3.452; 3.542; 3.425; 3.254'],a:2,p:'Ratusan terbesar 5 → 3.542. Lalu 3.452 (puluhan 5) dan 3.425 (puluhan 2). Terakhir 3.254. Jawaban <b>3.542; 3.452; 3.425; 3.254</b>.'},
+{t:'pg',q:'Data pengunjung taman kota:'+T(['Hari','Pengunjung'],[['Kamis','8.016'],['Jumat','6.810'],['Sabtu','8.106'],['Minggu','8.610']])+'Urutan hari dari pengunjung terbanyak ke paling sedikit adalah …',e:'Order the days from most to fewest visitors.',o:['Minggu, Sabtu, Kamis, Jumat','Sabtu, Minggu, Kamis, Jumat','Minggu, Kamis, Sabtu, Jumat','Jumat, Kamis, Sabtu, Minggu'],a:0,p:'Jumat paling kecil (ribuan 6). Yang lain ribuan 8, ratusan: Minggu 6, Sabtu 1, Kamis 0. Urutan: <b>Minggu, Sabtu, Kamis, Jumat</b>.'},
+{t:'pg',q:'Data pengunjung perpustakaan:'+T(['Bulan','Pengunjung'],[['Juli','2.975'],['Agustus','2.795'],['September','2.957'],['Oktober','2.759']])+'Jika diurutkan dari terbesar, bulan yang berada di urutan <b>ketiga</b> adalah …',e:'Ordered from greatest, which month is third?',o:['Juli','September','Agustus','Oktober'],a:2,p:'Urutan: 2.975 (Juli), 2.957 (Sept), 2.795 (Agustus), 2.759 (Okt). Urutan ketiga: <b>Agustus</b>.'}]},
+
+{no:5,bab:1,j:'Nilai Tempat dan Bentuk Panjang',je:'Place value and expanded form',ind:'Murid dapat menentukan nilai tempat dalam bentuk panjang bilangan.',lv:'C2',bt:'Pilihan Ganda',
+teori:[['Setiap angka punya <b>nilai tempat</b> (ribuan, ratusan, puluhan, satuan) dan <b>nilai angka</b> (besar nilainya).','Each digit has a place (thousands, hundreds, tens, ones) and a value.'],
+['<b>Bentuk panjang</b> menuliskan bilangan sebagai jumlah nilai tiap angka: 6.483 = 6.000 + 400 + 80 + 3.','Expanded form writes a number as the sum of its digit values.'],
+['Angka 0 tidak perlu ditulis dalam bentuk panjang: 7.052 = 7.000 + 50 + 2. Sebaliknya, saat menyusun kembali, isi tempat kosong dengan 0.','Zeros are skipped in expanded form; when rebuilding, fill empty places with 0.']],
+key:'Nilai tempat = “di mana” angka berada. Nilai angka = angka × nilai tempatnya.',
+ex:'Pada 4.718: angka 7 di <b>ratusan</b>, nilainya <b>700</b>.<br>8.000 + 60 + 4 → ratusan kosong → <b>8.064</b>',
+q:[
+{t:'pg',q:'Bentuk panjang dari 5.937 adalah …',e:'The expanded form of 5,937 is …',o:['5.000 + 900 + 30 + 7','5.000 + 90 + 30 + 7','500 + 900 + 30 + 7','5.000 + 900 + 3 + 7'],a:0,p:'5 ribuan = 5.000, 9 ratusan = 900, 3 puluhan = 30, 7 satuan = 7 → <b>5.000 + 900 + 30 + 7</b>.'},
+{t:'pg',q:'8.000 + 60 + 4 = …',e:'8,000 + 60 + 4 = …',o:['8.604','8.064','8.640','864'],a:1,p:'Tidak ada ratusan, jadi ratusan ditulis 0: 8 | 0 | 6 | 4 → <b>8.064</b>.'},
+{t:'pg',q:'Pada bilangan 4.718, angka 7 menempati nilai tempat … dan bernilai …',e:'In 4,718 the digit 7 is in the … place and is worth …',o:['puluhan, 70','ratusan, 700','ribuan, 7.000','ratusan, 7'],a:1,p:'4 (ribuan), 7 (ratusan), 1 (puluhan), 8 (satuan). Jadi 7 di <b>ratusan</b>, nilainya <b>700</b>.'}]},
+
+{no:14,bab:1,j:'Mengurutkan Bilangan',je:'Ordering numbers',ind:'Murid dapat mengurutkan bilangan.',lv:'C3',bt:'Isian',
+teori:[['Tulis semua bilangan bersusun dengan nilai tempat lurus.','Write the numbers in a column with place values lined up.'],
+['Bandingkan dari ribuan. Jika sama, lanjut ke ratusan, puluhan, lalu satuan.','Compare from thousands; if equal, move to hundreds, tens, ones.'],
+['Periksa perintahnya: “dari terkecil” (naik) atau “dari terbesar” (turun).','Check the instruction: smallest first (ascending) or largest first (descending).']],
+key:'Bilangan 5 angka seperti 10.000 selalu lebih besar daripada bilangan 4 angka mana pun.',
+ex:'7.090; 7.900; 7.009; 7.099 dari terbesar:<br>ratusan 9 → 7.900; sisanya ratusan 0, puluhan 9, 9, 0 → 7.099 &gt; 7.090 &gt; 7.009<br>Jawaban: <b>7.900; 7.099; 7.090; 7.009</b>',
+q:[
+{t:'isi',q:'Urutkan dari yang <b>terkecil</b>: 5.231; 5.123; 5.312; 5.213',e:'Order from smallest: 5,231; 5,123; 5,312; 5,213',a:'5.123, 5.213, 5.231, 5.312',h:'Tulis bilangan dipisah koma, contoh: 1.234, 2.345, …',p:'Ratusan: 2, 1, 3, 2 → terkecil 5.123. 5.231 dan 5.213: puluhan 1 &lt; 3, jadi 5.213 dulu. Terbesar 5.312.<br>Jawaban: <b>5.123; 5.213; 5.231; 5.312</b>'},
+{t:'isi',q:'Urutkan dari yang <b>terbesar</b>: 7.090; 7.900; 7.009; 7.099',e:'Order from greatest: 7,090; 7,900; 7,009; 7,099',a:'7.900, 7.099, 7.090, 7.009',h:'Tulis bilangan dipisah koma.',p:'Ratusan 9 hanya pada 7.900. Sisanya ratusan 0; puluhan 9 (7.099 dan 7.090) lalu 0 (7.009). 7.099 &gt; 7.090.<br>Jawaban: <b>7.900; 7.099; 7.090; 7.009</b>'},
+{t:'isi',q:'Urutkan dari yang <b>terkecil</b>: 9.999; 10.000; 9.909; 9.990',e:'Order from smallest: 9,999; 10,000; 9,909; 9,990',a:'9.909, 9.990, 9.999, 10.000',h:'Tulis bilangan dipisah koma.',p:'10.000 punya 5 angka, jadi paling besar. Bilangan lain: puluhan 0 (9.909), lalu 9.990 &lt; 9.999 (satuan 0 &lt; 9).<br>Jawaban: <b>9.909; 9.990; 9.999; 10.000</b>'}]},
+
+{no:21,bab:1,j:'Membaca Tabel Atlet: Bilangan dan Bentuk Panjang',je:'Athlete table: reading numbers and expanded form',ind:'Disajikan tabel jumlah atlet, murid dapat mengidentifikasi bilangan dan bentuk panjang.',lv:'C4',bt:'Pilihan Ganda Kompleks',
+teori:[['Soal <b>Pilihan Ganda Kompleks</b> bisa punya lebih dari satu jawaban benar. Periksa setiap pernyataan satu per satu.','Complex multiple choice can have more than one correct answer — check every statement.'],
+['<b>Membaca bilangan</b>: baca per kelompok. 3.405 = tiga ribu empat ratus lima. 6.092 = enam ribu sembilan puluh dua (ratusan 0 tidak dibaca).','Read numbers in groups; a zero place is not read aloud.'],
+['Gabungkan semua keterampilan: membaca, bentuk panjang, nilai angka, dan membandingkan.','Combine reading, expanded form, digit value and comparing.']],
+key:'Angka 1 di ribuan dibaca “seribu”, di ratusan “seratus”, 10 dibaca “sepuluh”, 11 “sebelas”.',
+ex:'1.375 → seribu tiga ratus tujuh puluh lima<br>Bentuk panjang: 1.000 + 300 + 70 + 5',
+q:[
+{t:'pgk',q:'Jumlah atlet tiap provinsi:'+T(['Provinsi','Atlet'],[['A','2.408'],['B','2.480'],['C','4.028'],['D','2.840']])+'Pilih <b>semua</b> pernyataan yang benar.',e:'Choose all true statements.',o:['2.408 dibaca “dua ribu empat ratus delapan”','Bentuk panjang 4.028 = 4.000 + 20 + 8','Provinsi B memiliki atlet paling banyak','Angka 8 pada 2.840 bernilai 800'],a:[0,1,3],p:'(1) Benar. (2) Benar, ratusan 0 tidak ditulis. (3) Salah, yang paling banyak Provinsi C (4.028, ribuan 4). (4) Benar, 8 di ratusan.'},
+{t:'pgk',q:'Jumlah atlet tiap cabang olahraga:'+T(['Cabang','Atlet'],[['Renang','1.375'],['Atletik','3.157'],['Bulu tangkis','1.537'],['Sepak bola','5.173']])+'Pilih <b>semua</b> pernyataan yang benar.',e:'Choose all true statements.',o:['Bentuk panjang atlet atletik = 3.000 + 100 + 50 + 7','Atlet renang lebih banyak daripada bulu tangkis','5.173 dibaca “lima ribu seratus tujuh puluh tiga”','Angka 5 pada 1.537 bernilai 50'],a:[0,2],p:'(1) Benar. (2) Salah: 1.375 &lt; 1.537. (3) Benar. (4) Salah: 5 di ratusan, nilainya 500.'},
+{t:'pgk',q:'Jumlah atlet sebuah kota:'+T(['Tahun','Atlet'],[['2023','6.092'],['2024','6.209'],['2025','6.920']])+'Pilih <b>semua</b> pernyataan yang benar.',e:'Choose all true statements.',o:['Jumlah atlet selalu naik setiap tahun','6.000 + 900 + 20 adalah bentuk panjang jumlah atlet tahun 2025','6.092 dibaca “enam ribu sembilan ratus dua”','Angka 0 pada 6.209 menempati nilai tempat puluhan'],a:[0,1,3],p:'(1) Benar: 6.092 &lt; 6.209 &lt; 6.920. (2) Benar. (3) Salah, dibaca “enam ribu sembilan puluh dua”. (4) Benar: 6 ribuan, 2 ratusan, 0 puluhan, 9 satuan.'}]},
+
+/* ============ BAB 2 ============ */
+{no:6,bab:2,j:'Menjumlahkan Tiga Bilangan',je:'Adding three numbers',ind:'Disajikan masalah kontekstual, murid dapat menjumlahkan tiga bilangan.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['Kata kunci penjumlahan: <i>seluruhnya, semuanya, total, jumlah, digabung</i>.','Addition keywords: altogether, total, in all, combined.'],
+['Jumlahkan dua bilangan dulu, lalu tambahkan bilangan ketiga. Gunakan cara <b>bersusun</b>: mulai dari satuan, jika ≥ 10 simpan 1 ke tempat berikutnya.','Add two numbers first, then the third, in columns from the ones, carrying when ≥ 10.'],
+['Sifat <b>komutatif</b> (a + b = b + a) dan <b>asosiatif</b> ((a + b) + c = a + (b + c)) membolehkan kita mengubah urutan agar lebih mudah, misalnya mencari pasangan yang hasilnya ratusan bulat.','Commutative and associative properties let you reorder to make round hundreds.']],
+key:'275 + 125 = 400 → pasangkan bilangan yang “pas” dulu!',
+ex:'275 kg + 125 kg + 380 kg<br>(275 + 125) + 380 = 400 + 380 = <b>780 kg</b>',
+q:[
+{t:'pg',q:'Perpustakaan sekolah memiliki 245 buku cerita, 318 buku pelajaran, dan 127 majalah. Banyak bacaan seluruhnya adalah …',e:'245 storybooks, 318 textbooks and 127 magazines. How many in total?',o:['680','690','590','700'],a:1,p:'245 + 318 = 563 → 563 + 127 = <b>690</b>.'},
+{t:'pg',q:'Ibu membeli 156 butir telur pada hari Senin, 208 butir pada hari Selasa, dan 344 butir pada hari Rabu. Jumlah telur yang dibeli Ibu adalah …',e:'Mother bought 156, 208 and 344 eggs. How many altogether?',o:['698','618','708','718'],a:2,p:'156 + 344 = 500 (pasangan pas!) → 500 + 208 = <b>708</b> butir.'},
+{t:'pg',q:'Hasil panen jeruk Pak Tani: minggu pertama 275 kg, minggu kedua 125 kg, minggu ketiga 380 kg. Total hasil panen adalah …',e:'Orange harvest: 275 kg, 125 kg, 380 kg. Total?',o:['780 kg','770 kg','680 kg','790 kg'],a:0,p:'275 + 125 = 400 → 400 + 380 = <b>780 kg</b>.'}]},
+
+{no:7,bab:2,j:'Menentukan Sisa Paket',je:'Finding the remaining parcels',ind:'Disajikan cerita pembagian paket, murid dapat menentukan sisa bilangan.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['Kata kunci pengurangan: <i>sisa, tinggal, dibagikan, terjual, diberikan</i>.','Subtraction keywords: left, remaining, given away, sold.'],
+['Jika paket dibagikan ke beberapa tempat, <b>jumlahkan dulu</b> semua paket yang dibagikan.','If parcels go to several places, add those amounts first.'],
+['Lalu: <b>Sisa = jumlah awal − jumlah yang dibagikan</b>. Cek: sisa + yang dibagikan = jumlah awal.','Then: remainder = start − given. Check by adding back.']],
+key:'Langkah: (1) jumlahkan yang keluar, (2) kurangkan dari jumlah awal, (3) cek kembali.',
+ex:'850 paket, dibagikan 325 dan 290<br>325 + 290 = 615 → 850 − 615 = <b>235</b><br>Cek: 235 + 615 = 850 ✓',
+q:[
+{t:'pg',q:'Panitia memiliki 850 paket sembako. Sebanyak 325 paket dibagikan ke Desa A dan 290 paket ke Desa B. Sisa paket adalah …',e:'850 food parcels; 325 to village A, 290 to village B. How many are left?',o:['225','235','245','335'],a:1,p:'Dibagikan: 325 + 290 = 615. Sisa: 850 − 615 = <b>235</b> paket.'},
+{t:'pg',q:'Sebuah toko memiliki 600 paket alat tulis. Hari pertama terjual 178 paket dan hari kedua 214 paket. Sisa paket alat tulis adalah …',e:'600 stationery packs; 178 sold on day 1 and 214 on day 2. How many are left?',o:['208','218','198','392'],a:0,p:'Terjual: 178 + 214 = 392. Sisa: 600 − 392 = <b>208</b> paket.'},
+{t:'pg',q:'Sekolah menerima 1.000 paket buku. Kelas 4 mendapat 256 paket, kelas 5 mendapat 309 paket, dan kelas 6 mendapat 187 paket. Sisa paket buku adalah …',e:'1,000 book parcels; 256, 309 and 187 given to three grades. How many are left?',o:['258','238','248','752'],a:2,p:'Dibagikan: 256 + 309 = 565 → 565 + 187 = 752. Sisa: 1.000 − 752 = <b>248</b> paket.'}]},
+
+{no:8,bab:2,j:'Bilangan yang Belum Diketahui pada Pengurangan',je:'Missing numbers in subtraction',ind:'Murid dapat menentukan bilangan yang belum diketahui pada operasi pengurangan.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['Penjumlahan dan pengurangan adalah <b>operasi kebalikan</b>.','Addition and subtraction are inverse operations.'],
+['Jika yang hilang <b>pengurang</b>: 742 − □ = 358 → □ = 742 − 358.','Missing number being subtracted: subtract the answer from the first number.'],
+['Jika yang hilang <b>bilangan pertama</b>: □ − 267 = 485 → □ = 485 + 267.','Missing first number: add the two known numbers.']],
+key:'Selalu cek dengan memasukkan kembali jawaban ke soal.',
+ex:'□ − 145 = 378 → □ = 378 + 145 = <b>523</b><br>Cek: 523 − 145 = 378 ✓',
+q:[
+{t:'pg',q:'742 − … = 358. Bilangan yang tepat adalah …',e:'742 − … = 358',o:['384','394','1.100','416'],a:0,p:'□ = 742 − 358 = <b>384</b>. Cek: 742 − 384 = 358 ✓'},
+{t:'pg',q:'… − 267 = 485. Bilangan yang tepat adalah …',e:'… − 267 = 485',o:['218','742','752','762'],a:2,p:'□ = 485 + 267 = <b>752</b>. Cek: 752 − 267 = 485 ✓'},
+{t:'pg',q:'Rani memiliki sejumlah kelereng. Ia memberikan 145 kelereng kepada adiknya, sehingga kelerengnya tinggal 378. Banyak kelereng Rani mula-mula adalah …',e:'Rani gave away 145 marbles and has 378 left. How many did she start with?',o:['233','523','513','533'],a:1,p:'□ − 145 = 378 → □ = 378 + 145 = <b>523</b> kelereng.'}]},
+
+{no:9,bab:2,j:'Operasi Hitung Campuran',je:'Mixed addition and subtraction',ind:'Murid dapat menyelesaikan operasi hitung bilangan.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['Penjumlahan dan pengurangan <b>sama kuat</b>, jadi dikerjakan <b>urut dari kiri ke kanan</b>.','Addition and subtraction have equal priority — work left to right.'],
+['Jika ada <b>tanda kurung</b>, kerjakan yang di dalam kurung lebih dulu.','Brackets are always done first.']],
+key:'900 − 365 + 127 → kerjakan 900 − 365 dulu, baru + 127.',
+ex:'812 − (275 + 168)<br>Kurung dulu: 275 + 168 = 443<br>812 − 443 = <b>369</b>',
+q:[
+{t:'pg',q:'645 + 238 − 419 = …',e:'645 + 238 − 419 = …',o:['464','474','454','1.302'],a:0,p:'Dari kiri: 645 + 238 = 883 → 883 − 419 = <b>464</b>.'},
+{t:'pg',q:'900 − 365 + 127 = …',e:'900 − 365 + 127 = …',o:['652','662','408','672'],a:1,p:'Dari kiri: 900 − 365 = 535 → 535 + 127 = <b>662</b>. (Jika 365 + 127 dikerjakan dulu, hasilnya salah: 408.)'},
+{t:'pg',q:'812 − (275 + 168) = …',e:'812 − (275 + 168) = …',o:['705','379','369','359'],a:2,p:'Kurung: 275 + 168 = 443 → 812 − 443 = <b>369</b>.'}]},
+
+{no:15,bab:2,j:'Penjumlahan Bersusun',je:'Column addition',ind:'Murid dapat menentukan hasil operasi hitung penjumlahan bilangan.',lv:'C3',bt:'Isian',
+teori:[['Susun bilangan dengan nilai tempat lurus: satuan di bawah satuan, puluhan di bawah puluhan, dan seterusnya.','Line up ones under ones, tens under tens.'],
+['Jumlahkan mulai dari <b>satuan</b>. Jika hasilnya 10 atau lebih, tulis satuannya dan <b>simpan 1</b> ke kolom berikutnya.','Start from the ones; if the sum is 10 or more, carry 1.']],
+key:'Perkiraan cepat untuk mengecek: 478 + 365 ≈ 480 + 370 = 850.',
+ex:'<span class="mono">  ¹ ¹\n  4 7 8\n+ 3 6 5\n───────\n  8 4 3</span><br>8+5 = 13 (tulis 3 simpan 1) · 7+6+1 = 14 (tulis 4 simpan 1) · 4+3+1 = 8',
+q:[
+{t:'isi',q:'478 + 365 = …',e:'478 + 365 = …',a:'843',p:'Satuan 8+5 = 13 → tulis 3 simpan 1. Puluhan 7+6+1 = 14 → tulis 4 simpan 1. Ratusan 4+3+1 = 8. Hasil <b>843</b>.'},
+{t:'isi',q:'596 + 287 = …',e:'596 + 287 = …',a:'883',p:'6+7 = 13 → 3 simpan 1. 9+8+1 = 18 → 8 simpan 1. 5+2+1 = 8. Hasil <b>883</b>.'},
+{t:'isi',q:'309 + 494 + 158 = …',e:'309 + 494 + 158 = …',a:'961',p:'309 + 494 = 803 → 803 + 158 = <b>961</b>.'}]},
+
+{no:16,bab:2,j:'Pengurangan Bersusun',je:'Column subtraction',ind:'Murid dapat menentukan hasil operasi hitung pengurangan bilangan.',lv:'C3',bt:'Isian',
+teori:[['Susun bilangan dengan nilai tempat lurus, kurangkan mulai dari <b>satuan</b>.','Line up place values and subtract from the ones.'],
+['Jika angka atas lebih kecil, <b>pinjam 1</b> dari kolom sebelah kiri (1 puluhan = 10 satuan, 1 ratusan = 10 puluhan).','If the top digit is smaller, borrow 1 from the left.'],
+['Untuk bilangan berakhiran nol seperti 700 atau 1.000, peminjaman berantai: 700 = 6 ratusan + 9 puluhan + 10 satuan.','With zeros (700, 1,000), borrowing passes along the zeros.']],
+key:'Cek jawaban pengurangan dengan penjumlahan: hasil + pengurang = bilangan awal.',
+ex:'<span class="mono">  7 ¹² ¹2\n  8  3  2\n− 4  5  7\n─────────\n  3  7  5</span><br>2 &lt; 7 pinjam → 12−7 = 5 · 2 &lt; 5 pinjam → 12−5 = 7 · 7−4 = 3',
+q:[
+{t:'isi',q:'832 − 457 = …',e:'832 − 457 = …',a:'375',p:'Satuan: 12 − 7 = 5 (pinjam). Puluhan: 2 − 5 tidak bisa, pinjam → 12 − 5 = 7. Ratusan: 7 − 4 = 3. Hasil <b>375</b>. Cek: 375 + 457 = 832 ✓'},
+{t:'isi',q:'700 − 286 = …',e:'700 − 286 = …',a:'414',p:'700 = 6 ratusan + 9 puluhan + 10 satuan. 10 − 6 = 4; 9 − 8 = 1; 6 − 2 = 4. Hasil <b>414</b>.'},
+{t:'isi',q:'1.000 − 638 = …',e:'1,000 − 638 = …',a:'362',p:'1.000 = 9 ratusan + 9 puluhan + 10 satuan. 10 − 8 = 2; 9 − 3 = 6; 9 − 6 = 3. Hasil <b>362</b>. Cek: 362 + 638 = 1.000 ✓'}]},
+
+{no:19,bab:2,j:'Tabel Turnamen dan Total Poin',je:'Tournament table and total points',ind:'Disajikan tabel hasil turnamen dan aturan poin, murid dapat menghitung serta membandingkan total poin.',lv:'C4',bt:'Benar-Salah',
+teori:[['Baca <b>aturan poin</b> dengan teliti, misalnya: menang = 3, seri = 1, kalah = 0.','Read the points rule carefully, e.g. win 3, draw 1, loss 0.'],
+['Hitung poin tiap tim: poin menang + poin seri. Contoh menang 4 kali: 3 + 3 + 3 + 3 = 12.','Total points = win points + draw points.'],
+['Untuk soal <b>Benar-Salah</b>, hitung dulu semua total, lalu cocokkan setiap pernyataan.','For true/false, compute every total first, then judge each statement.']],
+key:'Selisih poin = poin besar − poin kecil.',
+ex:'Tim Garuda: menang 4, seri 2, kalah 1<br>Poin = (4 × 3) + (2 × 1) + 0 = 12 + 2 = <b>14</b>',
+q:[
+{t:'bs',q:'Aturan: menang = 3 poin, seri = 1 poin, kalah = 0 poin.'+T(['Tim','Menang','Seri','Kalah'],[['Garuda','4','2','1'],['Elang','3','4','0'],['Rajawali','5','0','2']])+'Tentukan Benar atau Salah.',e:'Win 3, draw 1, loss 0. True or false?',s:[['Poin Tim Garuda adalah 14.',1],['Tim Elang memiliki poin paling sedikit.',1],['Tim Rajawali unggul 2 poin dari Tim Garuda.',0],['Total poin ketiga tim adalah 42.',1]],p:'Garuda 12 + 2 = 14; Elang 9 + 4 = 13; Rajawali 15 + 0 = 15.<br>(1) Benar. (2) Benar, 13 paling kecil. (3) Salah, selisihnya 15 − 14 = 1. (4) Benar, 14 + 13 + 15 = 42.'},
+{t:'bs',q:'Aturan: menang = 2 poin, seri = 1 poin, kalah = 0 poin.'+T(['Tim','Menang','Seri','Kalah'],[['Merah','5','1','2'],['Biru','4','3','1'],['Hijau','6','0','2']])+'Tentukan Benar atau Salah.',e:'Win 2, draw 1, loss 0. True or false?',s:[['Tim Merah dan Tim Biru memiliki poin yang sama.',1],['Tim Hijau menjadi juara dengan 12 poin.',1],['Selisih poin Tim Hijau dan Tim Biru adalah 2.',0],['Jika Tim Biru menang sekali lagi, poinnya menjadi 13.',1]],p:'Merah 10 + 1 = 11; Biru 8 + 3 = 11; Hijau 12 + 0 = 12.<br>(1) Benar. (2) Benar. (3) Salah, 12 − 11 = 1. (4) Benar, 11 + 2 = 13.'},
+{t:'bs',q:'Poin lomba cerdas cermat tiap babak:'+T(['Regu','Babak 1','Babak 2','Babak 3'],[['A','120','85','140'],['B','135','110','95'],['C','100','150','90']])+'Tentukan Benar atau Salah.',e:'Quiz points per round. True or false?',s:[['Total poin Regu A adalah 345.',1],['Total poin Regu B sama dengan Regu C.',1],['Regu C mendapat poin tertinggi di babak 2.',1],['Selisih total poin Regu A dan Regu B adalah 15.',0]],p:'A: 120 + 85 + 140 = 345. B: 135 + 110 + 95 = 340. C: 100 + 150 + 90 = 340.<br>(1) Benar. (2) Benar. (3) Benar (150). (4) Salah, 345 − 340 = 5.'}]},
+
+{no:22,bab:2,j:'Tabel Persediaan Koperasi',je:'Co-op stock table',ind:'Disajikan tabel persediaan koperasi, murid dapat mengidentifikasi jumlah, perbandingan, dan sisa barang.',lv:'C4',bt:'Pilihan Ganda Kompleks',
+teori:[['<b>Jumlah</b> → tambahkan. <b>Sisa</b> → persediaan awal − terjual. <b>Terjual</b> → persediaan awal − sisa.','Total → add; left → start − sold; sold → start − left.'],
+['Untuk <b>membandingkan</b>, hitung dulu angkanya, baru gunakan “lebih banyak/lebih sedikit”.','Compute first, then compare.'],
+['Tambahkan satu kolom “sisa” atau “terjual” di samping tabel agar tidak bingung.','Add a helper column for left or sold.']],
+key:'Pernyataan PG Kompleks bisa benar semua, sebagian, atau satu saja. Hitung semuanya!',
+ex:'Buku tulis: awal 450, terjual 285 → sisa 450 − 285 = <b>165</b>',
+q:[
+{t:'pgk',q:'Persediaan koperasi sekolah:'+T(['Barang','Persediaan awal','Terjual'],[['Buku tulis','450','285'],['Pensil','375','190'],['Penghapus','280','145']])+'Pilih <b>semua</b> pernyataan yang benar.',e:'Choose all true statements.',o:['Sisa buku tulis 165','Sisa pensil lebih sedikit daripada sisa buku tulis','Jumlah persediaan awal semua barang 1.105','Sisa penghapus 135'],a:[0,2,3],p:'Sisa: buku 165, pensil 185, penghapus 135. Awal: 450 + 375 + 280 = 1.105.<br>(2) Salah, sisa pensil 185 lebih banyak dari 165.'},
+{t:'pgk',q:'Persediaan kantin koperasi:'+T(['Barang','Persediaan awal','Terjual'],[['Susu kotak','320','175'],['Roti','265','198'],['Air mineral','410','236']])+'Pilih <b>semua</b> pernyataan yang benar.',e:'Choose all true statements.',o:['Barang yang paling sedikit terjual adalah roti','Sisa roti 67','Sisa susu kotak lebih banyak daripada sisa air mineral','Total barang yang terjual 609'],a:[1,3],p:'Sisa: susu 145, roti 67, air 174. Terjual paling sedikit: susu (175), bukan roti. Total terjual: 175 + 198 + 236 = 609.<br>Benar: pernyataan 2 dan 4.'},
+{t:'pgk',q:'Data koperasi pada akhir bulan:'+T(['Barang','Persediaan awal','Sisa'],[['Kertas lipat','500','137'],['Lem','248','59'],['Gunting','156','78']])+'Pilih <b>semua</b> pernyataan yang benar.',e:'Choose all true statements.',o:['Kertas lipat terjual 363','Lem terjual lebih banyak daripada gunting','Gunting terjual 88','Total sisa semua barang 284'],a:[0,1],p:'Terjual = awal − sisa: kertas 363, lem 189, gunting 78. Total sisa: 137 + 59 + 78 = 274.<br>(3) Salah (78). (4) Salah (274).'}]},
+
+{no:25,bab:2,j:'Uraian: Siswa yang Belum Punya Perangkat',je:'Word problem: students without a device',ind:'Disajikan masalah jumlah siswa dan kepemilikan perangkat, murid dapat menghitung siswa yang belum memiliki perangkat.',lv:'C3',bt:'Uraian',
+teori:[['Soal uraian ditulis lengkap: <b>Diketahui – Ditanya – Jawab – Kesimpulan</b>.','Write out: Given – Asked – Working – Conclusion.'],
+['Langkah 1: jumlahkan siswa yang <b>sudah punya</b> perangkat.','Step 1: add the students who already have a device.'],
+['Langkah 2: <b>Belum punya = seluruh siswa − sudah punya</b>.','Step 2: without = all students − with a device.']],
+key:'Jika jumlah siswa tersebar di beberapa kelas/sekolah, jumlahkan dulu seluruh siswanya.',
+ex:'Diketahui: 685 siswa; 248 punya laptop; 197 punya tablet.<br>Ditanya: siswa yang belum punya perangkat.<br>Jawab: 248 + 197 = 445 → 685 − 445 = 240<br>Kesimpulan: <b>240 siswa</b> belum punya perangkat.',
+q:[
+{t:'ur',q:'Di sebuah sekolah terdapat 685 siswa. Sebanyak 248 siswa memiliki laptop dan 197 siswa memiliki tablet (setiap siswa paling banyak punya satu perangkat). Berapa siswa yang belum memiliki perangkat?',e:'685 students; 248 have a laptop and 197 a tablet. How many have no device?',a:'240',u:'siswa',p:'<p>Diketahui: 685 siswa, 248 laptop, 197 tablet.</p><p>Sudah punya: 248 + 197 = 445</p><p>Belum punya: 685 − 445 = 240</p><p>Jadi, <b>240 siswa</b> belum memiliki perangkat.</p>'},
+{t:'ur',q:'Siswa kelas 4 di tiga sekolah berjumlah 156, 172, dan 168 siswa. Sebanyak 287 siswa sudah memiliki kamus. Berapa siswa yang belum memiliki kamus?',e:'Grade 4 has 156, 172 and 168 students in three schools; 287 own a dictionary. How many do not?',a:'209',u:'siswa',p:'<p>Seluruh siswa: 156 + 172 + 168 = 496</p><p>Belum punya: 496 − 287 = 209</p><p>Jadi, <b>209 siswa</b> belum memiliki kamus.</p>'},
+{t:'ur',q:'Ada 900 siswa mengikuti kelas daring. Sebanyak 315 siswa memiliki laptop, 268 siswa memiliki HP, dan 142 siswa memiliki tablet (masing-masing hanya satu perangkat). Berapa siswa yang belum memiliki perangkat?',e:'900 students; 315 laptops, 268 phones, 142 tablets. How many have no device?',a:'175',u:'siswa',p:'<p>Sudah punya: 315 + 268 + 142 = 725</p><p>Belum punya: 900 − 725 = 175</p><p>Jadi, <b>175 siswa</b> belum memiliki perangkat.</p>'}]},
+
+/* ============ BAB 3 ============ */
+{no:10,bab:3,j:'Sifat-sifat Operasi Perkalian',je:'Properties of multiplication',ind:'Murid dapat mengidentifikasi sifat operasi hitung pada perkalian.',lv:'C2',bt:'Pilihan Ganda',
+teori:[['<b>Komutatif (pertukaran)</b>: a × b = b × a. Contoh 7 × 9 = 9 × 7 = 63.','Commutative: order can be swapped.'],
+['<b>Asosiatif (pengelompokan)</b>: (a × b) × c = a × (b × c). Contoh (2 × 5) × 8 = 2 × (5 × 8) = 80.','Associative: grouping can change.'],
+['<b>Distributif (penyebaran)</b>: a × (b + c) = (a × b) + (a × c). Contoh 6 × 13 = 6 × (10 + 3) = 60 + 18 = 78.','Distributive: multiply each part of a sum.']],
+key:'Tukar posisi → komutatif. Pindah kurung → asosiatif. Kurung berisi + atau − dipecah → distributif.',
+ex:'4 × 25 × 7 = (4 × 25) × 7 = 100 × 7 = <b>700</b> (asosiatif membuat hitungan mudah)',
+q:[
+{t:'pg',q:'7 × 9 = 9 × 7 menunjukkan sifat …',e:'7 × 9 = 9 × 7 shows which property?',o:['asosiatif','komutatif','distributif','penjumlahan'],a:1,p:'Posisi bilangan ditukar, hasil tetap 63 → sifat <b>komutatif</b>.'},
+{t:'pg',q:'(2 × 5) × 8 = 2 × (5 × 8) menunjukkan sifat …',e:'(2 × 5) × 8 = 2 × (5 × 8) shows which property?',o:['komutatif','distributif','asosiatif','penjumlahan'],a:2,p:'Urutan bilangan sama, yang berpindah tanda kurung (pengelompokan) → <b>asosiatif</b>.'},
+{t:'pg',q:'6 × (10 + 3) = (6 × 10) + (6 × 3) menunjukkan sifat …',e:'6 × (10 + 3) = (6 × 10) + (6 × 3) shows which property?',o:['distributif','komutatif','asosiatif','pengelompokan'],a:0,p:'6 dikalikan ke setiap bilangan dalam kurung → <b>distributif</b>. Hasilnya 60 + 18 = 78.'}]},
+
+{no:11,bab:3,j:'Soal Lusin',je:'Dozen problems',ind:'Disajikan konteks lusin, murid dapat menghitung hasil operasi hitung bilangan.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['<b>1 lusin = 12 buah</b>.','1 dozen = 12 items.'],
+['Lusin → buah: <b>kalikan 12</b>. Contoh 4 lusin = 4 × 12 = 48 buah.','Dozens to items: multiply by 12.'],
+['Buah → lusin: <b>bagi 12</b>. Contoh 96 buah = 96 : 12 = 8 lusin.','Items to dozens: divide by 12.']],
+key:'Jika ada “terjual/dipakai”, ubah dulu ke buah, baru dikurangi.',
+ex:'6 lusin pensil, terjual 25 batang<br>6 × 12 = 72 → 72 − 25 = <b>47 batang</b>',
+q:[
+{t:'pg',q:'Ibu membeli 4 lusin piring. Banyak piring yang dibeli Ibu adalah …',e:'Mother buys 4 dozen plates. How many plates?',o:['36','40','48','52'],a:2,p:'4 × 12 = <b>48</b> piring.'},
+{t:'pg',q:'Toko memiliki 6 lusin pensil. Kemudian terjual 25 batang. Sisa pensil adalah …',e:'6 dozen pencils, 25 sold. How many are left?',o:['57','47','37','72'],a:1,p:'6 × 12 = 72 → 72 − 25 = <b>47</b> batang.'},
+{t:'pg',q:'Ada 96 buku yang akan dikemas per lusin. Banyak kemasan yang diperlukan adalah …',e:'96 books packed by the dozen. How many packs?',o:['8 lusin','6 lusin','9 lusin','12 lusin'],a:0,p:'96 : 12 = <b>8 lusin</b>. Cek: 8 × 12 = 96 ✓'}]},
+
+{no:12,bab:3,j:'Kelipatan pada Rentang Tertentu',je:'Multiples within a range',ind:'Murid dapat menentukan kelipatan bilangan pada rentang tertentu.',lv:'C2',bt:'Pilihan Ganda',
+teori:[['<b>Kelipatan</b> sebuah bilangan adalah hasil kali bilangan itu dengan 1, 2, 3, 4, … Kelipatan 6: 6, 12, 18, 24, 30, …','Multiples are the number times 1, 2, 3, …'],
+['“<b>Antara</b> 20 dan 40” berarti lebih dari 20 dan kurang dari 40 (20 dan 40 tidak ikut).','“Between 20 and 40” excludes 20 and 40.'],
+['Tulis kelipatan satu per satu sampai melewati batas atas, lalu ambil yang berada di dalam rentang.','List multiples until you pass the upper limit, then keep those inside.']],
+key:'Kelipatan selalu bisa dibagi habis oleh bilangan asalnya.',
+ex:'Kelipatan 7 antara 30 dan 60:<br>7, 14, 21, 28, <b>35, 42, 49, 56</b>, 63 → yang di dalam rentang: 35, 42, 49, 56',
+q:[
+{t:'pg',q:'Kelipatan 6 yang terletak antara 20 dan 40 adalah …',e:'Multiples of 6 between 20 and 40 are …',o:['18, 24, 30, 36','24, 30, 36','24, 30, 36, 42','20, 26, 32, 38'],a:1,p:'Kelipatan 6: 6, 12, 18, <b>24, 30, 36</b>, 42. Yang antara 20 dan 40: 24, 30, 36.'},
+{t:'pg',q:'Kelipatan 7 yang terletak antara 30 dan 60 adalah …',e:'Multiples of 7 between 30 and 60 are …',o:['28, 35, 42, 49','35, 42, 49','35, 42, 49, 56','35, 42, 49, 56, 63'],a:2,p:'7, 14, 21, 28, <b>35, 42, 49, 56</b>, 63. Yang antara 30 dan 60: 35, 42, 49, 56.'},
+{t:'pg',q:'Banyak bilangan kelipatan 9 yang terletak antara 10 dan 50 adalah …',e:'How many multiples of 9 are between 10 and 50?',o:['3','4','5','6'],a:1,p:'9, <b>18, 27, 36, 45</b>, 54. Yang antara 10 dan 50 ada <b>4</b> bilangan.'}]},
+
+{no:13,bab:3,j:'Soal Cerita Pembagian',je:'Division word problems',ind:'Disajikan sebuah cerita, murid dapat menentukan hasil operasi hitung pembagian bilangan.',lv:'C3',bt:'Pilihan Ganda',
+teori:[['Kata kunci pembagian: <i>dibagi rata, sama banyak, setiap, masing-masing</i>.','Division keywords: shared equally, each.'],
+['Pembagian adalah <b>kebalikan perkalian</b>: 84 : 7 = □ artinya 7 × □ = 84.','Division is the inverse of multiplication.'],
+['Untuk bilangan besar, pecah jadi bagian yang mudah: 84 : 7 = (70 : 7) + (14 : 7) = 10 + 2 = 12.','Split into easy parts.']],
+key:'Cek hasil pembagian dengan perkalian.',
+ex:'96 siswa dibagi menjadi 6 kelompok<br>96 = 60 + 36 → 60 : 6 = 10, 36 : 6 = 6 → <b>16 siswa</b> tiap kelompok',
+q:[
+{t:'pg',q:'Ada 84 kue yang dimasukkan ke dalam 7 kotak sama banyak. Banyak kue di setiap kotak adalah …',e:'84 cakes into 7 boxes equally. How many per box?',o:['11','12','13','14'],a:1,p:'84 : 7 = (70 : 7) + (14 : 7) = 10 + 2 = <b>12</b> kue.'},
+{t:'pg',q:'Sebanyak 96 siswa dibagi menjadi 6 kelompok sama banyak. Banyak siswa di setiap kelompok adalah …',e:'96 students in 6 equal groups. How many per group?',o:['14','15','16','18'],a:2,p:'96 : 6 = (60 : 6) + (36 : 6) = 10 + 6 = <b>16</b> siswa.'},
+{t:'pg',q:'Kakak memiliki 90 kelereng yang dibagikan sama banyak kepada 5 adiknya. Setiap adik mendapat …',e:'90 marbles shared equally among 5 children. Each gets …',o:['18 kelereng','15 kelereng','20 kelereng','45 kelereng'],a:0,p:'90 : 5 = (50 : 5) + (40 : 5) = 10 + 8 = <b>18</b> kelereng.'}]},
+
+{no:17,bab:3,j:'Faktor Persekutuan',je:'Common factors',ind:'Murid dapat menentukan faktor persekutuan dari dua bilangan.',lv:'C2',bt:'Isian',
+teori:[['<b>Faktor</b> adalah bilangan yang dapat membagi habis. Cari dengan pasangan perkalian: 12 = 1 × 12 = 2 × 6 = 3 × 4 → faktor 12: 1, 2, 3, 4, 6, 12.','Factors divide exactly; find them in multiplication pairs.'],
+['<b>Faktor persekutuan</b> = faktor yang dimiliki <b>kedua</b> bilangan.','Common factors are factors shared by both numbers.'],
+['<b>Faktor Persekutuan Terbesar (FPB)</b> = faktor persekutuan yang paling besar.','The greatest common factor (GCF) is the largest one.']],
+key:'1 selalu menjadi faktor persekutuan dari dua bilangan apa pun.',
+ex:'Faktor 12: 1, 2, 3, 4, 6, 12<br>Faktor 18: 1, 2, 3, 6, 9, 18<br>Faktor persekutuan: <b>1, 2, 3, 6</b> → FPB = 6',
+q:[
+{t:'isi',set:1,q:'Faktor persekutuan dari 12 dan 18 adalah …',e:'Common factors of 12 and 18 are …',a:'1, 2, 3, 6',h:'Tulis semua faktor dipisah koma.',p:'Faktor 12: 1, 2, 3, 4, 6, 12. Faktor 18: 1, 2, 3, 6, 9, 18. Yang sama: <b>1, 2, 3, 6</b>.'},
+{t:'isi',set:1,q:'Faktor persekutuan dari 16 dan 24 adalah …',e:'Common factors of 16 and 24 are …',a:'1, 2, 4, 8',h:'Tulis semua faktor dipisah koma.',p:'Faktor 16: 1, 2, 4, 8, 16. Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24. Yang sama: <b>1, 2, 4, 8</b>.'},
+{t:'isi',q:'Faktor persekutuan <b>terbesar</b> dari 20 dan 30 adalah …',e:'The greatest common factor of 20 and 30 is …',a:'10',p:'Faktor 20: 1, 2, 4, 5, 10, 20. Faktor 30: 1, 2, 3, 5, 6, 10, 15, 30. Persekutuan: 1, 2, 5, 10 → terbesar <b>10</b>.'}]},
+
+{no:18,bab:3,j:'Bilangan Hilang dengan Sifat Komutatif',je:'Missing numbers using the commutative property',ind:'Murid dapat menentukan bilangan yang belum diketahui berdasarkan sifat komutatif perkalian.',lv:'C3',bt:'Isian',
+teori:[['Sifat komutatif: <b>a × b = b × a</b>. Bilangan di kiri dan kanan hanya bertukar tempat.','Commutative: a × b = b × a — the numbers just swap places.'],
+['Jadi pada 8 × 12 = 12 × □, bilangan yang hilang adalah bilangan yang “pindah tempat”, yaitu 8. Tidak perlu menghitung hasilnya.','Find which number moved; no need to calculate.'],
+['Jika hasil perkalian diketahui (14 × 5 = 70), maka 5 × 14 juga 70.','If one product is known, the swapped product is the same.']],
+key:'Pasangkan bilangan yang sama di kedua ruas, sisanya adalah jawaban.',
+ex:'□ × 7 = 7 × 13 → di kanan ada 7 dan 13, di kiri sudah ada 7 → □ = <b>13</b>',
+q:[
+{t:'isi',q:'8 × 12 = 12 × … ',e:'8 × 12 = 12 × …',a:'8',p:'Komutatif: 8 dan 12 bertukar tempat → <b>8</b>.'},
+{t:'isi',q:'… × 7 = 7 × 13',e:'… × 7 = 7 × 13',a:'13',p:'Di ruas kanan ada 7 dan 13. Ruas kiri sudah ada 7, jadi □ = <b>13</b>.'},
+{t:'isi',q:'Jika 14 × 5 = 70, maka 5 × 14 = …',e:'If 14 × 5 = 70, then 5 × 14 = …',a:'70',p:'Sifat komutatif: hasilnya sama, <b>70</b>.'}]},
+
+{no:20,bab:3,j:'Data Distribusi Beras',je:'Rice distribution data',ind:'Disajikan data distribusi beras, murid dapat mengidentifikasi hasil perkalian dan pembagian bilangan.',lv:'C4',bt:'Benar-Salah',
+teori:[['Jika diketahui <b>banyak keluarga</b> dan <b>beras per keluarga</b> → total beras = keluarga × beras per keluarga.','Total = families × amount per family.'],
+['Jika diketahui <b>total beras</b> dan <b>banyak keluarga</b> → beras per keluarga = total : banyak keluarga.','Per family = total ÷ families.'],
+['Hitung semua baris tabel dulu, lalu nilai setiap pernyataan.','Work out every row before judging statements.']],
+key:'Karung → kg: kalikan dengan isi satu karung.',
+ex:'Desa Mawar: 12 keluarga × 5 kg = <b>60 kg</b><br>Sukajaya: 84 kg : 7 keluarga = <b>12 kg</b> per keluarga',
+q:[
+{t:'bs',q:'Data pembagian beras:'+T(['Desa','Keluarga','Beras per keluarga'],[['Mawar','12','5 kg'],['Melati','9','6 kg'],['Anggrek','8','7 kg']])+'Tentukan Benar atau Salah.',e:'Rice distribution. True or false?',s:[['Desa Mawar menerima 60 kg beras.',1],['Desa Melati menerima beras paling sedikit.',1],['Desa Anggrek menerima 54 kg beras.',0],['Selisih beras Desa Mawar dan Desa Anggrek adalah 4 kg.',1]],p:'Mawar 12 × 5 = 60; Melati 9 × 6 = 54; Anggrek 8 × 7 = 56.<br>(3) Salah, Anggrek 56 kg. (4) 60 − 56 = 4 ✓'},
+{t:'bs',q:'Beras dibagi rata kepada keluarga di tiap kelurahan:'+T(['Kelurahan','Total beras','Keluarga'],[['Sukamaju','72 kg','8'],['Sukajaya','84 kg','7'],['Sukarami','90 kg','6']])+'Tentukan Benar atau Salah.',e:'Rice shared equally. True or false?',s:[['Setiap keluarga di Sukamaju menerima 9 kg.',1],['Setiap keluarga di Sukajaya menerima 14 kg.',0],['Keluarga di Sukarami menerima beras paling banyak.',1],['Jika Sukamaju mendapat tambahan 8 kg, setiap keluarga menerima 10 kg.',1]],p:'Sukamaju 72 : 8 = 9; Sukajaya 84 : 7 = 12; Sukarami 90 : 6 = 15.<br>(2) Salah, 12 kg. (4) (72 + 8) : 8 = 80 : 8 = 10 ✓'},
+{t:'bs',q:'Koperasi menerima 18 karung beras. Setiap karung berisi 5 kg. Tentukan Benar atau Salah.',e:'18 sacks of 5 kg each. True or false?',s:[['Total beras yang diterima 90 kg.',1],['Jika dibagi rata ke 6 kelompok, setiap kelompok mendapat 3 karung.',1],['Setiap kelompok (dari 6 kelompok) menerima 20 kg beras.',0],['Jika 18 karung dibagi rata ke 9 keluarga, setiap keluarga menerima 10 kg.',1]],p:'18 × 5 = 90 kg. 18 : 6 = 3 karung → 3 × 5 = 15 kg (bukan 20). 18 : 9 = 2 karung → 2 × 5 = 10 kg ✓'}]},
+
+{no:23,bab:3,j:'Membagi Ayam ke Kandang',je:'Sharing chickens among coops',ind:'Disajikan masalah jumlah ayam dan kandang, murid dapat menentukan pembagian yang tepat.',lv:'C4',bt:'Pilihan Ganda Kompleks',
+teori:[['“Sama banyak <b>tanpa sisa</b>” berarti banyak kandang × isi tiap kandang harus <b>tepat</b> sama dengan jumlah ayam.','“Equally with none left” means coops × chickens per coop must equal the total exactly.'],
+['Cek setiap pilihan dengan perkalian. Contoh 48 ayam: 6 × 8 = 48 ✓, 5 × 9 = 45 ✗.','Check each option by multiplying.'],
+['Banyak kandang yang mungkin adalah <b>faktor</b> dari jumlah ayam.','Possible numbers of coops are factors of the total.']],
+key:'Jika hasil kali kurang atau lebih dari jumlah ayam, pembagian itu tidak tepat.',
+ex:'60 ayam ke 5 kandang → 60 : 5 = 12 ekor<br>60 ayam ke 8 kandang → 8 × 7 = 56, sisa 4 → <b>tidak tepat</b>',
+q:[
+{t:'pgk',q:'Pak Budi memiliki 48 ekor ayam yang akan dimasukkan ke kandang sama banyak tanpa sisa. Pilih <b>semua</b> cara yang tepat.',e:'48 chickens shared equally with none left. Choose all correct ways.',o:['6 kandang, masing-masing 8 ekor','5 kandang, masing-masing 9 ekor','4 kandang, masing-masing 12 ekor','7 kandang, masing-masing 7 ekor'],a:[0,2],p:'6 × 8 = 48 ✓; 5 × 9 = 45 ✗; 4 × 12 = 48 ✓; 7 × 7 = 49 ✗.'},
+{t:'pgk',q:'Pak Rudi memiliki 60 ekor ayam dan 5 kandang. Ayam dibagi sama banyak. Pilih <b>semua</b> pernyataan yang benar.',e:'60 chickens, 5 coops, shared equally. Choose all true statements.',o:['Setiap kandang berisi 12 ekor','Jika kandang ditambah 1, setiap kandang berisi 10 ekor','Jika kandang hanya 4, setiap kandang berisi 16 ekor','60 ayam dapat dibagi rata ke 8 kandang tanpa sisa'],a:[0,1],p:'60 : 5 = 12 ✓; 60 : 6 = 10 ✓; 60 : 4 = 15 (bukan 16) ✗; 8 × 7 = 56, sisa 4 ✗.'},
+{t:'pgk',q:'Seorang peternak memiliki 72 ekor ayam. Pilih <b>semua</b> cara membagi ayam ke kandang sama banyak tanpa sisa.',e:'72 chickens. Choose all ways with none left.',o:['9 kandang, masing-masing 8 ekor','8 kandang, masing-masing 9 ekor','6 kandang, masing-masing 11 ekor','12 kandang, masing-masing 6 ekor'],a:[0,1,3],p:'9 × 8 = 72 ✓; 8 × 9 = 72 ✓; 6 × 11 = 66 ✗ (seharusnya 6 × 12); 12 × 6 = 72 ✓.'}]},
+
+{no:24,bab:3,j:'Uraian: Kandang dan Hewan Ternak',je:'Word problem: pens and livestock',ind:'Disajikan data kandang dan hewan ternak, murid dapat menghitung jumlah tiap jenis, jumlah seluruh hewan, dan kebutuhan rumput mingguan.',lv:'C3',bt:'Uraian',
+teori:[['<b>Jumlah tiap jenis</b> = banyak kandang × isi tiap kandang.','Each kind = pens × animals per pen.'],
+['<b>Jumlah seluruh hewan</b> = jumlahkan semua jenis.','All animals = add every kind.'],
+['<b>Kebutuhan rumput</b>: per hari = banyak hewan × rumput per hewan; per minggu = kebutuhan per hari × 7.','Grass per day = animals × grass each; per week = × 7.']],
+key:'1 minggu = 7 hari.',
+ex:'2 kandang × 3 kambing = 6 kambing<br>Rumput per hari: 6 × 2 kg = 12 kg<br>Seminggu: 12 × 7 = <b>84 kg</b>',
+q:[
+{t:'ur',q:'Pak Tani memiliki 4 kandang kambing, setiap kandang berisi 6 kambing. Ia juga memiliki 3 kandang sapi, setiap kandang berisi 2 sapi. Berapa jumlah seluruh hewan ternak Pak Tani?',e:'4 pens of 6 goats and 3 pens of 2 cows. How many animals in total?',a:'30',u:'ekor',p:'<p>Kambing: 4 × 6 = 24 ekor</p><p>Sapi: 3 × 2 = 6 ekor</p><p>Seluruhnya: 24 + 6 = <b>30 ekor</b></p>'},
+{t:'ur',q:'Seorang peternak memiliki 5 kandang domba, setiap kandang berisi 7 domba, dan 2 kandang kerbau, setiap kandang berisi 3 kerbau. Berapa jumlah seluruh hewannya?',e:'5 pens of 7 sheep and 2 pens of 3 buffalo. How many animals?',a:'41',u:'ekor',p:'<p>Domba: 5 × 7 = 35 ekor</p><p>Kerbau: 2 × 3 = 6 ekor</p><p>Seluruhnya: 35 + 6 = <b>41 ekor</b></p>'},
+{t:'ur',q:'Peternak memiliki 2 kandang, setiap kandang berisi 3 kambing. Setiap kambing membutuhkan 2 kg rumput per hari. Berapa kg rumput yang dibutuhkan dalam 1 minggu?',e:'2 pens of 3 goats; each goat eats 2 kg of grass a day. How much grass per week?',a:'84',u:'kg',p:'<p>Kambing: 2 × 3 = 6 ekor</p><p>Rumput per hari: 6 × 2 = 12 kg</p><p>Rumput 1 minggu: 12 × 7 = <b>84 kg</b></p>'}]}
+];
+
+/* ---------- state ---------- */
+let S={};try{S=JSON.parse(localStorage.getItem('sas4')||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('sas4',JSON.stringify(S))}catch(e){}};
+let cur=0,sel={};
+const $=id=>document.getElementById(id);
+const L='ABCD';
+const norm=s=>String(s).toLowerCase().replace(/\s|\./g,'').replace(/;/g,',').replace(/kg|ekor|siswa/g,'').replace(/,+$/,'');
+const setN=s=>norm(s).split(',').filter(Boolean).map(Number).sort((a,b)=>a-b).join(',');
+
+function score(){
+ let c=0,done=0;
+ P.forEach((p,i)=>{let k=0;p.q.forEach((q,j)=>{if(S[i+'-'+j])k++});c+=k;if(k===3)done++});
+ $('sc').textContent=c;$('scb').style.width=(c/75*100)+'%';$('scp').textContent='Poin tuntas: '+done+' / 25';
+ board();
+}
+function board(){
+ $('board').innerHTML=BAB.map(b=>`<div class="bab"><h3><span style="background:${b.c}"></span>Bab ${b.n} · ${b.t}</h3>${P.map((p,i)=>p.bab!==b.n?'':(()=>{const k=p.q.filter((q,j)=>S[i+'-'+j]).length;return `<button class="chip${i===cur?' on':''}" style="${i===cur?'background:'+b.c:''}" data-i="${i}" aria-label="Soal nomor ${p.no}">${p.no}${k?`<span class="d">${k}/3</span>`:''}</button>`})()).join('')}</div>`).join('');
+}
+function qHTML(q,i,j){
+ const id=i+'-'+j;let body='';
+ if(q.t==='pg'||q.t==='pgk')body=`<div class="opts">${q.o.map((o,k)=>`<button class="op" type="button" data-q="${id}" data-k="${k}"><span class="L">${q.t==='pgk'?'☐':L[k]}</span><span>${o}</span></button>`).join('')}</div>`;
+ if(q.t==='bs')body=`<table class="bs">${q.s.map((s,k)=>`<tr><td>${s[0]}</td><td class="c"><button class="tg" type="button" data-q="${id}" data-k="${k}" data-v="1">Benar</button> <button class="tg" type="button" data-q="${id}" data-k="${k}" data-v="0">Salah</button></td></tr>`).join('')}</table>`;
+ if(q.t==='isi'||q.t==='ur')body=`<div class="inp"><input id="in-${id}" inputmode="${q.set||q.h?'text':'numeric'}" autocomplete="off" placeholder="${q.t==='ur'?'Jawaban akhir':'Jawaban'}" aria-label="Jawaban soal ${j+1}">${q.u?`<span>${q.u}</span>`:''}</div>${q.h?`<div class="hint">${q.h}</div>`:''}${q.t==='ur'?'<div class="hint">Tuliskan langkah di buku: Diketahui – Ditanya – Jawab – Kesimpulan, lalu isi jawaban akhirnya di sini.</div>':''}`;
+ const tl={pg:'Pilih satu jawaban.',pgk:'Pilih lebih dari satu jawaban.',bs:'Pilih Benar atau Salah untuk setiap pernyataan.',isi:'',ur:''}[q.t];
+ return `<div class="q" id="q-${id}"><div class="qh"><span class="qn">${j+1}</span><div><div class="qt">${q.q}</div><p class="en">${q.e}</p>${tl?`<div class="hint">${tl}</div>`:''}</div></div>${body}<div class="act"><button class="btn" type="button" data-chk="${id}">Periksa</button><button class="btn g" type="button" data-pb="${id}">Pembahasan</button><span class="fb" id="fb-${id}"></span></div><div class="pb" id="pb-${id}">${q.p}</div></div>`;
+}
+function render(){
+ const p=P[cur],b=BAB[p.bab-1];sel={};
+ $('main').innerHTML=`<article class="page">
+ <div class="ph" style="background:${b.c}"><div class="meta"><span class="tag">Soal no. ${p.no}</span><span class="tag">Bab ${b.n}: ${b.t}</span><span class="tag">${p.lv}</span><span class="tag">${p.bt}</span></div>
+ <h2>${p.j}</h2><p class="en">${p.je}</p><p class="ind"><b>Indikator:</b> ${p.ind}</p></div>
+ <section class="sec teori"><h3><span class="n">1</span>Pembahasan Inti</h3>
+ ${p.teori.map(t=>`<div class="blk"><p>${t[0]}</p><p class="en">${t[1]}</p></div>`).join('')}
+ <div class="key"><b class="t">Ingat!</b>${p.key}</div>
+ <div class="ex"><div class="h">Contoh</div>${p.ex}</div></section>
+ <section class="sec"><h3><span class="n">2</span>Latihan Soal</h3>${p.q.map((q,j)=>qHTML(q,cur,j)).join('')}</section>
+ <div class="nav"><button class="btn g" type="button" id="prev" ${cur?'':'disabled'}>← Poin sebelumnya</button><button class="btn" type="button" id="next" ${cur<P.length-1?'':'disabled'}>Poin berikutnya →</button></div></article>`;
+ p.q.forEach((q,j)=>{if(S[cur+'-'+j]!==undefined)mark(cur+'-'+j,S[cur+'-'+j],true)});
+ board();
+}
+function mark(id,ok,restored){
+ const el=$('q-'+id),fb=$('fb-'+id);
+ el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);
+ fb.className='fb '+(ok?'ok':'bad');
+ fb.textContent=restored?(ok?'✓ Sudah benar':'Belum benar, coba lagi'):(ok?'✓ Benar! Hebat!':'✗ Belum tepat. Coba lagi atau lihat pembahasan.');
+}
+function check(id){
+ const [i,j]=id.split('-').map(Number),q=P[i].q[j];let ok=false;
+ const btns=[...document.querySelectorAll(`[data-q="${id}"]`)];
+ if(q.t==='pg'){const v=sel[id];if(v===undefined)return hintMsg(id);ok=v===q.a;btns.forEach(b=>{const k=+b.dataset.k;b.classList.remove('right','wrong');if(k===v)b.classList.add(ok?'right':'wrong')})}
+ if(q.t==='pgk'){const v=sel[id]||[];if(!v.length)return hintMsg(id);ok=v.length===q.a.length&&q.a.every(x=>v.includes(x));btns.forEach(b=>{const k=+b.dataset.k;b.classList.remove('right','wrong');if(v.includes(k))b.classList.add(q.a.includes(k)?'right':'wrong')})}
+ if(q.t==='bs'){const v=sel[id]||{};if(Object.keys(v).length<q.s.length)return hintMsg(id,'Lengkapi semua pernyataan dulu.');ok=q.s.every((s,k)=>v[k]===s[1]);btns.forEach(b=>{const k=+b.dataset.k,val=+b.dataset.v;b.classList.remove('right','wrong');if(v[k]===val)b.classList.add(val===q.s[k][1]?'right':'wrong')})}
+ if(q.t==='isi'||q.t==='ur'){const v=$('in-'+id).value;if(!v.trim())return hintMsg(id);ok=q.set?setN(v)===setN(q.a):norm(v)===norm(q.a)}
+ S[id]=ok;save();mark(id,ok);score();
+}
+function hintMsg(id,m){const fb=$('fb-'+id);fb.className='fb bad';fb.textContent=m||'Jawab dulu, ya.'}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.i!==undefined){cur=+t.dataset.i;render();$('main').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.id==='prev'&&cur>0){cur--;render();$('main').scrollIntoView({behavior:'smooth'});return}
+ if(t.id==='next'&&cur<P.length-1){cur++;render();$('main').scrollIntoView({behavior:'smooth'});return}
+ if(t.id==='reset'){S={};save();render();score();return}
+ if(t.dataset.chk){check(t.dataset.chk);return}
+ if(t.dataset.pb){$('pb-'+t.dataset.pb).classList.toggle('show');return}
+ if(t.dataset.q){
+  const id=t.dataset.q,[i,j]=id.split('-').map(Number),q=P[i].q[j],k=+t.dataset.k;
+  const btns=[...document.querySelectorAll(`[data-q="${id}"]`)];
+  if(q.t==='pg'){sel[id]=k;btns.forEach(b=>{b.classList.remove('right','wrong');b.classList.toggle('sel',+b.dataset.k===k)})}
+  if(q.t==='pgk'){const a=sel[id]=sel[id]||[];const x=a.indexOf(k);x<0?a.push(k):a.splice(x,1);btns.forEach(b=>{const on=a.includes(+b.dataset.k);b.classList.remove('right','wrong');b.classList.toggle('sel',on);b.querySelector('.L').textContent=on?'☑':'☐'})}
+  if(q.t==='bs'){const o=sel[id]=sel[id]||{};o[k]=+t.dataset.v;btns.filter(b=>+b.dataset.k===k).forEach(b=>{b.classList.remove('right','wrong');b.classList.toggle('sel',+b.dataset.v===o[k])})}
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('in-'))check(e.target.id.slice(3))});
+render();score();
+}
+</script>
+</body>
+</html>
