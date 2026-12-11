@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilangan Cacah sampai 100.000</title>
+<meta name="claude:search" content="An interactive bilingual (Indonesian with English translation) math lesson on reading and writing whole numbers up to 100,000 and finding place value. Students move through warm-up, explanations with worked examples, guided and independent practice, a reflection section and five tasks of ten questions. Questions include multiple choice, checkboxes, fill-in, true/false, sorting, matching and drag-and-drop, each with a collapsible worked solution. It looks like a classroom workbook with a blue header, a left lesson menu, place value charts and abacus pictures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1428);--ink:light-dark(#1b1f33,#e8ebf7);--mut:light-dark(#5a6079,#a5acc6);--band:light-dark(#1f4fd1,#16296b);--sun:#ffc83d;--coral:light-dark(#d9432a,#ff8a6b);--card:light-dark(#f3f6fd,#161d36);--line:light-dark(#dbe1f0,#2b3558);--ok:light-dark(#1e8a4a,#53d68f);--bad:light-dark(#c62828,#ff8a8a);--c1:#d6336c;--c2:#e8590c;--c3:#2b9348;--c4:#1c7ed6;--c5:#7048e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+.en{display:block;font-style:italic;font-size:.86em;color:var(--mut);font-weight:400}
+i.en,h2 i,h3 i,h4 i,summary i,button i{font-style:italic;font-weight:400;opacity:.8}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:14px clamp(16px,3vw,32px);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--sun);opacity:.18;pointer-events:none}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;flex:none}
+.brand b{font:800 15px/1.1 "Baloo 2",sans-serif;letter-spacing:.2px;color:var(--sun);display:block}
+.brand h1{font-size:clamp(19px,2.6vw,27px);color:#fff;margin-top:2px}
+.brand .tr{font-size:14px;color:#dbe4ff;font-style:italic;display:block;margin-top:2px}
+.rulesbtn{background:var(--sun);color:#1b1f33;border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer;min-height:44px;position:relative;z-index:1}
+.modal{position:fixed;inset:0;background:rgb(10 14 30/.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.mbox{background:var(--bg);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgb(0 0 0/.35)}
+.mbox h3{font-size:26px;margin-bottom:12px}
+.mbox ol{padding-left:22px;margin:0 0 18px}.mbox li{margin:10px 0;font-weight:700}
+.mbox .close{background:var(--band);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#ffc83d"/><text x="26" y="35" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="24" fill="#1f4fd1">10⁵</text></svg>
+    <div>
+      <b>Math Tutoring by Deni</b>
+      <h1>Topik: Membaca dan Menulis Bilangan Cacah sampai 100.000 serta Menentukan Nilai Tempatnya</h1>
+      <span class="tr">Topic: Reading and Writing Whole Numbers up to 100,000 and Determining Their Place Value</span>
+    </div>
+  </div>
+  <button class="rulesbtn" id="openRules">Class rules</button>
+</header>
+<div class="modal" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT">
+  <div class="mbox">
+    <h3 id="rulesT">Aturan Kelas <i>Class Rules</i></h3>
+    <ol>
+      <li>Berbicara secara bergantian.<span class="en">Take turns when speaking.</span></li>
+      <li>Meminta izin jika ingin meninggalkan kelas.<span class="en">Ask for permission if you want to leave the class.</span></li>
+      <li>Menyalakan microphone dan camera jika diperlukan.<span class="en">Turn on your microphone and camera when needed.</span></li>
+    </ol>
+    <button class="close" id="closeRules">Tutup <i>Close</i></button>
+  </div>
+</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);max-width:1400px;margin:0 auto}
+nav.side{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+nav.side a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.3}
+nav.side a .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800}
+nav.side a small{display:block;font-weight:600;color:var(--mut);font-size:12.5px;font-style:italic}
+nav.side a .tm{display:block;font-size:12px;color:var(--coral);font-weight:800;font-style:normal}
+nav.side a .sc{margin-left:auto;font-size:12px;font-weight:800;color:var(--mut);white-space:nowrap}
+nav.side a:hover{background:var(--card)}
+nav.side a.on{background:var(--band);color:#fff}nav.side a.on small,nav.side a.on .sc{color:#dbe4ff}nav.side a.on .tm{color:var(--sun)}
+nav.side a.on .n{background:var(--sun);color:#1b1f33;border-color:var(--sun)}
+nav.side h4{font-size:13px;color:var(--mut);margin:16px 10px 6px;font-family:Nunito,sans-serif;font-weight:800}
+main{padding:24px clamp(16px,3vw,40px) 60px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.side{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;max-height:none}nav.side h4{display:none}nav.side a{flex:none;max-width:210px}nav.side a small{display:none}}
+</style>
+<div class="wrap">
+<nav class="side" id="nav" aria-label="Bagian pelajaran / Lesson sections">
+  <h4>Alur Pelajaran <i>Lesson Flow</i></h4>
+  <a href="#warmup"><span class="n">1</span><span>Pemanasan Ulasan Spiral<small>Spiral Review Warm-up</small><span class="tm">00:00–00:10</span></span><span class="sc" data-score="warm"></span></a>
+  <a href="#intro"><span class="n">2</span><span>Pengenalan &amp; Kaitan Dunia Nyata<small>Introduction &amp; Real-World Connection</small><span class="tm">00:10–00:15</span></span><span class="sc" data-score="intro"></span></a>
+  <a href="#review"><span class="n">3</span><span>Mengulang Pengetahuan Awal<small>Review of Prior Knowledge</small><span class="tm">00:15–00:20</span></span><span class="sc" data-score="review"></span></a>
+  <a href="#problem"><span class="n">4</span><span>Pengenalan Masalah<small>Problem Introduction</small><span class="tm">00:20–00:25</span></span><span class="sc" data-score="problem"></span></a>
+  <a href="#guided"><span class="n">5</span><span>Latihan Terbimbing<small>Guided Practice</small><span class="tm">00:25–00:40</span></span><span class="sc" data-score="guided"></span></a>
+  <a href="#independent"><span class="n">6</span><span>Latihan Mandiri<small>Independent Practice</small><span class="tm">00:40–00:55</span></span><span class="sc" data-score="indep"></span></a>
+  <a href="#consolidation"><span class="n">7</span><span>Konsolidasi &amp; Refleksi<small>Consolidation &amp; Reflection</small><span class="tm">00:55–01:00</span></span><span class="sc" data-score="exit"></span></a>
+  <h4>Tugas <i>Tasks</i></h4>
+  <a href="#task-1"><span class="n">T1</span><span>Tugas 1: Membaca Bilangan<small>Task 1: Reading Numbers</small></span><span class="sc" data-score="t1"></span></a>
+  <a href="#task-2"><span class="n">T2</span><span>Tugas 2: Menulis Lambang Bilangan<small>Task 2: Writing Numerals</small></span><span class="sc" data-score="t2"></span></a>
+  <a href="#task-3"><span class="n">T3</span><span>Tugas 3: Nilai Tempat &amp; Nilai Angka<small>Task 3: Place Value &amp; Digit Value</small></span><span class="sc" data-score="t3"></span></a>
+  <a href="#task-4"><span class="n">T4</span><span>Tugas 4: Bentuk Panjang &amp; Menyusun Bilangan<small>Task 4: Expanded Form &amp; Building Numbers</small></span><span class="sc" data-score="t4"></span></a>
+  <a href="#task-5"><span class="n">T5</span><span>Tugas 5: Campuran &amp; Soal Cerita<small>Task 5: Mixed &amp; Word Problems</small></span><span class="sc" data-score="t5"></span></a>
+</nav>
+
+<main id="main">
+<style>
+section.sec{display:none}section.sec.on{display:block}
+.shead{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;border-bottom:3px solid var(--sun);padding-bottom:12px;margin-bottom:18px}
+.shead h2{font-size:clamp(28px,4vw,42px)}
+.shead h2 .en{font-family:Nunito,sans-serif;font-size:17px;margin-top:4px}
+.badge{background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.sscore{font-weight:800;color:var(--mut);font-size:14px}
+main h3{font-size:24px;margin:28px 0 10px;color:var(--band)}
+:root[data-theme=dark] main h3{color:#8fb0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) main h3{color:#8fb0ff}}
+main p{margin:8px 0 12px;max-width:72ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0}
+.rumus{border-left:6px solid var(--sun)}
+.rumus h4,.ex h4,.rule h4{font-size:19px;margin-bottom:6px}
+.ex{border-left:6px solid var(--c4)}
+.rule{border-left:6px solid var(--coral)}
+ol.steps{padding-left:0;list-style:none;margin:8px 0;counter-reset:s}
+ol.steps li{position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--c4);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+ul.pts{padding-left:20px}ul.pts li{margin:8px 0}
+.fig{margin:14px 0;overflow-x:auto}
+.fig svg{display:block;width:100%;max-width:640px;min-width:420px;height:auto}
+.fig.sm svg{max-width:420px;min-width:300px}
+.cap{font-size:14px;color:var(--mut);margin-top:4px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:20px}
+.cards .cd{border-radius:10px;padding:6px 12px;color:#fff}
+.cards .tot{background:var(--ink);color:var(--bg)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800}
+.ladder span{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ladder em{font-style:normal;color:var(--coral);font-size:13px}
+.digits{display:flex;flex-wrap:wrap;gap:6px}
+.digits span{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;color:#fff}
+.world{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}
+.world div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.world svg{width:72px;height:72px}
+.world b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--coral)}
+.sample{font-size:13px;color:var(--mut)}
+table.t{border-collapse:collapse;margin:10px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--card)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:800;color:var(--ink);text-decoration:none;min-height:44px}
+.pager a.nx{background:var(--band);color:#fff;border-color:var(--band);margin-left:auto}
+details.more{margin:10px 0}
+details.more>summary{cursor:pointer;font-weight:800;color:var(--c4);padding:6px 0}
+</style>
+
+<!-- ============ 1. WARM-UP ============ -->
+<section class="sec" id="warmup">
+  <div class="shead">
+    <h2>Pemanasan Ulasan Spiral<span class="en">Spiral Review Warm-up</span></h2>
+    <span class="badge">00:00 – 00:10</span>
+  </div>
+  <p>Sebelum belajar bilangan sampai 100.000, kita ingat kembali bilangan sampai 10.000. Setiap angka dalam sebuah bilangan menempati satu <b>tempat</b>, dan tempat itulah yang menentukan <b>nilai</b> angka tersebut.<span class="en">Before learning numbers up to 100,000, let’s recall numbers up to 10,000. Each digit in a number sits in a <b>place</b>, and that place decides the <b>value</b> of the digit.</span></p>
+  <div class="fig" data-fig="pv" data-n="3582" data-c="4"></div>
+  <p class="cap">Tabel nilai tempat bilangan $3.582$.<span class="en">Place value chart of the number $3.582$.</span></p>
+
+  <div class="box rumus">
+    <h4>Rumus <i>Formula</i></h4>
+    $$\text{Nilai angka} = \text{angka} \times \text{nilai tempat}$$
+    <p class="en">$\text{Digit value} = \text{digit} \times \text{place value}$</p>
+    <p>Bentuk panjang = jumlah semua nilai angka.<span class="en">Expanded form = the sum of all digit values.</span></p>
+    $$3.582 = 3.000 + 500 + 80 + 2$$
+  </div>
+
+  <div class="box ex">
+    <h4>Contoh 1: Nilai angka dan bentuk panjang <i>Example 1: Digit value and expanded form</i></h4>
+    <p>Tentukan nilai angka 5 pada $3.582$, lalu tulis bentuk panjangnya.<span class="en">Find the value of the digit 5 in $3.582$, then write its expanded form.</span></p>
+    <ol class="steps">
+      <li>Tulis tiap angka di tabel nilai tempat: 3 di ribuan, 5 di ratusan, 8 di puluhan, 2 di satuan.<span class="en">Write each digit in the place value chart: 3 in thousands, 5 in hundreds, 8 in tens, 2 in ones.</span></li>
+      <li>Kalikan tiap angka dengan nilai tempatnya: $3 \times 1.000 = 3.000$, $5 \times 100 = 500$, $8 \times 10 = 80$, $2 \times 1 = 2$.<span class="en">Multiply each digit by its place value: $3 \times 1.000 = 3.000$, $5 \times 100 = 500$, $8 \times 10 = 80$, $2 \times 1 = 2$.</span></li>
+      <li>Jadi nilai angka 5 adalah $500$, dan bentuk panjangnya $3.582 = 3.000 + 500 + 80 + 2$.<span class="en">So the value of the digit 5 is $500$, and the expanded form is $3.582 = 3.000 + 500 + 80 + 2$.</span></li>
+      <li>Jika ada angka 0, nilainya $0$ dan boleh tidak ditulis. Contoh: $6.059 = 6.000 + 50 + 9$.<span class="en">If there is a 0, its value is $0$ and it can be left out. Example: $6.059 = 6.000 + 50 + 9$.</span></li>
+    </ol>
+  </div>
+
+  <div class="box ex">
+    <h4>Contoh 2: Membaca bilangan empat angka <i>Example 2: Reading four-digit numbers</i></h4>
+    <p>Bacalah $7.045$.<span class="en">Read $7.045$.</span></p>
+    <ol class="steps">
+      <li>Baca bagian ribuan (angka sebelum titik): 7 → “tujuh ribu”.<span class="en">Read the thousands part (the digit before the dot): 7 → “tujuh ribu” (seven thousand).</span></li>
+      <li>Baca tiga angka sesudah titik: 045 → “empat puluh lima”. Angka 0 tidak dibaca.<span class="en">Read the three digits after the dot: 045 → “empat puluh lima” (forty-five). The 0 is not read.</span></li>
+      <li>Gabungkan: <b>tujuh ribu empat puluh lima</b>.<span class="en">Join them: <b>tujuh ribu empat puluh lima</b> (seven thousand forty-five).</span></li>
+    </ol>
+    <table class="t">
+      <tr><th>Bilangan<span class="en">Number</span></th><th>Dibaca<span class="en">Read as</span></th><th>Catatan<span class="en">Note</span></th></tr>
+      <tr><td>$1.000$</td><td>seribu</td><td>“satu ribu” ditulis “seribu”.<span class="en">“one thousand” is said as one word, “seribu”.</span></td></tr>
+      <tr><td>$2.006$</td><td>dua ribu enam</td><td>Dua angka 0 tidak dibaca.<span class="en">Both zeros are not read.</span></td></tr>
+      <tr><td>$2.060$</td><td>dua ribu enam puluh</td><td>Angka 6 di puluhan → “enam puluh”.<span class="en">6 in the tens place → “enam puluh” (sixty).</span></td></tr>
+      <tr><td>$2.600$</td><td>dua ribu enam ratus</td><td>Angka 6 di ratusan → “enam ratus”.<span class="en">6 in the hundreds place → “enam ratus” (six hundred).</span></td></tr>
+      <tr><td>$3.017$</td><td>tiga ribu tujuh belas</td><td>11–19 dibaca “...belas”; 10 = sepuluh, 11 = sebelas.<span class="en">11–19 are read “...belas”; 10 = sepuluh, 11 = sebelas.</span></td></tr>
+    </table>
+  </div>
+
+  <div class="box ex">
+    <h4>Contoh 3: Membandingkan dan mengurutkan <i>Example 3: Comparing and ordering</i></h4>
+    <p>Bandingkan $6.358$ dan $6.385$.<span class="en">Compare $6.358$ and $6.385$.</span></p>
+    <ol class="steps">
+      <li>Bandingkan angka mulai dari tempat paling kiri (ribuan): $6 = 6$, sama.<span class="en">Compare digits starting from the leftmost place (thousands): $6 = 6$, the same.</span></li>
+      <li>Lanjut ke ratusan: $3 = 3$, sama.<span class="en">Move to the hundreds: $3 = 3$, the same.</span></li>
+      <li>Lanjut ke puluhan: $5 &lt; 8$. Angka pertama yang berbeda menentukan hasilnya, jadi $6.358 &lt; 6.385$.<span class="en">Move to the tens: $5 &lt; 8$. The first different digit decides, so $6.358 &lt; 6.385$.</span></li>
+      <li>Untuk mengurutkan beberapa bilangan, cari yang terkecil dengan cara yang sama, lalu yang berikutnya, dan seterusnya.<span class="en">To order several numbers, find the smallest in the same way, then the next one, and so on.</span></li>
+    </ol>
+  </div>
+
+  <h3>Latihan <i>Exercises</i></h3>
+  <div class="qs" data-set="warm"></div>
+  <div class="pager"><a class="nx" href="#intro">Lanjut <i>Next</i> →</a></div>
+</section>
+
+<!-- ============ 2. INTRO ============ -->
+<section class="sec" id="intro">
+  <div class="shead">
+    <h2>Pengenalan &amp; Kaitan Dunia Nyata<span class="en">Introduction &amp; Real-World Connection</span></h2>
+    <span class="badge">00:10 – 00:15</span>
+  </div>
+  <p>Bilangan sampai 100.000 sering kita temui: jumlah buku di perpustakaan, penonton di stadion, harga barang, atau jumlah penduduk.<span class="en">We often meet numbers up to 100,000: the number of books in a library, spectators in a stadium, prices of things, or the number of people living somewhere.</span></p>
+  <div class="world">
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="14" width="12" height="46" rx="2" fill="#d6336c"/><rect x="24" y="20" width="12" height="40" rx="2" fill="#1c7ed6"/><rect x="38" y="10" width="12" height="50" rx="2" fill="#2b9348"/><rect x="50" y="22" width="11" height="38" rx="2" fill="#e8590c" transform="rotate(12 55 41)"/><rect x="6" y="60" width="60" height="5" rx="2" fill="#7a5c3c"/></svg><b>62.418</b>buku di perpustakaan kota<span class="en">books in the city library</span></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="40" rx="32" ry="20" fill="#1c7ed6"/><ellipse cx="36" cy="40" rx="24" ry="13" fill="#e9ecef"/><ellipse cx="36" cy="40" rx="17" ry="8" fill="#2b9348"/><rect x="34" y="8" width="3" height="16" fill="#555"/><path d="M37 8h14l-4 4 4 4H37z" fill="#ffc83d"/></svg><b>45.250</b>penonton di stadion<span class="en">spectators in the stadium</span></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 30 30 8h30v30L38 60z" fill="#ffc83d"/><circle cx="48" cy="20" r="5" fill="#fff"/><text x="33" y="42" font-size="12" font-weight="800" text-anchor="middle" fill="#1b1f33" transform="rotate(-45 33 38)">Rp</text></svg><b>Rp 98.500</b>harga tas sekolah<span class="en">price of a school bag</span></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8 36 22 22l14 14v24H8z" fill="#e8590c"/><path d="M36 30 52 14l14 16v30H36z" fill="#7048e8"/><rect x="16" y="46" width="8" height="14" fill="#fff"/><rect x="47" y="42" width="9" height="18" fill="#fff"/></svg><b>23.907</b>penduduk desa<span class="en">people living in a village</span></div>
+  </div>
+  <p class="sample">Angka-angka di atas adalah contoh.<span class="en">The numbers above are examples.</span></p>
+
+  <h3>Mengapa posisi angka penting? <i>Why does the position of a digit matter?</i></h3>
+  <p>Rp 52.000 dan Rp 25.000 memakai angka yang sama (5 dan 2), tetapi nilainya berbeda karena <b>tempatnya</b> berbeda. Pada 52.000, angka 5 berada di puluh ribuan (nilainya $50.000$). Pada 25.000, angka 5 berada di ribuan (nilainya $5.000$).<span class="en">Rp 52.000 and Rp 25.000 use the same digits (5 and 2), but their values differ because the <b>places</b> differ. In 52.000, the 5 is in the ten thousands place (value $50.000$). In 25.000, the 5 is in the thousands place (value $5.000$).</span></p>
+
+  <h3>Tempat baru: puluh ribuan <i>A new place: ten thousands</i></h3>
+  <p>Setiap tempat bernilai 10 kali tempat di sebelah kanannya.<span class="en">Each place is worth 10 times the place to its right.</span></p>
+  <div class="ladder"><span>1</span><em>×10</em><span>10</span><em>×10</em><span>100</span><em>×10</em><span>1.000</span><em>×10</em><span>10.000</span><em>×10</em><span>100.000</span></div>
+  $$10 \times 1.000 = 10.000 \qquad 10 \times 10.000 = 100.000$$
+  <p>Jadi 10 lembar Rp 1.000 = Rp 10.000, dan 10 lembar Rp 10.000 = Rp 100.000.<span class="en">So 10 notes of Rp 1.000 = Rp 10.000, and 10 notes of Rp 10.000 = Rp 100.000.</span></p>
+
+  <div class="box ex">
+    <h4>Contoh 1: Menghitung uang <i>Example 1: Counting money</i></h4>
+    <p>Sari punya 3 lembar Rp 10.000, 5 lembar Rp 1.000, dan 4 koin Rp 100. Berapa jumlah uangnya?<span class="en">Sari has 3 notes of Rp 10.000, 5 notes of Rp 1.000, and 4 coins of Rp 100. How much money does she have?</span></p>
+    <div class="fig" data-fig="money" data-m="10000:3,1000:5,100:4"></div>
+    <ol class="steps">
+      <li>Hitung nilai tiap jenis uang (banyak × nilai): $3 \times 10.000 = 30.000$, $5 \times 1.000 = 5.000$, $4 \times 100 = 400$.<span class="en">Find the value of each kind of money (count × value): $3 \times 10.000 = 30.000$, $5 \times 1.000 = 5.000$, $4 \times 100 = 400$.</span></li>
+      <li>Jumlahkan: $30.000 + 5.000 + 400 = 35.400$.<span class="en">Add them: $30.000 + 5.000 + 400 = 35.400$.</span></li>
+      <li>Jadi uang Sari Rp $35.400$ (tiga puluh lima ribu empat ratus rupiah).<span class="en">So Sari has Rp $35.400$ (thirty-five thousand four hundred rupiah).</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>Contoh 2: Membentuk jumlah uang <i>Example 2: Making an amount of money</i></h4>
+    <p>Berapa lembar Rp 10.000 dan Rp 1.000 untuk membentuk Rp 47.000?<span class="en">How many Rp 10.000 and Rp 1.000 notes make Rp 47.000?</span></p>
+    <ol class="steps">
+      <li>Pecah bilangan menurut tempatnya: $47.000 = 40.000 + 7.000$.<span class="en">Split the number by place: $47.000 = 40.000 + 7.000$.</span></li>
+      <li>$40.000 = 4 \times 10.000$ → 4 lembar Rp 10.000.<span class="en">$40.000 = 4 \times 10.000$ → 4 notes of Rp 10.000.</span></li>
+      <li>$7.000 = 7 \times 1.000$ → 7 lembar Rp 1.000.<span class="en">$7.000 = 7 \times 1.000$ → 7 notes of Rp 1.000.</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>Contoh 3: Bilangan mana yang lebih besar? <i>Example 3: Which number is greater?</i></h4>
+    <p>Apakah $60.300$ lebih dari $60.000$?<span class="en">Is $60.300$ greater than $60.000$?</span></p>
+    <ol class="steps">
+      <li>Jika banyak angkanya berbeda, bilangan dengan angka lebih banyak lebih besar (contoh: $100.000$ punya 6 angka, jadi lebih besar dari bilangan 5 angka mana pun).<span class="en">If the numbers have different numbers of digits, the one with more digits is greater (e.g. $100.000$ has 6 digits, so it is greater than any 5-digit number).</span></li>
+      <li>Jika banyak angkanya sama, bandingkan dari kiri: puluh ribuan $6 = 6$, ribuan $0 = 0$, ratusan $3 &gt; 0$.<span class="en">If they have the same number of digits, compare from the left: ten thousands $6 = 6$, thousands $0 = 0$, hundreds $3 &gt; 0$.</span></li>
+      <li>Jadi $60.300 &gt; 60.000$.<span class="en">So $60.300 &gt; 60.000$.</span></li>
+    </ol>
+  </div>
+
+  <h3>Latihan <i>Exercises</i></h3>
+  <div class="qs" data-set="intro"></div>
+  <div class="pager"><a href="#warmup">← Kembali <i>Back</i></a><a class="nx" href="#review">Lanjut <i>Next</i> →</a></div>
+</section>
+
+<!-- ============ 3. REVIEW ============ -->
+<section class="sec" id="review">
+  <div class="shead">
+    <h2>Mengulang Pengetahuan Awal<span class="en">Review of Prior Knowledge</span></h2>
+    <span class="badge">00:15 – 00:20</span>
+  </div>
+  <h3>Angka dan bilangan <i>Digits and numbers</i></h3>
+  <p>Ada 10 <b>angka</b> (digit): 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Angka-angka ini disusun untuk membentuk <b>bilangan</b>. Contoh: bilangan $4.208$ tersusun dari angka 4, 2, 0, dan 8.<span class="en">There are 10 <b>digits</b>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Digits are put together to make <b>numbers</b>. Example: the number $4.208$ is made of the digits 4, 2, 0 and 8.</span></p>
+  <div class="digits" id="digitRow"></div>
+
+  <h3>Nilai tempat <i>Place value</i></h3>
+  <p><b>Nilai tempat</b> adalah posisi angka dalam bilangan. Kita menghitung posisi dari <b>kanan</b>: satuan, puluhan, ratusan, ribuan, puluh ribuan.<span class="en"><b>Place value</b> is the position of a digit in a number. We count positions from the <b>right</b>: ones, tens, hundreds, thousands, ten thousands.</span></p>
+  <table class="t">
+    <tr><th>Tempat<span class="en">Place</span></th><th>Nilai tempat<span class="en">Place value</span></th><th>Hubungan<span class="en">Relation</span></th></tr>
+    <tr><td>Satuan<span class="en">Ones</span></td><td>$1$</td><td>—</td></tr>
+    <tr><td>Puluhan<span class="en">Tens</span></td><td>$10$</td><td>$10 \times 1$</td></tr>
+    <tr><td>Ratusan<span class="en">Hundreds</span></td><td>$100$</td><td>$10 \times 10$</td></tr>
+    <tr><td>Ribuan<span class="en">Thousands</span></td><td>$1.000$</td><td>$10 \times 100$</td></tr>
+    <tr><td>Puluh ribuan<span class="en">Ten thousands</span></td><td>$10.000$</td><td>$10 \times 1.000$</td></tr>
+  </table>
+  <div class="box rumus">
+    <h4>Rumus <i>Formula</i></h4>
+    $$\text{Nilai angka} = \text{angka} \times \text{nilai tempat}$$
+    <p class="en">$\text{Digit value} = \text{digit} \times \text{place value}$</p>
+  </div>
+
+  <div class="box ex">
+    <h4>Contoh 1: Menentukan tempat dan nilai angka <i>Example 1: Finding the place and value of a digit</i></h4>
+    <p>Tentukan tempat dan nilai angka 4 pada $7.468$.<span class="en">Find the place and the value of the digit 4 in $7.468$.</span></p>
+    <ol class="steps">
+      <li>Hitung posisi dari kanan: 8 satuan, 6 puluhan, 4 ratusan, 7 ribuan.<span class="en">Count positions from the right: 8 ones, 6 tens, 4 hundreds, 7 thousands.</span></li>
+      <li>Angka 4 di tempat ratusan, nilai tempatnya $100$.<span class="en">The 4 is in the hundreds place; its place value is $100$.</span></li>
+      <li>Nilai angka $= 4 \times 100 = 400$.<span class="en">Digit value $= 4 \times 100 = 400$.</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>Contoh 2: Angka sama, nilai berbeda <i>Example 2: Same digit, different values</i></h4>
+    <p>Pada $2.222$, keempat angka sama-sama 2, tetapi nilainya berbeda:<span class="en">In $2.222$, all four digits are 2, but their values are different:</span></p>
+    $$2.222 = 2.000 + 200 + 20 + 2$$
+    <p>Angka 2 paling kiri bernilai paling besar ($2.000$), angka 2 paling kanan bernilai paling kecil ($2$).<span class="en">The leftmost 2 has the greatest value ($2.000$); the rightmost 2 has the smallest value ($2$).</span></p>
+  </div>
+  <div class="box ex">
+    <h4>Contoh 3: Angka 0 sebagai penjaga tempat <i>Example 3: Zero as a placeholder</i></h4>
+    <p>Masukkan angka-angka $6.039$ ke tabel nilai tempat.<span class="en">Put the digits of $6.039$ into the place value chart.</span></p>
+    <div class="fig sm" data-fig="pv" data-n="6039" data-c="4"></div>
+    <ol class="steps">
+      <li>Mulai dari kanan: 9 → satuan, 3 → puluhan, 0 → ratusan, 6 → ribuan.<span class="en">Start from the right: 9 → ones, 3 → tens, 0 → hundreds, 6 → thousands.</span></li>
+      <li>Angka 0 menjaga tempat ratusan agar angka 6 tetap di ribuan. Tanpa 0, bilangannya menjadi $639$ (jauh lebih kecil).<span class="en">The 0 holds the hundreds place so that the 6 stays in the thousands. Without the 0, the number would be $639$ (much smaller).</span></li>
+    </ol>
+  </div>
+
+  <h3>Latihan <i>Exercises</i></h3>
+  <div class="qs" data-set="review"></div>
+  <div class="pager"><a href="#intro">← Kembali <i>Back</i></a><a class="nx" href="#problem">Lanjut <i>Next</i> →</a></div>
+</section>
+
+<!-- ============ 4. PROBLEM ============ -->
+<section class="sec" id="problem">
+  <div class="shead">
+    <h2>Pengenalan Masalah<span class="en">Problem Introduction</span></h2>
+    <span class="badge">00:20 – 00:25</span>
+  </div>
+  <div class="box rule">
+    <h4>Masalah <i>Problem</i></h4>
+    <p>Perpustakaan kota memiliki <b>62.418</b> buku. Bagaimana cara membaca bilangan ini? Berapa nilai angka 6 pada bilangan tersebut?<span class="en">The city library has <b>62,418</b> books. How do we read this number? What is the value of the digit 6 in it?</span></p>
+  </div>
+  <p>Bilangan $62.418$ punya 5 angka. Tempat kelima dari kanan adalah <b>puluh ribuan</b> dengan nilai tempat $10.000$.<span class="en">The number $62.418$ has 5 digits. The fifth place from the right is the <b>ten thousands</b> place, with place value $10.000$.</span></p>
+  <div class="fig" data-fig="pv" data-n="62418" data-c="5"></div>
+  $$62.418 = 60.000 + 2.000 + 400 + 10 + 8$$
+
+  <div class="box ex">
+    <h4>Cara membaca bilangan 5 angka <i>How to read a 5-digit number</i></h4>
+    <ol class="steps">
+      <li>Pisahkan menjadi kelompok tiga angka dari <b>kanan</b> dengan titik: $62.418$ → <b>62</b> | <b>418</b>.<span class="en">Split into groups of three digits from the <b>right</b> using a dot: $62.418$ → <b>62</b> | <b>418</b>.</span></li>
+      <li>Baca kelompok kiri, lalu tambahkan kata “ribu”: 62 → “enam puluh dua ribu”.<span class="en">Read the left group, then add the word “ribu” (thousand): 62 → “enam puluh dua ribu” (sixty-two thousand).</span></li>
+      <li>Baca kelompok kanan seperti bilangan ratusan: 418 → “empat ratus delapan belas”.<span class="en">Read the right group like a hundreds number: 418 → “empat ratus delapan belas” (four hundred eighteen).</span></li>
+      <li>Gabungkan: <b>enam puluh dua ribu empat ratus delapan belas</b>.<span class="en">Join them: <b>enam puluh dua ribu empat ratus delapan belas</b> — in English: sixty-two thousand four hundred eighteen.</span></li>
+    </ol>
+  </div>
+  <div class="box rumus">
+    <h4>Jawaban masalah <i>Answer to the problem</i></h4>
+    <p>Angka 6 berada di tempat puluh ribuan, jadi:<span class="en">The digit 6 is in the ten thousands place, so:</span></p>
+    $$\text{Nilai angka } 6 = 6 \times 10.000 = 60.000$$
+  </div>
+  <div class="box rule">
+    <h4>Aturan penting membaca <i>Important reading rules</i></h4>
+    <table class="t">
+      <tr><th>Aturan<span class="en">Rule</span></th><th>Contoh<span class="en">Example</span></th></tr>
+      <tr><td>Kelompok ribu yang bernilai 1 dibaca “seribu”.<span class="en">A thousands group equal to 1 is read “seribu”.</span></td><td>$1.250$ → seribu dua ratus lima puluh</td></tr>
+      <tr><td>10 → sepuluh, 11 → sebelas, 12–19 → ... belas. Berlaku juga di depan “ribu”.<span class="en">10 → sepuluh, 11 → sebelas, 12–19 → ... belas. This also works before “ribu”.</span></td><td>$10.000$ → sepuluh ribu<br>$11.000$ → sebelas ribu<br>$15.000$ → lima belas ribu</td></tr>
+      <tr><td>Angka 0 tidak dibaca.<span class="en">The digit 0 is not read.</span></td><td>$30.507$ → tiga puluh ribu lima ratus tujuh</td></tr>
+      <tr><td>Kelompok ribu 21, 31, ... dibaca lengkap “... puluh satu ribu”.<span class="en">Thousands groups 21, 31, ... are read in full “... puluh satu ribu”.</span></td><td>$21.000$ → dua puluh satu ribu</td></tr>
+      <tr><td>$100.000$ adalah bilangan 6 angka pertama.<span class="en">$100.000$ is the first 6-digit number.</span></td><td>$100.000$ → seratus ribu</td></tr>
+    </table>
+    <p>Catatan: di Indonesia titik memisahkan ribuan ($62.418$). Dalam bahasa Inggris dipakai koma (62,418).<span class="en">Note: in Indonesia a dot separates thousands ($62.418$). In English a comma is used (62,418).</span></p>
+  </div>
+
+  <h3>Latihan <i>Exercises</i></h3>
+  <div class="qs" data-set="problem"></div>
+  <div class="pager"><a href="#review">← Kembali <i>Back</i></a><a class="nx" href="#guided">Lanjut <i>Next</i> →</a></div>
+</section>
+
+<!-- ============ 5. GUIDED ============ -->
+<section class="sec" id="guided">
+  <div class="shead">
+    <h2>Latihan Terbimbing<span class="en">Guided Practice</span></h2>
+    <span class="badge">00:25 – 00:40</span>
+  </div>
+  <h3>A. Menulis lambang bilangan dari kata <i>A. Writing numerals from words</i></h3>
+  <div class="box ex">
+    <h4>Contoh 1 <i>Example 1</i></h4>
+    <p>Tulis lambang bilangan dari “delapan puluh ribu empat puluh tiga”.<span class="en">Write the numeral for “delapan puluh ribu empat puluh tiga” (eighty thousand forty-three).</span></p>
+    <ol class="steps">
+      <li>Temukan kata “ribu”. Bagian sebelum “ribu” adalah kelompok ribuan: “delapan puluh” → $80$.<span class="en">Find the word “ribu”. The part before “ribu” is the thousands group: “delapan puluh” → $80$.</span></li>
+      <li>Bagian sesudah “ribu” adalah kelompok kanan: “empat puluh tiga” → $43$.<span class="en">The part after “ribu” is the right group: “empat puluh tiga” → $43$.</span></li>
+      <li>Kelompok kanan <b>harus</b> 3 angka (ratusan, puluhan, satuan). Tidak ada ratusan, jadi isi dengan 0: $043$.<span class="en">The right group <b>must</b> have 3 digits (hundreds, tens, ones). There are no hundreds, so fill with 0: $043$.</span></li>
+      <li>Gabungkan dengan titik: $80.043$. Cek: ada 5 angka dan bila dibaca ulang hasilnya sama.<span class="en">Join with a dot: $80.043$. Check: it has 5 digits and reading it back gives the same words.</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>Contoh 2 dan 3 <i>Examples 2 and 3</i></h4>
+    <table class="t">
+      <tr><th>Kata<span class="en">Words</span></th><th>Kelompok ribu<span class="en">Thousands group</span></th><th>Kelompok kanan<span class="en">Right group</span></th><th>Lambang<span class="en">Numeral</span></th></tr>
+      <tr><td>lima puluh tujuh ribu dua ratus</td><td>$57$</td><td>$200$</td><td>$57.200$</td></tr>
+      <tr><td>dua belas ribu sembilan</td><td>$12$</td><td>$009$</td><td>$12.009$</td></tr>
+      <tr><td>tiga puluh ribu seratus sebelas</td><td>$30$</td><td>$111$</td><td>$30.111$</td></tr>
+    </table>
+    <p>Kesalahan umum: menulis “dua belas ribu sembilan” sebagai $129$ atau $1.209$. Ingat, kelompok kanan selalu 3 angka.<span class="en">Common mistake: writing “dua belas ribu sembilan” as $129$ or $1.209$. Remember, the right group always has 3 digits.</span></p>
+  </div>
+
+  <h3>B. Bentuk panjang <i>B. Expanded form</i></h3>
+  <p>Bentuk panjang memecah bilangan menjadi jumlah nilai setiap angkanya. Ada dua cara menulisnya.<span class="en">Expanded form breaks a number into the sum of the values of its digits. There are two ways to write it.</span></p>
+  <div class="fig" data-fig="cards" data-n="58146"></div>
+  <div class="box rumus">
+    <h4>Dua cara bentuk panjang <i>Two ways to write expanded form</i></h4>
+    $$58.146 = 50.000 + 8.000 + 100 + 40 + 6$$
+    $$58.146 = (5 \times 10.000) + (8 \times 1.000) + (1 \times 100) + (4 \times 10) + (6 \times 1)$$
+  </div>
+  <div class="box ex">
+    <h4>Contoh 4: Mencari bagian yang hilang <i>Example 4: Finding the missing part</i></h4>
+    <p>Lengkapi: $73.509 = 70.000 + \square + 500 + 9$.<span class="en">Complete: $73.509 = 70.000 + \square + 500 + 9$.</span></p>
+    <ol class="steps">
+      <li>Tulis nilai setiap angka: 7 → $70.000$, 3 → $3.000$, 5 → $500$, 0 → $0$, 9 → $9$.<span class="en">Write the value of each digit: 7 → $70.000$, 3 → $3.000$, 5 → $500$, 0 → $0$, 9 → $9$.</span></li>
+      <li>Bandingkan dengan yang sudah tertulis. Yang belum ada adalah nilai angka 3, yaitu $3 \times 1.000 = 3.000$.<span class="en">Compare with what is already written. The missing one is the value of the 3, which is $3 \times 1.000 = 3.000$.</span></li>
+      <li>Cek: $70.000 + 3.000 + 500 + 9 = 73.509$.<span class="en">Check: $70.000 + 3.000 + 500 + 9 = 73.509$.</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>Contoh 5: Dari bentuk panjang ke bilangan <i>Example 5: From expanded form to a number</i></h4>
+    <p>Bilangan berapakah $40.000 + 600 + 2$?<span class="en">What number is $40.000 + 600 + 2$?</span></p>
+    <ol class="steps">
+      <li>Isi tabel: puluh ribuan 4, ribuan 0 (tidak ada), ratusan 6, puluhan 0 (tidak ada), satuan 2.<span class="en">Fill the chart: ten thousands 4, thousands 0 (none), hundreds 6, tens 0 (none), ones 2.</span></li>
+      <li>Baca angka dari kiri ke kanan: $40.602$.<span class="en">Read the digits from left to right: $40.602$.</span></li>
+    </ol>
+  </div>
+
+  <h3>Latihan <i>Exercises</i></h3>
+  <div class="qs" data-set="guided"></div>
+  <div class="pager"><a href="#problem">← Kembali <i>Back</i></a><a class="nx" href="#independent">Lanjut <i>Next</i> →</a></div>
+</section>
+
+<!-- ============ 6. INDEPENDENT ============ -->
+<section class="sec" id="independent">
+  <div class="shead">
+    <h2>Latihan Mandiri<span class="en">Independent Practice</span></h2>
+    <span class="badge">00:40 – 00:55</span>
+  </div>
+  <p>Sekarang kita gabungkan semua keterampilan. Pelajari keempat contoh ini sebelum mengerjakan latihan.<span class="en">Now we combine all the skills. Study these four examples before doing the exercises.</span></p>
+
+  <div class="box ex">
+    <h4>A. Membaca sempoa (abakus) <i>A. Reading an abacus</i></h4>
+    <div class="fig sm" data-fig="abacus" data-n="30526"></div>
+    <ol class="steps">
+      <li>Setiap tiang adalah satu tempat. Dari kiri: puluh ribuan (PR), ribuan (R), ratusan (Rt), puluhan (P), satuan (S).<span class="en">Each rod is one place. From the left: ten thousands (PR), thousands (R), hundreds (Rt), tens (P), ones (S).</span></li>
+      <li>Hitung manik di tiap tiang: 3, 0, 5, 2, 6. Tiang kosong berarti angka 0.<span class="en">Count the beads on each rod: 3, 0, 5, 2, 6. An empty rod means the digit 0.</span></li>
+      <li>Bilangannya $30.526$, dibaca “tiga puluh ribu lima ratus dua puluh enam”.<span class="en">The number is $30.526$, read “tiga puluh ribu lima ratus dua puluh enam” (thirty thousand five hundred twenty-six).</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>B. Teka-teki bilangan <i>B. Number riddles</i></h4>
+    <p>“Aku bilangan 5 angka. Angka puluh ribuanku 5, ribuanku 1, ratusanku 8, puluhanku 0, satuanku 4.”<span class="en">“I am a 5-digit number. My ten thousands digit is 5, thousands 1, hundreds 8, tens 0, ones 4.”</span></p>
+    <ol class="steps">
+      <li>Buat 5 kotak kosong: PR, R, Rt, P, S.<span class="en">Draw 5 empty boxes: PR, R, Rt, P, S.</span></li>
+      <li>Isi setiap kotak sesuai petunjuk: 5, 1, 8, 0, 4.<span class="en">Fill each box from the clues: 5, 1, 8, 0, 4.</span></li>
+      <li>Jawaban: $51.804$.<span class="en">Answer: $51.804$.</span></li>
+    </ol>
+  </div>
+  <div class="box ex">
+    <h4>C. Membandingkan dan mengurutkan bilangan 5 angka <i>C. Comparing and ordering 5-digit numbers</i></h4>
+    <p>Bandingkan $57.381$ dan $57.318$.<span class="en">Compare $57.381$ and $57.318$.</span></p>
+    <ol class="steps">
+      <li>Puluh ribuan: $5 = 5$. Ribuan: $7 = 7$. Ratusan: $3 = 3$.<span class="en">Ten thousands: $5 = 5$. Thousands: $7 = 7$. Hundreds: $3 = 3$.</span></li>
+      <li>Puluhan: $8 &gt; 1$, jadi $57.381 &gt; 57.318$.<span class="en">Tens: $8 &gt; 1$, so $57.381 &gt; 57.318$.</span></li>
+      <li>Urutan dari terbesar (turun): $57.381,\ 57.318$. Dari terkecil (naik): $57.318,\ 57.381$.<span class="en">Order from greatest (descending): $57.381,\ 57.318$. From smallest (ascending): $57.318,\ 57.381$.</span></li>
+    </ol>
+    <p>Simbol: $&gt;$ lebih dari, $&lt;$ kurang dari, $=$ sama dengan.<span class="en">Symbols: $&gt;$ greater than, $&lt;$ less than, $=$ equal to.</span></p>
+  </div>
+  <div class="box ex">
+    <h4>D. Selisih nilai dua angka yang sama <i>D. Difference between the values of two equal digits</i></h4>
+    <p>Pada $25.352$, berapa selisih nilai kedua angka 5?<span class="en">In $25.352$, what is the difference between the values of the two 5s?</span></p>
+    <ol class="steps">
+      <li>Angka 5 pertama di ribuan: $5 \times 1.000 = 5.000$.<span class="en">The first 5 is in the thousands: $5 \times 1.000 = 5.000$.</span></li>
+      <li>Angka 5 kedua di puluhan: $5 \times 10 = 50$.<span class="en">The second 5 is in the tens: $5 \times 10 = 50$.</span></li>
+      <li>Selisih $= 5.000 - 50 = 4.950$.<span class="en">Difference $= 5.000 - 50 = 4.950$.</span></li>
+    </ol>
+  </div>
+
+  <h3>Latihan <i>Exercises</i></h3>
+  <div class="qs" data-set="indep"></div>
+  <div class="pager"><a href="#guided">← Kembali <i>Back</i></a><a class="nx" href="#consolidation">Lanjut <i>Next</i> →</a></div>
+</section>
+
+<!-- ============ 7. CONSOLIDATION ============ -->
+<section class="sec" id="consolidation">
+  <div class="shead">
+    <h2>Konsolidasi &amp; Refleksi<span class="en">Consolidation &amp; Reflection</span></h2>
+    <span class="badge">00:55 – 01:00</span>
+  </div>
+  <h3>Poin penting <i>Key points</i></h3>
+  <ul class="pts">
+    <li>Tempat dari kanan: satuan ($1$), puluhan ($10$), ratusan ($100$), ribuan ($1.000$), puluh ribuan ($10.000$). Setiap tempat 10 kali tempat di kanannya.<span class="en">Places from the right: ones ($1$), tens ($10$), hundreds ($100$), thousands ($1.000$), ten thousands ($10.000$). Each place is 10 times the place to its right.</span></li>
+    <li>$\text{Nilai angka} = \text{angka} \times \text{nilai tempat}$.<span class="en">$\text{Digit value} = \text{digit} \times \text{place value}$.</span></li>
+    <li>Membaca: pisahkan 3 angka dari kanan, baca kelompok kiri + “ribu”, lalu baca kelompok kanan.<span class="en">Reading: split 3 digits from the right, read the left group + “ribu”, then read the right group.</span></li>
+    <li>Menulis: kelompok sesudah “ribu” selalu 3 angka; isi tempat kosong dengan 0.<span class="en">Writing: the group after “ribu” always has 3 digits; fill empty places with 0.</span></li>
+    <li>Bentuk panjang adalah jumlah semua nilai angka, contoh $62.418 = 60.000 + 2.000 + 400 + 10 + 8$.<span class="en">Expanded form is the sum of all digit values, e.g. $62.418 = 60.000 + 2.000 + 400 + 10 + 8$.</span></li>
+    <li>Membandingkan: bandingkan dari angka paling kiri; angka pertama yang berbeda menentukan.<span class="en">Comparing: compare from the leftmost digit; the first different digit decides.</span></li>
+    <li>$100.000$ (seratus ribu) $= 10 \times 10.000$ adalah bilangan 6 angka terkecil.<span class="en">$100.000$ (one hundred thousand) $= 10 \times 10.000$ is the smallest 6-digit number.</span></li>
+  </ul>
+
+  <h3>Pertanyaan refleksi <i>Reflection questions</i></h3>
+  <ol>
+    <li>Mengapa angka 0 penting dalam bilangan seperti $40.205$?<span class="en">Why is the digit 0 important in a number like $40.205$?</span></li>
+    <li>Bagaimana kamu menjelaskan perbedaan nilai angka 3 pada $30.000$ dan $3.000$ kepada temanmu?<span class="en">How would you explain to a friend the difference in the value of 3 in $30.000$ and $3.000$?</span></li>
+    <li>Bagian mana yang paling mudah dan paling sulit hari ini? Mengapa?<span class="en">Which part was easiest and which was hardest today? Why?</span></li>
+    <li>Di mana kamu bisa menemukan bilangan sampai 100.000 di sekitarmu?<span class="en">Where can you find numbers up to 100,000 around you?</span></li>
+  </ol>
+  <details class="more"><summary>Contoh jawaban refleksi 1 dan 2 <i>Sample answers to reflection 1 and 2</i></summary>
+    <p>1. Angka 0 menjaga tempat ribuan dan puluhan. Tanpa 0, $40.205$ menjadi $425$, bilangan yang jauh lebih kecil.<span class="en">1. The 0s hold the thousands and tens places. Without them, $40.205$ would become $425$, a much smaller number.</span></p>
+    <p>2. Pada $30.000$, angka 3 di puluh ribuan bernilai $30.000$; pada $3.000$, angka 3 di ribuan bernilai $3.000$. Nilainya 10 kali lipat karena tempatnya bergeser satu ke kiri.<span class="en">2. In $30.000$ the 3 is in the ten thousands place and is worth $30.000$; in $3.000$ it is in the thousands place and is worth $3.000$. It is worth 10 times more because it moved one place to the left.</span></p>
+  </details>
+
+  <h3>Exit Ticket <i>Tiket Keluar</i></h3>
+  <p>Jawab 3 soal singkat ini sebelum kelas berakhir.<span class="en">Answer these 3 short questions before class ends.</span></p>
+  <div class="qs" data-set="exit"></div>
+
+  <h3>Latihan Lanjutan <i>Follow-up Practice</i></h3>
+  <p>Kerjakan di buku tulis, lalu cocokkan dengan jawaban.<span class="en">Work these out in your notebook, then check the answers.</span></p>
+  <ol>
+    <li>Tulis cara membaca $64.093$.<span class="en">Write how to read $64.093$.</span>
+      <details class="more"><summary>Jawaban <i>Answer</i></summary><p>64 | 093 → enam puluh empat ribu sembilan puluh tiga.<span class="en">64 | 093 → sixty-four thousand ninety-three.</span></p></details></li>
+    <li>Tulis lambang bilangan “delapan puluh ribu delapan”.<span class="en">Write the numeral for “delapan puluh ribu delapan” (eighty thousand eight).</span>
+      <details class="more"><summary>Jawaban <i>Answer</i></summary><p>Kelompok ribu $80$, kelompok kanan $008$ → $80.008$.<span class="en">Thousands group $80$, right group $008$ → $80.008$.</span></p></details></li>
+    <li>Tulis bentuk panjang $27.506$.<span class="en">Write the expanded form of $27.506$.</span>
+      <details class="more"><summary>Jawaban <i>Answer</i></summary><p>$27.506 = 20.000 + 7.000 + 500 + 6$<span class="en">The 0 in the tens place is worth $0$, so it is left out.</span></p></details></li>
+    <li>Berapa bilangan 5 angka terbesar yang semua angkanya berbeda?<span class="en">What is the greatest 5-digit number whose digits are all different?</span>
+      <details class="more"><summary>Jawaban <i>Answer</i></summary><p>Pakai angka terbesar dari kiri: 9, 8, 7, 6, 5 → $98.765$.<span class="en">Use the largest digits from the left: 9, 8, 7, 6, 5 → $98.765$.</span></p></details></li>
+    <li>Urutkan dari terkecil: $30.030,\ 30.300,\ 33.000,\ 30.003$.<span class="en">Order from smallest: $30.030,\ 30.300,\ 33.000,\ 30.003$.</span>
+      <details class="more"><summary>Jawaban <i>Answer</i></summary><p>$30.003 &lt; 30.030 &lt; 30.300 &lt; 33.000$<span class="en">All start with 3 in the ten thousands. $33.000$ has 3 thousands (largest). The other three have 0 thousands; compare hundreds, tens and ones next.</span></p></details></li>
+  </ol>
+  <div class="pager"><a href="#independent">← Kembali <i>Back</i></a><a class="nx" href="#task-1">Tugas 1 <i>Task 1</i> →</a></div>
+</section>
+
+<!-- ============ TASKS ============ -->
+<section class="sec" id="task-1">
+  <div class="shead"><h2>Tugas 1: Membaca Bilangan<span class="en">Task 1: Reading Numbers</span></h2><span class="sscore" data-sscore="t1"></span></div>
+  <p>Kerjakan 10 soal berikut. Tekan “Periksa” untuk mengecek, dan buka “Pembahasan” untuk melihat langkah penyelesaian.<span class="en">Do the following 10 questions. Press “Check” to check your answer, and open “Solution” to see the worked steps.</span></p>
+  <details class="more box"><summary>Ingat kembali: cara membaca <i>Remember: how to read</i></summary>
+    <ol class="steps"><li>Pisahkan 3 angka dari kanan dengan titik.<span class="en">Split 3 digits from the right with a dot.</span></li><li>Baca kelompok kiri + “ribu” (1 → “seribu”, 11 → “sebelas ribu”).<span class="en">Read the left group + “ribu” (1 → “seribu”, 11 → “sebelas ribu”).</span></li><li>Baca kelompok kanan; angka 0 tidak dibaca.<span class="en">Read the right group; zeros are not read.</span></li></ol></details>
+  <div class="qs" data-set="t1"></div>
+  <div class="pager"><a href="#consolidation">← Kembali <i>Back</i></a><a class="nx" href="#task-2">Tugas 2 <i>Task 2</i> →</a></div>
+</section>
+<section class="sec" id="task-2">
+  <div class="shead"><h2>Tugas 2: Menulis Lambang Bilangan<span class="en">Task 2: Writing Numerals</span></h2><span class="sscore" data-sscore="t2"></span></div>
+  <p>Kerjakan 10 soal berikut. Buka “Pembahasan” jika perlu bantuan.<span class="en">Do the following 10 questions. Open “Solution” if you need help.</span></p>
+  <details class="more box"><summary>Ingat kembali: cara menulis <i>Remember: how to write</i></summary>
+    <ol class="steps"><li>Bagian sebelum “ribu” → kelompok ribuan.<span class="en">The part before “ribu” → the thousands group.</span></li><li>Bagian sesudah “ribu” → selalu 3 angka; isi dengan 0 jika kosong.<span class="en">The part after “ribu” → always 3 digits; fill with 0 if empty.</span></li><li>Gabungkan dengan titik dan baca ulang untuk mengecek.<span class="en">Join with a dot and read it back to check.</span></li></ol></details>
+  <div class="qs" data-set="t2"></div>
+  <div class="pager"><a href="#task-1">← Tugas 1 <i>Task 1</i></a><a class="nx" href="#task-3">Tugas 3 <i>Task 3</i> →</a></div>
+</section>
+<section class="sec" id="task-3">
+  <div class="shead"><h2>Tugas 3: Nilai Tempat &amp; Nilai Angka<span class="en">Task 3: Place Value &amp; Digit Value</span></h2><span class="sscore" data-sscore="t3"></span></div>
+  <p>Kerjakan 10 soal berikut. Buka “Pembahasan” jika perlu bantuan.<span class="en">Do the following 10 questions. Open “Solution” if you need help.</span></p>
+  <details class="more box"><summary>Ingat kembali: nilai tempat <i>Remember: place value</i></summary>
+    <div class="fig" data-fig="pv" data-n="46279" data-c="5"></div>
+    <p>$\text{Nilai angka} = \text{angka} \times \text{nilai tempat}$<span class="en">$\text{Digit value} = \text{digit} \times \text{place value}$</span></p></details>
+  <div class="qs" data-set="t3"></div>
+  <div class="pager"><a href="#task-2">← Tugas 2 <i>Task 2</i></a><a class="nx" href="#task-4">Tugas 4 <i>Task 4</i> →</a></div>
+</section>
+<section class="sec" id="task-4">
+  <div class="shead"><h2>Tugas 4: Bentuk Panjang &amp; Menyusun Bilangan<span class="en">Task 4: Expanded Form &amp; Building Numbers</span></h2><span class="sscore" data-sscore="t4"></span></div>
+  <p>Kerjakan 10 soal berikut. Buka “Pembahasan” jika perlu bantuan.<span class="en">Do the following 10 questions. Open “Solution” if you need help.</span></p>
+  <details class="more box"><summary>Ingat kembali: bentuk panjang <i>Remember: expanded form</i></summary>
+    <p>$58.146 = 50.000 + 8.000 + 100 + 40 + 6 = (5 \times 10.000) + (8 \times 1.000) + (1 \times 100) + (4 \times 10) + (6 \times 1)$</p>
+    <p>Bilangan terbesar dari kartu angka: susun dari angka terbesar ke terkecil. Bilangan terkecil: susun dari terkecil, tetapi angka pertama tidak boleh 0.<span class="en">Greatest number from digit cards: arrange from the largest digit to the smallest. Smallest number: arrange from the smallest, but the first digit cannot be 0.</span></p></details>
+  <div class="qs" data-set="t4"></div>
+  <div class="pager"><a href="#task-3">← Tugas 3 <i>Task 3</i></a><a class="nx" href="#task-5">Tugas 5 <i>Task 5</i> →</a></div>
+</section>
+<section class="sec" id="task-5">
+  <div class="shead"><h2>Tugas 5: Campuran &amp; Soal Cerita<span class="en">Task 5: Mixed &amp; Word Problems</span></h2><span class="sscore" data-sscore="t5"></span></div>
+  <p>Kerjakan 10 soal berikut. Baca soal cerita dengan teliti.<span class="en">Do the following 10 questions. Read the word problems carefully.</span></p>
+  <details class="more box"><summary>Ingat kembali: menambah atau mengurangi 1.000 dan 10.000 <i>Remember: adding or subtracting 1,000 and 10,000</i></summary>
+    <p>Menambah $1.000$ hanya mengubah angka ribuan (naik 1). Menambah $10.000$ hanya mengubah angka puluh ribuan. Jika angka ribuan 9 lalu ditambah $1.000$, ribuan menjadi 0 dan puluh ribuan naik 1.<span class="en">Adding $1.000$ changes only the thousands digit (up by 1). Adding $10.000$ changes only the ten thousands digit. If the thousands digit is 9 and you add $1.000$, the thousands becomes 0 and the ten thousands goes up by 1.</span></p></details>
+  <div class="qs" data-set="t5"></div>
+  <div class="pager"><a href="#task-4">← Tugas 4 <i>Task 4</i></a><a class="nx" href="#warmup">Kembali ke awal <i>Back to start</i></a></div>
+</section>
+
+<style>
+.q{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0;background:var(--bg);box-shadow:0 2px 0 var(--line)}
+.q>header{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.qn{width:34px;height:34px;border-radius:10px;background:var(--sun);color:#1b1f33;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif;flex:none}
+.qt{font-size:13px;font-weight:800;color:var(--c4);background:var(--card);border-radius:999px;padding:3px 10px}
+.qq{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--c4)}
+.opt:has(input:checked){border-color:var(--c4);background:var(--card)}
+.stem{font-size:18px;line-height:2.3;margin:6px 0}
+.blank{width:7.5em;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;margin:0 4px}
+.tfr{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.tfr>div:first-child{flex:1 1 260px}
+.tfb{display:flex;gap:8px}
+.tfb label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:44px;font-weight:700}
+.tfb label:has(input:checked){background:var(--c4);color:#fff;border-color:var(--c4)}
+.tfb input{accent-color:var(--sun)}
+.hint{font-size:14px;color:var(--mut);margin:4px 0}
+ol.sl{list-style:none;padding:0;margin:8px 0;counter-reset:k}
+ol.sl li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card);cursor:grab;counter-increment:k}
+ol.sl li::before{content:counter(k);font-weight:800;color:var(--mut);width:18px}
+ol.sl li.dragging{opacity:.4}
+.grip{color:var(--mut);font-weight:800}
+.it{flex:1}
+.mv{display:flex;gap:4px}
+.mv button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.prr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.pl{flex:1 1 200px;font-weight:700}
+.arrow{color:var(--coral);font-weight:800}
+.prr select{flex:1 1 200px;min-height:44px;border-radius:10px;border:2px solid var(--line);padding:6px 8px;background:var(--bg);font-size:16px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:44px;border:2px dashed var(--c4);border-radius:10px;vertical-align:middle;margin:2px 4px;background:var(--card);line-height:1.2}
+.slot.hot{background:color-mix(in srgb,var(--sun) 35%,transparent)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px;border-radius:12px;background:var(--card);min-height:60px}
+.chip{border:0;border-radius:10px;padding:8px 14px;background:var(--c5);color:#fff;font-weight:800;cursor:grab;min-height:44px;font-size:16px}
+.chip.sel{outline:3px solid var(--sun);outline-offset:2px}
+.slot .chip{margin:2px}
+table.pvt{border-collapse:separate;border-spacing:6px;margin:6px 0;display:block;overflow-x:auto;max-width:100%}
+table.pvt th{color:#fff;border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.2;min-width:70px}
+@media(max-width:600px){.slot{min-width:64px}.stem{font-size:16px}}
+table.pvt th i{display:block;font-weight:400;font-size:11px}
+table.pvt td{text-align:center}
+.nl{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:800;padding:10px 0}
+.nl .tk{display:flex;flex-direction:column;align-items:center;gap:4px}
+.nl .tk::before{content:"";width:3px;height:16px;background:var(--ink)}
+.nl .ln{flex:1 1 20px;min-width:16px;height:3px;background:var(--ink);align-self:flex-start;margin-top:8px}
+.qa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.qa button{border:0;border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;min-height:44px}
+.chk{background:var(--band);color:#fff}.rst{background:var(--card);border:1px solid var(--line)!important}
+.fb{font-weight:800;flex:1 1 220px}
+.fb.good{color:var(--ok)}.fb.no{color:var(--bad)}
+.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 12%,transparent)!important}
+.bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 12%,transparent)!important}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.sol>summary{cursor:pointer;font-weight:800;color:var(--coral);min-height:32px}
+details.sol ol{margin:6px 0;padding-left:22px}details.sol li{margin:6px 0}
+.ans{background:var(--card);border-radius:10px;padding:8px 12px;font-weight:700;margin-top:6px}
+</style>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+/* ---------- helpers & figures ---------- */
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const PV=[{id:'Puluh Ribuan',en:'Ten Thousands',s:'PR',se:'TTh',v:10000,c:'#d6336c'},{id:'Ribuan',en:'Thousands',s:'R',se:'Th',v:1000,c:'#e8590c'},{id:'Ratusan',en:'Hundreds',s:'Rt',se:'H',v:100,c:'#2b9348'},{id:'Puluhan',en:'Tens',s:'P',se:'T',v:10,c:'#1c7ed6'},{id:'Satuan',en:'Ones',s:'S',se:'O',v:1,c:'#7048e8'}];
+function figPV(n,c=5){
+  const P=PV.slice(5-c),d=String(n).padStart(c,'0').slice(-c).split('').map(Number),w=118,W=c*w;
+  return `<svg viewBox="0 0 ${W} 186" role="img" aria-label="Tabel nilai tempat ${fmt(n)}">`+P.map((p,i)=>{const x=i*w;return `<rect x="${x+3}" y="0" width="${w-6}" height="50" rx="10" fill="${p.c}"/><text x="${x+w/2}" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${p.id}</text><text x="${x+w/2}" y="40" text-anchor="middle" font-size="11" font-style="italic" fill="#fff" font-family="Nunito,sans-serif">${p.en}</text><rect x="${x+3}" y="56" width="${w-6}" height="66" rx="10" fill="${p.c}" fill-opacity=".12" stroke="${p.c}" stroke-width="2"/><text x="${x+w/2}" y="104" text-anchor="middle" font-size="42" font-weight="800" fill="${p.c}" font-family="Baloo 2,sans-serif">${d[i]}</text><text x="${x+w/2}" y="146" text-anchor="middle" font-size="13" fill="currentColor" font-family="Nunito,sans-serif">${d[i]} × ${fmt(p.v)}</text><text x="${x+w/2}" y="172" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor" font-family="Nunito,sans-serif">= ${fmt(d[i]*p.v)}</text>`}).join('')+`</svg>`;
+}
+function figAbacus(n){
+  const d=String(n).padStart(5,'0').split('').map(Number),W=5*74+20;
+  let s=`<svg viewBox="0 0 ${W} 236" role="img" aria-label="Sempoa / abacus"><rect x="4" y="176" width="${W-8}" height="16" rx="6" fill="#8d6e4c"/>`;
+  d.forEach((k,i)=>{const x=10+37+i*74,c=PV[i].c;s+=`<rect x="${x-2}" y="18" width="4" height="160" fill="#9aa0b5"/>`;for(let b=0;b<k;b++)s+=`<ellipse cx="${x}" cy="${166-b*15}" rx="26" ry="7" fill="${c}" stroke="#fff" stroke-width="1"/>`;s+=`<text x="${x}" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${PV[i].s}</text><text x="${x}" y="229" text-anchor="middle" font-size="11" font-style="italic" fill="currentColor" font-family="Nunito,sans-serif">${PV[i].se}</text>`});
+  return s+`</svg>`;
+}
+function figMoney(spec){
+  const g=spec.split(',').map(x=>x.split(':').map(Number)),gw=180,W=g.length*gw;
+  let s=`<svg viewBox="0 0 ${W} 130" role="img" aria-label="Uang / money">`;
+  g.forEach(([v,k],i)=>{const x=i*gw+14;
+    if(v>=1000){const col=v===10000?'#7b5cd6':'#3a9f6a';for(let j=Math.min(k,4)-1;j>=0;j--)s+=`<g transform="translate(${x+j*6},${14+j*6})"><rect width="120" height="58" rx="6" fill="${col}" stroke="#fff" stroke-width="2"/><rect x="8" y="8" width="104" height="42" rx="4" fill="none" stroke="#fff" stroke-opacity=".5"/><text x="60" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">Rp ${fmt(v)}</text></g>`;}
+    else{for(let j=Math.min(k,4)-1;j>=0;j--)s+=`<g transform="translate(${x+30+j*14},${20+j*6})"><circle cx="30" cy="30" r="28" fill="#c9a227" stroke="#fff" stroke-width="2"/><text x="30" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">${v}</text></g>`;}
+    s+=`<text x="${x+75}" y="122" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor" font-family="Nunito,sans-serif">${k} × Rp ${fmt(v)}</text>`;});
+  return s+`</svg>`;
+}
+function figCards(n){const d=String(n).split('').map(Number),P=PV.slice(5-d.length);const parts=d.map((k,i)=>k?`<span class="cd" style="background:${P[i].c}">${fmt(k*P[i].v)}</span>`:'').filter(Boolean);return `<div class="cards">${parts.join('<b>+</b>')}<b>=</b><span class="cd tot">${fmt(n)}</span></div>`}
+function pvStem(c){const P=PV.slice(5-c);return `<table class="pvt"><tr>${P.map(p=>`<th style="background:${p.c}">${p.id}<i>${p.en}</i></th>`).join('')}</tr><tr>${P.map((p,i)=>`<td>{${i}}</td>`).join('')}</tr></table>`}
+function nlStem(){const t=v=>`<span class="tk">${v}</span>`,L='<span class="ln"></span>';return `<div class="nl">${t('10.000')}${L}${t('{0}')}${L}${t('30.000')}${L}${t('{1}')}${L}${t('50.000')}${L}${t('{2}')}</div>`}
+
+/* ---------- DATA ---------- */
+const D={
+warm:[
+ {t:'mc',q:['Berapakah nilai angka 5 pada bilangan $6.534$?','What is the value of the digit 5 in the number $6.534$?'],o:['$500$','$5$','$50$','$5.000$'],a:0,ex:[
+  ['Masukkan angka ke tabel nilai tempat: 6 ribuan, 5 ratusan, 3 puluhan, 4 satuan.','Put the digits in the place value chart: 6 thousands, 5 hundreds, 3 tens, 4 ones.'],
+  ['Angka 5 berada di tempat ratusan, nilai tempatnya $100$.','The digit 5 is in the hundreds place; its place value is $100$.'],
+  ['Nilai angka $= 5 \\times 100 = 500$.','Digit value $= 5 \\times 100 = 500$.']],ans:'$500$'},
+ {t:'fill',q:['Lengkapi bentuk panjang berikut.','Complete the expanded form below.'],stem:'$8.306 =$ {0} $+\\ 300 + 6$',acc:[['8000']],ex:[
+  ['Angka 8 di tempat ribuan: $8 \\times 1.000 = 8.000$.','The 8 is in the thousands place: $8 \\times 1.000 = 8.000$.'],
+  ['Angka 3 di ratusan bernilai $300$, angka 0 di puluhan bernilai $0$ (tidak ditulis), angka 6 di satuan bernilai $6$.','The 3 in the hundreds is worth $300$, the 0 in the tens is worth $0$ (not written), the 6 in the ones is worth $6$.'],
+  ['Cek: $8.000 + 300 + 6 = 8.306$.','Check: $8.000 + 300 + 6 = 8.306$.']],ans:'$8.000$'},
+ {t:'tf',q:['Tentukan benar atau salah setiap pernyataan.','Decide whether each statement is true or false.'],s:[
+  ['$2.019$ dibaca “dua ribu sembilan belas”.','$2.019$ is read “dua ribu sembilan belas” (two thousand nineteen).',true],
+  ['$4.700$ dibaca “empat ribu tujuh puluh”.','$4.700$ is read “empat ribu tujuh puluh” (four thousand seventy).',false],
+  ['Pada $9.123$, angka 9 menempati tempat ribuan.','In $9.123$, the digit 9 is in the thousands place.',true]],ex:[
+  ['$2.019$: kelompok ribu 2 → “dua ribu”; 019 → 19 → “sembilan belas”. Benar.','$2.019$: thousands group 2 → “dua ribu”; 019 → 19 → “sembilan belas”. True.'],
+  ['$4.700$: 700 dibaca “tujuh ratus”, bukan “tujuh puluh”. Yang benar “empat ribu tujuh ratus”. Salah.','$4.700$: 700 is “tujuh ratus” (seven hundred), not “tujuh puluh” (seventy). Correct reading: “empat ribu tujuh ratus”. False.'],
+  ['$9.123$ punya 4 angka; angka paling kiri (9) berada di ribuan. Benar.','$9.123$ has 4 digits; the leftmost digit (9) is in the thousands. True.']]},
+ {t:'sort',q:['Urutkan bilangan dari yang terkecil ke yang terbesar.','Order the numbers from smallest to largest.'],items:['$4.127$','$4.217$','$4.271$','$4.712$'],ex:[
+  ['Semua angka ribuan sama, yaitu 4.','All thousands digits are the same: 4.'],
+  ['Bandingkan ratusan: 1, 2, 2, 7. Jadi $4.127$ terkecil dan $4.712$ terbesar.','Compare the hundreds: 1, 2, 2, 7. So $4.127$ is the smallest and $4.712$ the largest.'],
+  ['$4.217$ dan $4.271$ sama ratusannya; bandingkan puluhan: $1 &lt; 7$, jadi $4.217 &lt; 4.271$.','$4.217$ and $4.271$ have the same hundreds; compare the tens: $1 &lt; 7$, so $4.217 &lt; 4.271$.']],ans:'$4.127 &lt; 4.217 &lt; 4.271 &lt; 4.712$'},
+ {t:'pair',q:['Pasangkan setiap bilangan dengan cara membacanya.','Match each number with how it is read.'],p:[['$1.005$','seribu lima'],['$1.050$','seribu lima puluh'],['$1.500$','seribu lima ratus'],['$5.001$','lima ribu satu']],ex:[
+  ['Kelompok ribu 1 dibaca “seribu”; kelompok ribu 5 dibaca “lima ribu”.','A thousands group of 1 is “seribu”; a thousands group of 5 is “lima ribu”.'],
+  ['Lihat tempat angka 5 di kelompok kanan: 005 → satuan → “lima”; 050 → puluhan → “lima puluh”; 500 → ratusan → “lima ratus”.','Look at where the 5 is in the right group: 005 → ones → “lima”; 050 → tens → “lima puluh”; 500 → hundreds → “lima ratus”.'],
+  ['$5.001$ → “lima ribu” + 001 → “satu” = “lima ribu satu”.','$5.001$ → “lima ribu” + 001 → “satu” = “lima ribu satu”.']]}
+],
+intro:[
+ {t:'mc',q:['Doni punya 4 lembar Rp 10.000, 3 lembar Rp 1.000, dan 2 koin Rp 100 (lihat gambar). Berapa jumlah uang Doni?','Doni has 4 notes of Rp 10.000, 3 notes of Rp 1.000 and 2 coins of Rp 100 (see the picture). How much money does Doni have?'],fig:()=>figMoney('10000:4,1000:3,100:2'),o:['Rp $43.200$','Rp $4.320$','Rp $43.020$','Rp $40.320$'],a:0,ex:[
+  ['Hitung tiap jenis: $4 \\times 10.000 = 40.000$; $3 \\times 1.000 = 3.000$; $2 \\times 100 = 200$.','Work out each kind: $4 \\times 10.000 = 40.000$; $3 \\times 1.000 = 3.000$; $2 \\times 100 = 200$.'],
+  ['Jumlahkan: $40.000 + 3.000 + 200 = 43.200$.','Add: $40.000 + 3.000 + 200 = 43.200$.']],ans:'Rp $43.200$'},
+ {t:'fill',q:['Sebuah stadion berisi $45.250$ penonton. Lengkapi cara membacanya (tulis dengan huruf).','A stadium holds $45.250$ spectators. Complete how the number is read (write it in words).'],stem:'empat puluh lima ribu {0} ratus lima puluh',acc:[['dua']],ex:[
+  ['Pisahkan: $45.250$ → 45 | 250.','Split: $45.250$ → 45 | 250.'],
+  ['45 → “empat puluh lima ribu”.','45 → “empat puluh lima ribu” (forty-five thousand).'],
+  ['250 → “dua ratus lima puluh”. Jadi kata yang hilang adalah “dua”.','250 → “dua ratus lima puluh” (two hundred fifty). So the missing word is “dua”.']],ans:'dua'},
+ {t:'cb',q:['Pilih <b>semua</b> bilangan yang lebih dari $50.000$.','Select <b>all</b> numbers greater than $50.000$.'],o:['$52.000$','$25.000$','$50.500$','$49.999$','$100.000$'],a:[0,2,4],ex:[
+  ['$100.000$ punya 6 angka, jadi lebih besar dari bilangan 5 angka mana pun. Lebih dari $50.000$.','$100.000$ has 6 digits, so it is greater than any 5-digit number. Greater than $50.000$.'],
+  ['Bandingkan puluh ribuan dengan 5: $52.000$ (5) sama, lalu ribuan $2 &gt; 0$ → lebih. $25.000$ (2) dan $49.999$ (4) lebih kecil.','Compare the ten thousands with 5: $52.000$ (5) is equal, then thousands $2 &gt; 0$ → greater. $25.000$ (2) and $49.999$ (4) are smaller.'],
+  ['$50.500$: puluh ribuan 5 = 5, ribuan 0 = 0, ratusan $5 &gt; 0$ → lebih dari $50.000$.','$50.500$: ten thousands 5 = 5, thousands 0 = 0, hundreds $5 &gt; 0$ → greater than $50.000$.']],ans:'$52.000$, $50.500$, $100.000$'},
+ {t:'drag',q:['Seret angka yang tepat ke kotak agar jumlah uangnya Rp $26.000$.','Drag the correct numbers into the boxes so the total is Rp $26.000$.'],stem:'<div>{0} lembar × Rp 10.000 &nbsp;+&nbsp; {1} lembar × Rp 1.000 &nbsp;= Rp 26.000</div><span class="en">(lembar = notes)</span>',chips:['2','6','1','3','0'],sol:['2','6'],ex:[
+  ['Pecah menurut tempat: $26.000 = 20.000 + 6.000$.','Split by place: $26.000 = 20.000 + 6.000$.'],
+  ['$20.000 = 2 \\times 10.000$ → 2 lembar Rp 10.000.','$20.000 = 2 \\times 10.000$ → 2 notes of Rp 10.000.'],
+  ['$6.000 = 6 \\times 1.000$ → 6 lembar Rp 1.000.','$6.000 = 6 \\times 1.000$ → 6 notes of Rp 1.000.']],ans:'2 dan 6 / 2 and 6'},
+ {t:'tf',q:['Tentukan benar atau salah setiap pernyataan.','Decide whether each statement is true or false.'],s:[
+  ['$10 \\times 10.000 = 100.000$.','Ten groups of $10.000$ make $100.000$.',true],
+  ['Sepuluh lembar Rp 1.000 sama dengan Rp $100.000$.','Ten notes of Rp 1.000 equal Rp $100.000$.',false],
+  ['Rp $52.000$ lebih banyak daripada Rp $25.000$.','Rp $52.000$ is more than Rp $25.000$.',true]],ex:[
+  ['Setiap tempat 10 kali tempat di kanannya: $10 \\times 10.000 = 100.000$. Benar.','Each place is 10 times the place to its right: $10 \\times 10.000 = 100.000$. True.'],
+  ['$10 \\times 1.000 = 10.000$, bukan $100.000$. Salah.','$10 \\times 1.000 = 10.000$, not $100.000$. False.'],
+  ['Puluh ribuan: $5 &gt; 2$, jadi $52.000 &gt; 25.000$. Benar.','Ten thousands: $5 &gt; 2$, so $52.000 &gt; 25.000$. True.']]}
+],
+review:[
+ {t:'mc',q:['Apa nama tempat angka 6 pada bilangan $2.465$?','What is the place of the digit 6 in the number $2.465$?'],o:[['Puluhan','Tens'],['Satuan','Ones'],['Ratusan','Hundreds'],['Ribuan','Thousands']],a:0,ex:[
+  ['Hitung posisi dari kanan: 5 satuan, 6 puluhan, 4 ratusan, 2 ribuan.','Count positions from the right: 5 ones, 6 tens, 4 hundreds, 2 thousands.'],
+  ['Jadi angka 6 berada di tempat puluhan (nilainya $6 \\times 10 = 60$).','So the 6 is in the tens place (its value is $6 \\times 10 = 60$).']],ans:'Puluhan / Tens'},
+ {t:'fill',q:['Lengkapi perhitungan nilai angka 8 pada $8.127$.','Complete the calculation of the value of the digit 8 in $8.127$.'],stem:'$8 \\times$ {0} $=$ {1}',acc:[['1000'],['8000']],ex:[
+  ['Posisi dari kanan: 7 satuan, 2 puluhan, 1 ratusan, 8 ribuan.','Positions from the right: 7 ones, 2 tens, 1 hundreds, 8 thousands.'],
+  ['Nilai tempat ribuan adalah $1.000$.','The place value of thousands is $1.000$.'],
+  ['$8 \\times 1.000 = 8.000$.','$8 \\times 1.000 = 8.000$.']],ans:'$1.000$ ; $8.000$'},
+ {t:'pair',q:['Pasangkan nama tempat dengan nilai tempatnya.','Match each place name with its place value.'],p:[[['Satuan','Ones'],'1'],[['Puluhan','Tens'],'10'],[['Ratusan','Hundreds'],'100'],[['Ribuan','Thousands'],'1.000']],ex:[
+  ['Mulai dari satuan $= 1$. Setiap tempat ke kiri dikali 10.','Start with ones $= 1$. Each place to the left is multiplied by 10.'],
+  ['$1 \\times 10 = 10$ (puluhan), $10 \\times 10 = 100$ (ratusan), $100 \\times 10 = 1.000$ (ribuan).','$1 \\times 10 = 10$ (tens), $10 \\times 10 = 100$ (hundreds), $100 \\times 10 = 1.000$ (thousands).']]},
+ {t:'cb',q:['Pada bilangan $3.303$, pilih <b>semua</b> pernyataan yang benar.','For the number $3.303$, select <b>all</b> true statements.'],o:[['Angka 3 paling kiri bernilai $3.000$.','The leftmost 3 is worth $3.000$.'],['Angka 0 menempati tempat puluhan.','The 0 is in the tens place.'],['Angka 3 di tempat ratusan bernilai $300$.','The 3 in the hundreds place is worth $300$.'],['Angka 0 menempati tempat ratusan.','The 0 is in the hundreds place.'],['Ketiga angka 3 memiliki nilai yang sama.','All three 3s have the same value.']],a:[0,1,2],ex:[
+  ['Posisi dari kanan: 3 satuan, 0 puluhan, 3 ratusan, 3 ribuan.','Positions from the right: 3 ones, 0 tens, 3 hundreds, 3 thousands.'],
+  ['Nilai: $3.000$, $300$, $0$, $3$. Jadi pernyataan 1, 2, 3 benar.','Values: $3.000$, $300$, $0$, $3$. So statements 1, 2, 3 are true.'],
+  ['0 ada di puluhan (bukan ratusan), dan nilai ketiga angka 3 berbeda ($3.000$, $300$, $3$).','The 0 is in the tens (not hundreds), and the three 3s have different values ($3.000$, $300$, $3$).']],ans:['Angka 3 paling kiri $3.000$; 0 di puluhan; 3 di ratusan $300$','Leftmost 3 is $3.000$; 0 in tens; 3 in hundreds is $300$']},
+ {t:'drag',q:['Seret angka-angka dari bilangan $5.208$ ke tabel nilai tempat yang tepat.','Drag the digits of the number $5.208$ into the correct places in the chart.'],stem:pvStem(4),chips:['5','2','0','8','7'],sol:['5','2','0','8'],ex:[
+  ['Mulai dari kanan: 8 → satuan, 0 → puluhan, 2 → ratusan, 5 → ribuan.','Start from the right: 8 → ones, 0 → tens, 2 → hundreds, 5 → thousands.'],
+  ['Angka 7 tidak ada pada $5.208$, jadi tidak dipakai.','The digit 7 is not in $5.208$, so it is not used.']],ans:'5 | 2 | 0 | 8'}
+],
+problem:[
+ {t:'mc',q:['Bagaimana cara membaca $74.316$?','How is $74.316$ read?'],o:['tujuh puluh empat ribu tiga ratus enam belas','tujuh puluh empat ribu tiga ratus enam puluh','tujuh ribu empat ratus tiga puluh enam','tujuh puluh empat ribu tiga ratus enam'],a:0,ex:[
+  ['Pisahkan 3 angka dari kanan: 74 | 316.','Split 3 digits from the right: 74 | 316.'],
+  ['74 → “tujuh puluh empat ribu”.','74 → “tujuh puluh empat ribu” (seventy-four thousand).'],
+  ['316 → “tiga ratus enam belas” (16 dibaca “enam belas”).','316 → “tiga ratus enam belas” (three hundred sixteen; 16 is “enam belas”).'],
+  ['Jawaban: tujuh puluh empat ribu tiga ratus enam belas.','Answer: tujuh puluh empat ribu tiga ratus enam belas (seventy-four thousand three hundred sixteen).']],ans:'tujuh puluh empat ribu tiga ratus enam belas'},
+ {t:'fill',q:['Langkah 1 membaca $58.903$: pisahkan menjadi dua kelompok.','Step 1 of reading $58.903$: split it into two groups.'],stem:'<span class="bi">Kelompok kiri <i class="en" style="display:inline">(left group)</i></span> {0} &nbsp; <span class="bi">Kelompok kanan <i class="en" style="display:inline">(right group)</i></span> {1}',acc:[['58'],['903']],ex:[
+  ['Hitung 3 angka dari kanan: 9, 0, 3 → kelompok kanan $903$.','Count 3 digits from the right: 9, 0, 3 → right group $903$.'],
+  ['Sisanya di kiri: $58$ → kelompok kiri (ribuan).','What remains on the left: $58$ → left group (thousands).'],
+  ['Bacaannya: lima puluh delapan ribu sembilan ratus tiga.','Reading: lima puluh delapan ribu sembilan ratus tiga (fifty-eight thousand nine hundred three).']],ans:'58 | 903'},
+ {t:'tf',q:['Tentukan benar atau salah setiap pernyataan.','Decide whether each statement is true or false.'],s:[
+  ['$30.507$ dibaca “tiga puluh ribu lima ratus tujuh”.','$30.507$ is read “tiga puluh ribu lima ratus tujuh” (thirty thousand five hundred seven).',true],
+  ['$11.000$ dibaca “satu puluh satu ribu”.','$11.000$ is read “satu puluh satu ribu”.',false],
+  ['$100.000$ dibaca “seratus ribu” dan terdiri atas 6 angka.','$100.000$ is read “seratus ribu” (one hundred thousand) and has 6 digits.',true]],ex:[
+  ['$30.507$ → 30 | 507 → “tiga puluh ribu” + “lima ratus tujuh” (0 tidak dibaca). Benar.','$30.507$ → 30 | 507 → “tiga puluh ribu” + “lima ratus tujuh” (0 is not read). True.'],
+  ['11 dibaca “sebelas”, jadi $11.000$ = “sebelas ribu”. Salah.','11 is “sebelas”, so $11.000$ = “sebelas ribu” (eleven thousand). False.'],
+  ['$100.000$ → 100 | 000 → “seratus ribu”; angkanya 1, 0, 0, 0, 0, 0 = 6 angka. Benar.','$100.000$ → 100 | 000 → “seratus ribu”; its digits 1, 0, 0, 0, 0, 0 = 6 digits. True.']]},
+ {t:'mc',q:['Berapakah nilai angka 6 pada $26.418$?','What is the value of the digit 6 in $26.418$?'],o:['$6.000$','$60.000$','$600$','$6$'],a:0,ex:[
+  ['Posisi dari kanan: 8 satuan, 1 puluhan, 4 ratusan, 6 ribuan, 2 puluh ribuan.','Positions from the right: 8 ones, 1 tens, 4 hundreds, 6 thousands, 2 ten thousands.'],
+  ['Angka 6 di ribuan: $6 \\times 1.000 = 6.000$.','The 6 is in the thousands: $6 \\times 1.000 = 6.000$.'],
+  ['Hati-hati: pada $62.418$ angka 6 di puluh ribuan ($60.000$), tetapi di sini angka 6 di ribuan.','Careful: in $62.418$ the 6 is in the ten thousands ($60.000$), but here it is in the thousands.']],ans:'$6.000$'},
+ {t:'sort',q:['Susun kartu kata berikut menjadi cara membaca $47.215$.','Arrange the word cards into the reading of $47.215$.'],items:['empat puluh','tujuh','ribu','dua ratus','lima belas'],ex:[
+  ['Pisahkan: 47 | 215.','Split: 47 | 215.'],
+  ['47 → “empat puluh tujuh” lalu “ribu”.','47 → “empat puluh tujuh” then “ribu”.'],
+  ['215 → “dua ratus lima belas”.','215 → “dua ratus lima belas” (two hundred fifteen).'],
+  ['Urutan: empat puluh – tujuh – ribu – dua ratus – lima belas.','Order: empat puluh – tujuh – ribu – dua ratus – lima belas (forty-seven thousand two hundred fifteen).']],ans:'empat puluh tujuh ribu dua ratus lima belas'}
+],
+guided:[
+ {t:'fill',q:['Tulis lambang bilangan dari “sembilan puluh ribu enam ratus dua”.','Write the numeral for “sembilan puluh ribu enam ratus dua” (ninety thousand six hundred two).'],stem:'{0}',acc:[['90602']],ex:[
+  ['Sebelum “ribu”: “sembilan puluh” → $90$.','Before “ribu”: “sembilan puluh” → $90$.'],
+  ['Sesudah “ribu”: “enam ratus dua” → $602$ (ratusan 6, puluhan 0, satuan 2).','After “ribu”: “enam ratus dua” → $602$ (hundreds 6, tens 0, ones 2).'],
+  ['Gabungkan: $90.602$.','Join: $90.602$.']],ans:'$90.602$'},
+ {t:'mc',q:['Lambang bilangan dari “dua puluh ribu lima belas” adalah ...','The numeral for “dua puluh ribu lima belas” (twenty thousand fifteen) is ...'],o:['$20.015$','$2.015$','$20.150$','$20.105$'],a:0,ex:[
+  ['Sebelum “ribu”: “dua puluh” → $20$.','Before “ribu”: “dua puluh” → $20$.'],
+  ['Sesudah “ribu”: “lima belas” → $15$, ditulis 3 angka → $015$.','After “ribu”: “lima belas” → $15$, written with 3 digits → $015$.'],
+  ['Gabungkan: $20.015$.','Join: $20.015$.']],ans:'$20.015$'},
+ {t:'fill',q:['Lengkapi bentuk panjang berikut.','Complete the expanded form below.'],stem:'$36.720 = 30.000\\ +$ {0} $+\\ 700 + 20$',acc:[['6000']],ex:[
+  ['Nilai setiap angka: 3 → $30.000$, 6 → $6.000$, 7 → $700$, 2 → $20$, 0 → $0$.','Value of each digit: 3 → $30.000$, 6 → $6.000$, 7 → $700$, 2 → $20$, 0 → $0$.'],
+  ['Yang belum tertulis adalah nilai angka 6: $6 \\times 1.000 = 6.000$.','The one not yet written is the value of the 6: $6 \\times 1.000 = 6.000$.'],
+  ['Cek: $30.000 + 6.000 + 700 + 20 = 36.720$.','Check: $30.000 + 6.000 + 700 + 20 = 36.720$.']],ans:'$6.000$'},
+ {t:'drag',q:['Seret angka ke tabel nilai tempat untuk bilangan “empat puluh satu ribu tiga ratus delapan”.','Drag digits into the place value chart for “empat puluh satu ribu tiga ratus delapan” (forty-one thousand three hundred eight).'],stem:pvStem(5),chips:['4','1','3','0','8','5'],sol:['4','1','3','0','8'],ex:[
+  ['Sebelum “ribu”: “empat puluh satu” → $41$ → puluh ribuan 4, ribuan 1.','Before “ribu”: “empat puluh satu” → $41$ → ten thousands 4, thousands 1.'],
+  ['Sesudah “ribu”: “tiga ratus delapan” → $308$ → ratusan 3, puluhan 0, satuan 8.','After “ribu”: “tiga ratus delapan” → $308$ → hundreds 3, tens 0, ones 8.'],
+  ['Bilangannya $41.308$. Kartu 5 tidak dipakai.','The number is $41.308$. Card 5 is not used.']],ans:'4 | 1 | 3 | 0 | 8'},
+ {t:'pair',q:['Pasangkan bentuk panjang dengan bilangannya.','Match each expanded form with its number.'],p:[['$50.000 + 3.000 + 20$','53.020'],['$50.000 + 300 + 20$','50.320'],['$5.000 + 300 + 2$','5.302'],['$50.000 + 3.000 + 200$','53.200']],ex:[
+  ['Masukkan setiap bagian ke tempatnya, isi tempat kosong dengan 0.','Put each part in its place and fill empty places with 0.'],
+  ['$50.000 + 3.000 + 20$: PR 5, R 3, Rt 0, P 2, S 0 → $53.020$.','$50.000 + 3.000 + 20$: TTh 5, Th 3, H 0, T 2, O 0 → $53.020$.'],
+  ['$50.000 + 300 + 20$ → 5, 0, 3, 2, 0 → $50.320$. $5.000 + 300 + 2$ → 5, 3, 0, 2 → $5.302$. $50.000 + 3.000 + 200$ → 5, 3, 2, 0, 0 → $53.200$.','$50.000 + 300 + 20$ → 5, 0, 3, 2, 0 → $50.320$. $5.000 + 300 + 2$ → 5, 3, 0, 2 → $5.302$. $50.000 + 3.000 + 200$ → 5, 3, 2, 0, 0 → $53.200$.']]}
+],
+indep:[
+ {t:'mc',q:['Bilangan berapakah yang ditunjukkan sempoa ini?','What number does this abacus show?'],fig:()=>figAbacus(40735),o:['$40.735$','$4.735$','$47.035$','$40.753$'],a:0,ex:[
+  ['Hitung manik dari kiri: PR 4, R 0 (kosong), Rt 7, P 3, S 5.','Count beads from the left: TTh 4, Th 0 (empty), H 7, T 3, O 5.'],
+  ['Tulis berurutan: $40.735$. Tiang kosong tetap ditulis 0.','Write them in order: $40.735$. An empty rod is still written as 0.']],ans:'$40.735$'},
+ {t:'fill',q:['Aku bilangan 5 angka. Angka puluh ribuanku 9, ribuanku 2, ratusanku 0, puluhanku 6, satuanku 1. Siapakah aku?','I am a 5-digit number. My ten thousands digit is 9, thousands 2, hundreds 0, tens 6, ones 1. Who am I?'],stem:'{0}',acc:[['92061']],ex:[
+  ['Isi kotak PR, R, Rt, P, S: 9, 2, 0, 6, 1.','Fill the boxes TTh, Th, H, T, O: 9, 2, 0, 6, 1.'],
+  ['Jawaban: $92.061$ (sembilan puluh dua ribu enam puluh satu).','Answer: $92.061$ (ninety-two thousand sixty-one).']],ans:'$92.061$'},
+ {t:'sort',q:['Urutkan dari yang <b>terbesar</b> ke yang terkecil.','Order from the <b>largest</b> to the smallest.'],items:['$86.425$','$86.245$','$68.524$','$68.452$','$68.254$'],ex:[
+  ['Puluh ribuan: dua bilangan diawali 8, tiga bilangan diawali 6. Yang diawali 8 lebih besar.','Ten thousands: two numbers start with 8, three start with 6. Those starting with 8 are larger.'],
+  ['$86.425$ vs $86.245$: ribuan sama (6), ratusan $4 &gt; 2$ → $86.425$ lebih besar.','$86.425$ vs $86.245$: thousands equal (6), hundreds $4 &gt; 2$ → $86.425$ is larger.'],
+  ['$68.524$, $68.452$, $68.254$: ribuan sama (8), bandingkan ratusan $5 &gt; 4 &gt; 2$.','$68.524$, $68.452$, $68.254$: thousands equal (8), compare hundreds $5 &gt; 4 &gt; 2$.'],
+  ['Urutan: $86.425 &gt; 86.245 &gt; 68.524 &gt; 68.452 &gt; 68.254$.','Order: $86.425 &gt; 86.245 &gt; 68.524 &gt; 68.452 &gt; 68.254$.']]},
+ {t:'fill',q:['Pada $37.373$, tentukan nilai kedua angka 7 dan selisihnya.','In $37.373$, find the values of the two 7s and their difference.'],stem:'<span class="bi">Angka 7 di ribuan <i class="en" style="display:inline">(7 in thousands)</i></span> = {0}<br><span class="bi">Angka 7 di puluhan <i class="en" style="display:inline">(7 in tens)</i></span> = {1}<br><span class="bi">Selisih <i class="en" style="display:inline">(difference)</i></span> = {2}',acc:[['7000'],['70'],['6930']],ex:[
+  ['Posisi dari kanan: 3 satuan, 7 puluhan, 3 ratusan, 7 ribuan, 3 puluh ribuan.','Positions from the right: 3 ones, 7 tens, 3 hundreds, 7 thousands, 3 ten thousands.'],
+  ['Angka 7 di ribuan: $7 \\times 1.000 = 7.000$. Angka 7 di puluhan: $7 \\times 10 = 70$.','The 7 in thousands: $7 \\times 1.000 = 7.000$. The 7 in tens: $7 \\times 10 = 70$.'],
+  ['Selisih: $7.000 - 70 = 6.930$.','Difference: $7.000 - 70 = 6.930$.']],ans:'$7.000$ ; $70$ ; $6.930$'},
+ {t:'cb',q:['Pilih <b>semua</b> bilangan yang angka 8-nya berada di tempat <b>ribuan</b>.','Select <b>all</b> numbers whose digit 8 is in the <b>thousands</b> place.'],o:['$48.213$','$18.008$','$84.130$','$21.800$','$98.765$'],a:[0,1,4],ex:[
+  ['Tempat ribuan adalah angka kedua dari kiri pada bilangan 5 angka.','In a 5-digit number, the thousands place is the second digit from the left.'],
+  ['Angka kedua: $48.213$ → 8 ✓; $18.008$ → 8 ✓; $84.130$ → 4 ✗; $21.800$ → 1 ✗; $98.765$ → 8 ✓.','Second digit: $48.213$ → 8 ✓; $18.008$ → 8 ✓; $84.130$ → 4 ✗; $21.800$ → 1 ✗; $98.765$ → 8 ✓.'],
+  ['Pada $84.130$ angka 8 di puluh ribuan; pada $21.800$ angka 8 di ratusan.','In $84.130$ the 8 is in the ten thousands; in $21.800$ the 8 is in the hundreds.']],ans:'$48.213$, $18.008$, $98.765$'}
+],
+exit:[
+ {t:'mc',q:['Lambang bilangan dari “tujuh puluh ribu tiga ratus empat” adalah ...','The numeral for “tujuh puluh ribu tiga ratus empat” (seventy thousand three hundred four) is ...'],o:['$70.304$','$7.304$','$70.340$','$73.004$'],a:0,ex:[
+  ['“tujuh puluh” ribu → $70$; “tiga ratus empat” → $304$.','“tujuh puluh” thousand → $70$; “tiga ratus empat” → $304$.'],
+  ['Gabungkan: $70.304$.','Join: $70.304$.']],ans:'$70.304$'},
+ {t:'fill',q:['Berapakah nilai angka 5 pada $15.809$?','What is the value of the digit 5 in $15.809$?'],stem:'{0}',acc:[['5000']],ex:[
+  ['Posisi dari kanan: 9 satuan, 0 puluhan, 8 ratusan, 5 ribuan, 1 puluh ribuan.','Positions from the right: 9 ones, 0 tens, 8 hundreds, 5 thousands, 1 ten thousands.'],
+  ['$5 \\times 1.000 = 5.000$.','$5 \\times 1.000 = 5.000$.']],ans:'$5.000$'},
+ {t:'tf',q:['Tentukan benar atau salah.','Decide true or false.'],s:[
+  ['$99.999$ dibaca “sembilan puluh sembilan ribu sembilan ratus sembilan puluh sembilan”.','$99.999$ is read “sembilan puluh sembilan ribu sembilan ratus sembilan puluh sembilan” (ninety-nine thousand nine hundred ninety-nine).',true],
+  ['Pada $99.999$, semua angka 9 memiliki nilai yang sama.','In $99.999$, all the 9s have the same value.',false],
+  ['Bilangan sesudah $99.999$ adalah $100.000$.','The number after $99.999$ is $100.000$.',true]],ex:[
+  ['99 | 999 → “sembilan puluh sembilan ribu” + “sembilan ratus sembilan puluh sembilan”. Benar.','99 | 999 → “sembilan puluh sembilan ribu” + “sembilan ratus sembilan puluh sembilan”. True.'],
+  ['Nilainya berbeda: $90.000$, $9.000$, $900$, $90$, $9$. Salah.','The values differ: $90.000$, $9.000$, $900$, $90$, $9$. False.'],
+  ['$99.999 + 1 = 100.000$. Benar.','$99.999 + 1 = 100.000$. True.']]}
+],
+t1:[
+ {t:'mc',q:['Cara membaca $23.456$ adalah ...','$23.456$ is read as ...'],o:['dua puluh tiga ribu empat ratus lima puluh enam','dua puluh tiga ribu empat ratus enam puluh lima','dua ribu tiga ratus empat puluh lima','dua puluh tiga ribu empat ratus lima enam'],a:0,ex:[
+  ['Pisahkan: 23 | 456.','Split: 23 | 456.'],
+  ['23 → “dua puluh tiga ribu”; 456 → “empat ratus lima puluh enam”.','23 → “dua puluh tiga ribu”; 456 → “empat ratus lima puluh enam”.'],
+  ['Jawaban: dua puluh tiga ribu empat ratus lima puluh enam (twenty-three thousand four hundred fifty-six).','Answer: dua puluh tiga ribu empat ratus lima puluh enam (twenty-three thousand four hundred fifty-six).']],ans:'dua puluh tiga ribu empat ratus lima puluh enam'},
+ {t:'mc',q:['Cara membaca $15.015$ adalah ...','$15.015$ is read as ...'],o:['lima belas ribu lima belas','lima belas ribu seratus lima','lima belas ribu lima puluh','lima ribu lima belas'],a:0,ex:[
+  ['Pisahkan: 15 | 015.','Split: 15 | 015.'],
+  ['15 → “lima belas ribu”; 015 → 15 → “lima belas”.','15 → “lima belas ribu”; 015 → 15 → “lima belas”.'],
+  ['Jawaban: lima belas ribu lima belas (fifteen thousand fifteen).','Answer: lima belas ribu lima belas (fifteen thousand fifteen).']],ans:'lima belas ribu lima belas'},
+ {t:'tf',q:['Tentukan benar atau salah setiap cara membaca berikut.','Decide whether each reading is true or false.'],s:[
+  ['$10.010$ → “sepuluh ribu sepuluh”','$10.010$ → “sepuluh ribu sepuluh” (ten thousand ten)',true],
+  ['$40.400$ → “empat puluh ribu empat puluh”','$40.400$ → “empat puluh ribu empat puluh” (forty thousand forty)',false],
+  ['$12.012$ → “dua belas ribu dua belas”','$12.012$ → “dua belas ribu dua belas” (twelve thousand twelve)',true]],ex:[
+  ['$10.010$ → 10 | 010 → “sepuluh ribu” + “sepuluh”. Benar.','$10.010$ → 10 | 010 → “sepuluh ribu” + “sepuluh”. True.'],
+  ['$40.400$ → 40 | 400 → “empat puluh ribu” + “empat ratus”. Bacaan “empat puluh” salah. Salah.','$40.400$ → 40 | 400 → “empat puluh ribu” + “empat ratus”. Reading it as “empat puluh” is wrong. False.'],
+  ['$12.012$ → 12 | 012 → “dua belas ribu” + “dua belas”. Benar.','$12.012$ → 12 | 012 → “dua belas ribu” + “dua belas”. True.']]},
+ {t:'fill',q:['Lengkapi cara membaca $90.009$ (tulis dengan huruf).','Complete the reading of $90.009$ (write in words).'],stem:'{0} puluh ribu {1}',acc:[['sembilan'],['sembilan']],ex:[
+  ['Pisahkan: 90 | 009.','Split: 90 | 009.'],
+  ['90 → “sembilan puluh ribu”; 009 → 9 → “sembilan”.','90 → “sembilan puluh ribu”; 009 → 9 → “sembilan”.'],
+  ['Jawaban: sembilan puluh ribu sembilan (ninety thousand nine).','Answer: sembilan puluh ribu sembilan (ninety thousand nine).']],ans:'sembilan ; sembilan'},
+ {t:'fill',q:['Lengkapi cara membaca $81.111$.','Complete the reading of $81.111$.'],stem:'delapan puluh satu ribu seratus {0}',acc:[['sebelas']],ex:[
+  ['Pisahkan: 81 | 111.','Split: 81 | 111.'],
+  ['81 → “delapan puluh satu ribu”.','81 → “delapan puluh satu ribu” (eighty-one thousand).'],
+  ['111 → 100 + 11 → “seratus sebelas”. Kata yang hilang: “sebelas”.','111 → 100 + 11 → “seratus sebelas” (one hundred eleven). Missing word: “sebelas”.']],ans:'sebelas'},
+ {t:'pair',q:['Pasangkan bilangan dengan cara membacanya.','Match each number with how it is read.'],p:[['$12.000$','dua belas ribu'],['$20.000$','dua puluh ribu'],['$21.000$','dua puluh satu ribu'],['$11.200$','sebelas ribu dua ratus']],ex:[
+  ['Lihat kelompok ribu: 12 → “dua belas”, 20 → “dua puluh”, 21 → “dua puluh satu”, 11 → “sebelas”.','Look at the thousands group: 12 → “dua belas”, 20 → “dua puluh”, 21 → “dua puluh satu”, 11 → “sebelas”.'],
+  ['Kelompok kanan: 000 tidak dibaca; 200 → “dua ratus”.','Right group: 000 is not read; 200 → “dua ratus”.']]},
+ {t:'cb',q:['Pilih <b>semua</b> cara membaca yang benar.','Select <b>all</b> correct readings.'],o:['$1.100$ → seribu seratus','$60.006$ → enam puluh ribu enam','$19.019$ → sembilan belas ribu sembilan belas','$70.070$ → tujuh ribu tujuh puluh','$35.500$ → tiga puluh lima ribu lima puluh'],a:[0,1,2],ex:[
+  ['$1.100$ → 1 | 100 → “seribu seratus” ✓. $60.006$ → 60 | 006 → “enam puluh ribu enam” ✓. $19.019$ → 19 | 019 → “sembilan belas ribu sembilan belas” ✓.','$1.100$ → 1 | 100 → “seribu seratus” ✓. $60.006$ → 60 | 006 → “enam puluh ribu enam” ✓. $19.019$ → 19 | 019 → “sembilan belas ribu sembilan belas” ✓.'],
+  ['$70.070$ → 70 | 070 → “tujuh <b>puluh</b> ribu tujuh puluh”, bukan “tujuh ribu” ✗.','$70.070$ → 70 | 070 → “tujuh <b>puluh</b> ribu tujuh puluh”, not “tujuh ribu” ✗.'],
+  ['$35.500$ → 35 | 500 → “tiga puluh lima ribu lima <b>ratus</b>” ✗.','$35.500$ → 35 | 500 → “tiga puluh lima ribu lima <b>ratus</b>” ✗.']],ans:'$1.100$, $60.006$, $19.019$'},
+ {t:'sort',q:['Susun kartu kata menjadi cara membaca $98.312$.','Arrange the word cards into the reading of $98.312$.'],items:['sembilan puluh','delapan','ribu','tiga ratus','dua belas'],ex:[
+  ['Pisahkan: 98 | 312.','Split: 98 | 312.'],
+  ['98 → “sembilan puluh delapan” + “ribu”.','98 → “sembilan puluh delapan” + “ribu”.'],
+  ['312 → “tiga ratus dua belas”.','312 → “tiga ratus dua belas” (three hundred twelve).']],ans:'sembilan puluh delapan ribu tiga ratus dua belas'},
+ {t:'drag',q:['Seret kata yang tepat untuk melengkapi cara membaca $56.780$.','Drag the correct words to complete the reading of $56.780$.'],stem:'{0} puluh {1} ribu tujuh ratus {2} puluh',chips:['lima','enam','delapan','tujuh','empat'],sol:['lima','enam','delapan'],ex:[
+  ['Pisahkan: 56 | 780.','Split: 56 | 780.'],
+  ['56 → “lima puluh enam ribu”.','56 → “lima puluh enam ribu” (fifty-six thousand).'],
+  ['780 → “tujuh ratus delapan puluh”.','780 → “tujuh ratus delapan puluh” (seven hundred eighty).']],ans:'lima ; enam ; delapan'},
+ {t:'mc',q:['Bagaimana cara membaca bilangan pada sempoa ini?','How do you read the number on this abacus?'],fig:()=>figAbacus(36009),o:['tiga puluh enam ribu sembilan','tiga puluh enam ribu sembilan puluh','tiga ribu enam ratus sembilan','tiga puluh enam ribu sembilan ratus'],a:0,ex:[
+  ['Hitung manik: PR 3, R 6, Rt 0, P 0, S 9 → $36.009$.','Count the beads: TTh 3, Th 6, H 0, T 0, O 9 → $36.009$.'],
+  ['36 | 009 → “tiga puluh enam ribu” + “sembilan”.','36 | 009 → “tiga puluh enam ribu” + “sembilan”.'],
+  ['Jawaban: tiga puluh enam ribu sembilan (thirty-six thousand nine).','Answer: tiga puluh enam ribu sembilan (thirty-six thousand nine).']],ans:'tiga puluh enam ribu sembilan'}
+],
+t2:[
+ {t:'fill',q:['Tulis lambang bilangan dari “empat puluh dua ribu tujuh ratus delapan puluh satu”.','Write the numeral for “empat puluh dua ribu tujuh ratus delapan puluh satu” (forty-two thousand seven hundred eighty-one).'],stem:'{0}',acc:[['42781']],ex:[
+  ['Sebelum “ribu”: “empat puluh dua” → $42$.','Before “ribu”: “empat puluh dua” → $42$.'],
+  ['Sesudah “ribu”: “tujuh ratus delapan puluh satu” → $781$.','After “ribu”: “tujuh ratus delapan puluh satu” → $781$.'],
+  ['Gabungkan: $42.781$.','Join: $42.781$.']],ans:'$42.781$'},
+ {t:'mc',q:['Lambang bilangan dari “enam puluh ribu tiga” adalah ...','The numeral for “enam puluh ribu tiga” (sixty thousand three) is ...'],o:['$60.003$','$60.030$','$6.003$','$60.300$'],a:0,ex:[
+  ['Sebelum “ribu”: $60$. Sesudah “ribu”: “tiga” → $3$ → ditulis $003$.','Before “ribu”: $60$. After “ribu”: “tiga” → $3$ → written $003$.'],
+  ['Gabungkan: $60.003$.','Join: $60.003$.']],ans:'$60.003$'},
+ {t:'fill',q:['Tulis lambang bilangan dari “seratus ribu”.','Write the numeral for “seratus ribu” (one hundred thousand).'],stem:'{0}',acc:[['100000']],ex:[
+  ['Sebelum “ribu”: “seratus” → $100$. Sesudah “ribu”: tidak ada → $000$.','Before “ribu”: “seratus” → $100$. After “ribu”: nothing → $000$.'],
+  ['Gabungkan: $100.000 = 10 \\times 10.000$.','Join: $100.000 = 10 \\times 10.000$.']],ans:'$100.000$'},
+ {t:'mc',q:['Lambang bilangan dari “tujuh belas ribu dua ratus” adalah ...','The numeral for “tujuh belas ribu dua ratus” (seventeen thousand two hundred) is ...'],o:['$17.200$','$17.020$','$7.200$','$70.200$'],a:0,ex:[
+  ['“tujuh belas” → $17$; “dua ratus” → $200$.','“tujuh belas” → $17$; “dua ratus” → $200$.'],
+  ['Gabungkan: $17.200$. ($70.200$ adalah “tujuh puluh ribu dua ratus”.)','Join: $17.200$. ($70.200$ is “tujuh puluh ribu dua ratus”.)']],ans:'$17.200$'},
+ {t:'tf',q:['Tentukan benar atau salah setiap penulisan.','Decide whether each written numeral is true or false.'],s:[
+  ['“sebelas ribu sebelas” ditulis $11.011$.','“sebelas ribu sebelas” (eleven thousand eleven) is written $11.011$.',true],
+  ['“lima puluh ribu lima ratus” ditulis $50.050$.','“lima puluh ribu lima ratus” (fifty thousand five hundred) is written $50.050$.',false],
+  ['“sembilan ribu sembilan” ditulis $9.009$.','“sembilan ribu sembilan” (nine thousand nine) is written $9.009$.',true]],ex:[
+  ['11 | 011 → $11.011$. Benar.','11 | 011 → $11.011$. True.'],
+  ['50 | 500 → $50.500$, bukan $50.050$. Salah.','50 | 500 → $50.500$, not $50.050$. False.'],
+  ['9 | 009 → $9.009$. Benar.','9 | 009 → $9.009$. True.']]},
+ {t:'pair',q:['Pasangkan cara membaca dengan lambang bilangannya.','Match each reading with its numeral.'],p:[[['tiga puluh ribu tiga ratus','thirty thousand three hundred'],'30.300'],[['tiga ribu tiga ratus','three thousand three hundred'],'3.300'],[['tiga puluh tiga ribu','thirty-three thousand'],'33.000'],[['tiga puluh ribu tiga puluh','thirty thousand thirty'],'30.030']],ex:[
+  ['Tentukan kelompok ribu dan kelompok kanan (3 angka).','Find the thousands group and the right group (3 digits).'],
+  ['30 | 300 → $30.300$; 3 | 300 → $3.300$; 33 | 000 → $33.000$; 30 | 030 → $30.030$.','30 | 300 → $30.300$; 3 | 300 → $3.300$; 33 | 000 → $33.000$; 30 | 030 → $30.030$.']]},
+ {t:'cb',q:['Pilih <b>semua</b> penulisan yang benar.','Select <b>all</b> correctly written numerals.'],o:['delapan puluh delapan ribu → $88.000$','dua puluh ribu dua → $20.002$','empat belas ribu empat puluh → $14.400$','sembilan puluh ribu sembilan ratus → $90.900$','seribu satu → $1.100$'],a:[0,1,3],ex:[
+  ['88 | 000 → $88.000$ ✓; 20 | 002 → $20.002$ ✓; 90 | 900 → $90.900$ ✓.','88 | 000 → $88.000$ ✓; 20 | 002 → $20.002$ ✓; 90 | 900 → $90.900$ ✓.'],
+  ['“empat belas ribu empat puluh” → 14 | 040 → $14.040$, bukan $14.400$ ✗.','“empat belas ribu empat puluh” → 14 | 040 → $14.040$, not $14.400$ ✗.'],
+  ['“seribu satu” → 1 | 001 → $1.001$, bukan $1.100$ ✗.','“seribu satu” → 1 | 001 → $1.001$, not $1.100$ ✗.']],ans:['$88.000$, $20.002$, $90.900$','$88.000$, $20.002$, $90.900$']},
+ {t:'drag',q:['Seret angka ke tabel untuk bilangan “lima puluh tujuh ribu empat puluh enam”.','Drag digits into the chart for “lima puluh tujuh ribu empat puluh enam” (fifty-seven thousand forty-six).'],stem:pvStem(5),chips:['5','7','0','4','6','9'],sol:['5','7','0','4','6'],ex:[
+  ['Sebelum “ribu”: $57$ → PR 5, R 7.','Before “ribu”: $57$ → TTh 5, Th 7.'],
+  ['Sesudah “ribu”: “empat puluh enam” → $046$ → Rt 0, P 4, S 6.','After “ribu”: “empat puluh enam” → $046$ → H 0, T 4, O 6.'],
+  ['Bilangannya $57.046$. Kartu 9 tidak dipakai.','The number is $57.046$. Card 9 is not used.']],ans:'5 | 7 | 0 | 4 | 6'},
+ {t:'fill',q:['Tulis lambang bilangan dari bacaan bahasa Inggris: “ninety-one thousand two hundred five”.','Write the numeral for the English reading: “ninety-one thousand two hundred five”.'],stem:'{0}',acc:[['91205']],ex:[
+  ['“ninety-one thousand” = sembilan puluh satu ribu → $91$.','“ninety-one thousand” = sembilan puluh satu ribu → $91$.'],
+  ['“two hundred five” = dua ratus lima → $205$.','“two hundred five” = dua ratus lima → $205$.'],
+  ['Gabungkan: $91.205$.','Join: $91.205$.']],ans:'$91.205$'},
+ {t:'sort',q:['Urutkan dari yang terkecil ke yang terbesar.','Order from smallest to largest.'],items:[['dua ribu dua ratus','two thousand two hundred'],['dua belas ribu','twelve thousand'],['dua puluh ribu','twenty thousand'],['dua puluh dua ribu','twenty-two thousand']],ex:[
+  ['Ubah ke lambang: $2.200$, $12.000$, $20.000$, $22.000$.','Change to numerals: $2.200$, $12.000$, $20.000$, $22.000$.'],
+  ['$2.200$ hanya 4 angka → terkecil. Lalu bandingkan puluh ribuan: 1 &lt; 2; lalu $20.000 &lt; 22.000$ (ribuan $0 &lt; 2$).','$2.200$ has only 4 digits → smallest. Then compare ten thousands: 1 &lt; 2; then $20.000 &lt; 22.000$ (thousands $0 &lt; 2$).']],ans:'$2.200 &lt; 12.000 &lt; 20.000 &lt; 22.000$'}
+],
+t3:[
+ {t:'mc',q:['Angka 4 pada $54.321$ menempati tempat ...','The digit 4 in $54.321$ is in the ... place.'],o:[['ribuan','thousands'],['puluh ribuan','ten thousands'],['ratusan','hundreds'],['puluhan','tens']],a:0,ex:[
+  ['Posisi dari kanan: 1 satuan, 2 puluhan, 3 ratusan, 4 ribuan, 5 puluh ribuan.','Positions from the right: 1 ones, 2 tens, 3 hundreds, 4 thousands, 5 ten thousands.'],
+  ['Jadi angka 4 di tempat ribuan.','So the 4 is in the thousands place.']],ans:'ribuan / thousands'},
+ {t:'mc',q:['Nilai angka 9 pada $29.150$ adalah ...','The value of the digit 9 in $29.150$ is ...'],o:['$9.000$','$90.000$','$900$','$90$'],a:0,ex:[
+  ['Angka 9 adalah angka kedua dari kiri → tempat ribuan.','The 9 is the second digit from the left → thousands place.'],
+  ['$9 \\times 1.000 = 9.000$.','$9 \\times 1.000 = 9.000$.']],ans:'$9.000$'},
+ {t:'fill',q:['Angka berapa yang menempati tempat <b>ratusan</b> pada $73.618$?','Which digit is in the <b>hundreds</b> place in $73.618$?'],stem:'{0}',acc:[['6']],ex:[
+  ['Posisi dari kanan: 8 satuan, 1 puluhan, 6 ratusan.','Positions from the right: 8 ones, 1 tens, 6 hundreds.'],
+  ['Jawaban: 6 (nilainya $600$).','Answer: 6 (its value is $600$).']],ans:'6'},
+ {t:'fill',q:['Lengkapi nilai angka 7 pada $73.618$.','Complete the value of the digit 7 in $73.618$.'],stem:'$7 \\times 10.000 =$ {0}',acc:[['70000']],ex:[
+  ['Angka 7 paling kiri pada bilangan 5 angka → puluh ribuan (nilai tempat $10.000$).','The 7 is the leftmost digit of a 5-digit number → ten thousands (place value $10.000$).'],
+  ['$7 \\times 10.000 = 70.000$.','$7 \\times 10.000 = 70.000$.']],ans:'$70.000$'},
+ {t:'tf',q:['Untuk bilangan $80.506$, tentukan benar atau salah.','For the number $80.506$, decide true or false.'],s:[
+  ['Angka 8 bernilai $80.000$.','The digit 8 is worth $80.000$.',true],
+  ['Angka 5 menempati tempat puluhan.','The digit 5 is in the tens place.',false],
+  ['Angka 0 di tempat ribuan bernilai $0$.','The 0 in the thousands place is worth $0$.',true]],ex:[
+  ['Posisi: 8 PR, 0 R, 5 Rt, 0 P, 6 S.','Places: 8 TTh, 0 Th, 5 H, 0 T, 6 O.'],
+  ['$8 \\times 10.000 = 80.000$ → benar. Angka 5 di ratusan (bukan puluhan) → salah. $0 \\times 1.000 = 0$ → benar.','$8 \\times 10.000 = 80.000$ → true. The 5 is in the hundreds (not tens) → false. $0 \\times 1.000 = 0$ → true.']]},
+ {t:'pair',q:['Pada $46.279$, pasangkan setiap angka dengan nilainya.','In $46.279$, match each digit with its value.'],p:[[['Angka 4','Digit 4'],'40.000'],[['Angka 6','Digit 6'],'6.000'],[['Angka 2','Digit 2'],'200'],[['Angka 7','Digit 7'],'70'],[['Angka 9','Digit 9'],'9']],ex:[
+  ['Tempat: 4 PR, 6 R, 2 Rt, 7 P, 9 S.','Places: 4 TTh, 6 Th, 2 H, 7 T, 9 O.'],
+  ['$4 \\times 10.000 = 40.000$; $6 \\times 1.000 = 6.000$; $2 \\times 100 = 200$; $7 \\times 10 = 70$; $9 \\times 1 = 9$.','$4 \\times 10.000 = 40.000$; $6 \\times 1.000 = 6.000$; $2 \\times 100 = 200$; $7 \\times 10 = 70$; $9 \\times 1 = 9$.']]},
+ {t:'cb',q:['Pilih <b>semua</b> bilangan yang angka 3-nya bernilai $300$.','Select <b>all</b> numbers in which the digit 3 is worth $300$.'],o:['$12.345$','$45.312$','$30.124$','$21.003$','$98.376$'],a:[0,1,4],ex:[
+  ['Bernilai $300$ berarti angka 3 di tempat ratusan (angka ketiga dari kanan).','Worth $300$ means the 3 is in the hundreds place (third digit from the right).'],
+  ['Angka ketiga dari kanan: $12.345$ → 3 ✓; $45.312$ → 3 ✓; $30.124$ → 1 ✗; $21.003$ → 0 ✗; $98.376$ → 3 ✓.','Third digit from the right: $12.345$ → 3 ✓; $45.312$ → 3 ✓; $30.124$ → 1 ✗; $21.003$ → 0 ✗; $98.376$ → 3 ✓.']],ans:'$12.345$, $45.312$, $98.376$'},
+ {t:'drag',q:['Seret angka-angka $60.917$ ke tabel nilai tempat.','Drag the digits of $60.917$ into the place value chart.'],stem:pvStem(5),chips:['6','0','9','1','7','8'],sol:['6','0','9','1','7'],ex:[
+  ['Dari kanan: 7 → satuan, 1 → puluhan, 9 → ratusan, 0 → ribuan, 6 → puluh ribuan.','From the right: 7 → ones, 1 → tens, 9 → hundreds, 0 → thousands, 6 → ten thousands.'],
+  ['Kartu 8 tidak dipakai.','Card 8 is not used.']],ans:'6 | 0 | 9 | 1 | 7'},
+ {t:'mc',q:['Berapa selisih nilai kedua angka 5 pada $55.000$?','What is the difference between the values of the two 5s in $55.000$?'],o:['$45.000$','$0$','$50.000$','$5.000$'],a:0,ex:[
+  ['Angka 5 pertama di puluh ribuan: $5 \\times 10.000 = 50.000$.','The first 5 is in the ten thousands: $5 \\times 10.000 = 50.000$.'],
+  ['Angka 5 kedua di ribuan: $5 \\times 1.000 = 5.000$.','The second 5 is in the thousands: $5 \\times 1.000 = 5.000$.'],
+  ['Selisih: $50.000 - 5.000 = 45.000$.','Difference: $50.000 - 5.000 = 45.000$.']],ans:'$45.000$'},
+ {t:'sort',q:['Urutkan nama tempat dari nilai tempat <b>terkecil</b> ke terbesar.','Order the place names from the <b>smallest</b> place value to the largest.'],items:[['Satuan','Ones'],['Puluhan','Tens'],['Ratusan','Hundreds'],['Ribuan','Thousands'],['Puluh ribuan','Ten thousands']],ex:[
+  ['Nilai tempat: satuan $1$, puluhan $10$, ratusan $100$, ribuan $1.000$, puluh ribuan $10.000$.','Place values: ones $1$, tens $10$, hundreds $100$, thousands $1.000$, ten thousands $10.000$.'],
+  ['Setiap langkah dikali 10, jadi urutannya seperti di atas.','Each step multiplies by 10, so the order is as above.']]}
+],
+t4:[
+ {t:'fill',q:['Lengkapi bentuk panjang berikut.','Complete the expanded form below.'],stem:'$64.205 = 60.000 + 4.000\\ +$ {0} $+\\ 5$',acc:[['200']],ex:[
+  ['Nilai tiap angka: 6 → $60.000$, 4 → $4.000$, 2 → $200$, 0 → $0$, 5 → $5$.','Value of each digit: 6 → $60.000$, 4 → $4.000$, 2 → $200$, 0 → $0$, 5 → $5$.'],
+  ['Yang hilang: $2 \\times 100 = 200$.','Missing: $2 \\times 100 = 200$.']],ans:'$200$'},
+ {t:'mc',q:['Bentuk panjang dari $30.708$ adalah ...','The expanded form of $30.708$ is ...'],o:['$30.000 + 700 + 8$','$3.000 + 700 + 8$','$30.000 + 70 + 8$','$30.000 + 700 + 80$'],a:0,ex:[
+  ['Tempat: 3 PR, 0 R, 7 Rt, 0 P, 8 S.','Places: 3 TTh, 0 Th, 7 H, 0 T, 8 O.'],
+  ['Nilai: $30.000$, $0$, $700$, $0$, $8$ → $30.000 + 700 + 8$.','Values: $30.000$, $0$, $700$, $0$, $8$ → $30.000 + 700 + 8$.']],ans:'$30.000 + 700 + 8$'},
+ {t:'fill',q:['Hitung bilangannya.','Work out the number.'],stem:'$8 \\times 10.000 + 2 \\times 1.000 + 5 \\times 10 =$ {0}',acc:[['82050']],ex:[
+  ['$8 \\times 10.000 = 80.000$; $2 \\times 1.000 = 2.000$; $5 \\times 10 = 50$.','$8 \\times 10.000 = 80.000$; $2 \\times 1.000 = 2.000$; $5 \\times 10 = 50$.'],
+  ['Tidak ada ratusan dan satuan → 0. Tabel: 8, 2, 0, 5, 0.','No hundreds and no ones → 0. Chart: 8, 2, 0, 5, 0.'],
+  ['$80.000 + 2.000 + 50 = 82.050$.','$80.000 + 2.000 + 50 = 82.050$.']],ans:'$82.050$'},
+ {t:'tf',q:['Tentukan benar atau salah.','Decide true or false.'],s:[
+  ['$47.090 = 40.000 + 7.000 + 90$','$47.090 = 40.000 + 7.000 + 90$',true],
+  ['$12.300 = 10.000 + 2.000 + 30$','$12.300 = 10.000 + 2.000 + 30$',false],
+  ['$5 \\times 10.000 + 5 \\times 10 = 50.050$','$5 \\times 10.000 + 5 \\times 10 = 50.050$',true]],ex:[
+  ['$40.000 + 7.000 + 90 = 47.090$ → benar.','$40.000 + 7.000 + 90 = 47.090$ → true.'],
+  ['$12.300$: angka 3 di ratusan → $300$, bukan $30$. $10.000 + 2.000 + 30 = 12.030$ → salah.','$12.300$: the 3 is in the hundreds → $300$, not $30$. $10.000 + 2.000 + 30 = 12.030$ → false.'],
+  ['$50.000 + 50 = 50.050$ → benar.','$50.000 + 50 = 50.050$ → true.']]},
+ {t:'pair',q:['Pasangkan bentuk panjang dengan bilangannya.','Match each expanded form with its number.'],p:[['$9 \\times 10.000 + 4 \\times 100$','90.400'],['$9 \\times 1.000 + 4 \\times 100$','9.400'],['$9 \\times 10.000 + 4 \\times 1.000$','94.000'],['$9 \\times 10.000 + 4 \\times 10$','90.040']],ex:[
+  ['$90.000 + 400 = 90.400$; $9.000 + 400 = 9.400$.','$90.000 + 400 = 90.400$; $9.000 + 400 = 9.400$.'],
+  ['$90.000 + 4.000 = 94.000$; $90.000 + 40 = 90.040$.','$90.000 + 4.000 = 94.000$; $90.000 + 40 = 90.040$.']]},
+ {t:'drag',q:['Seret kartu untuk melengkapi bentuk panjang $58.316$.','Drag cards to complete the expanded form of $58.316$.'],stem:'$58.316 =$ {0} $+$ {1} $+\\ 300\\ +$ {2} $+\\ 6$',chips:['50.000','8.000','10','800','5.000','100'],sol:['50.000','8.000','10'],ex:[
+  ['Tempat: 5 PR → $50.000$; 8 R → $8.000$; 3 Rt → $300$; 1 P → $10$; 6 S → $6$.','Places: 5 TTh → $50.000$; 8 Th → $8.000$; 3 H → $300$; 1 T → $10$; 6 O → $6$.'],
+  ['Urutan kotak: $50.000$, $8.000$, $10$.','Boxes in order: $50.000$, $8.000$, $10$.']],ans:'$50.000$ ; $8.000$ ; $10$'},
+ {t:'cb',q:['Pilih <b>semua</b> bentuk yang sama dengan $25.040$.','Select <b>all</b> forms equal to $25.040$.'],o:['$20.000 + 5.000 + 40$','$2 \\times 10.000 + 5 \\times 1.000 + 4 \\times 10$','$25.000 + 40$','$20.000 + 5.000 + 400$','$2 \\times 10.000 + 5 \\times 100 + 4 \\times 10$'],a:[0,1,2],ex:[
+  ['$20.000 + 5.000 + 40 = 25.040$ ✓.','$20.000 + 5.000 + 40 = 25.040$ ✓.'],
+  ['$2 \\times 10.000 + 5 \\times 1.000 + 4 \\times 10 = 20.000 + 5.000 + 40 = 25.040$ ✓. $25.000 + 40 = 25.040$ ✓.','$2 \\times 10.000 + 5 \\times 1.000 + 4 \\times 10 = 20.000 + 5.000 + 40 = 25.040$ ✓. $25.000 + 40 = 25.040$ ✓.'],
+  ['$20.000 + 5.000 + 400 = 25.400$ ✗. $20.000 + 500 + 40 = 20.540$ ✗.','$20.000 + 5.000 + 400 = 25.400$ ✗. $20.000 + 500 + 40 = 20.540$ ✗.']],ans:'3 bentuk pertama / the first 3 forms'},
+ {t:'mc',q:['Dari kartu angka 7, 0, 3, 9, 5 (masing-masing dipakai sekali), bilangan 5 angka <b>terbesar</b> adalah ...','Using digit cards 7, 0, 3, 9, 5 (each used once), the <b>greatest</b> 5-digit number is ...'],o:['$97.530$','$90.357$','$97.503$','$59.730$'],a:0,ex:[
+  ['Supaya terbesar, angka terbesar ditaruh di tempat dengan nilai terbesar (paling kiri).','To make it greatest, put the largest digit in the place with the greatest value (leftmost).'],
+  ['Urutkan angka dari besar ke kecil: 9, 7, 5, 3, 0.','Order the digits from largest to smallest: 9, 7, 5, 3, 0.'],
+  ['Jawaban: $97.530$.','Answer: $97.530$.']],ans:'$97.530$'},
+ {t:'fill',q:['Dari kartu yang sama (7, 0, 3, 9, 5), tulis bilangan 5 angka <b>terkecil</b>. Angka pertama tidak boleh 0.','From the same cards (7, 0, 3, 9, 5), write the <b>smallest</b> 5-digit number. The first digit cannot be 0.'],stem:'{0}',acc:[['30579']],ex:[
+  ['Urutkan dari kecil ke besar: 0, 3, 5, 7, 9.','Order from smallest to largest: 0, 3, 5, 7, 9.'],
+  ['Angka pertama tidak boleh 0, jadi pakai angka bukan nol terkecil, yaitu 3.','The first digit cannot be 0, so use the smallest non-zero digit, 3.'],
+  ['Sisanya urut dari kecil: 0, 5, 7, 9 → $30.579$.','The rest in increasing order: 0, 5, 7, 9 → $30.579$.']],ans:'$30.579$'},
+ {t:'sort',q:['Urutkan bentuk panjang berikut dari nilai yang terkecil ke yang terbesar.','Order these expanded forms from the smallest value to the largest.'],items:['$4.000 + 900$','$40.000 + 9$','$40.000 + 90$','$40.000 + 900 + 9$'],ex:[
+  ['Hitung bilangannya: $4.900$, $40.009$, $40.090$, $40.909$.','Work out the numbers: $4.900$, $40.009$, $40.090$, $40.909$.'],
+  ['$4.900$ hanya 4 angka → terkecil.','$4.900$ has only 4 digits → smallest.'],
+  ['Sisanya: bandingkan ratusan dan puluhan: $40.009 &lt; 40.090 &lt; 40.909$.','The rest: compare hundreds and tens: $40.009 &lt; 40.090 &lt; 40.909$.']]}
+],
+t5:[
+ {t:'mc',q:['Perpustakaan sekolah memiliki tiga puluh dua ribu empat ratus enam buku. Lambang bilangannya adalah ...','A school library has “tiga puluh dua ribu empat ratus enam” (thirty-two thousand four hundred six) books. Its numeral is ...'],o:['$32.406$','$32.460$','$3.246$','$32.046$'],a:0,ex:[
+  ['“tiga puluh dua” ribu → $32$; “empat ratus enam” → $406$.','“tiga puluh dua” thousand → $32$; “empat ratus enam” → $406$.'],
+  ['Gabungkan: $32.406$.','Join: $32.406$.']],ans:'$32.406$'},
+ {t:'fill',q:['Penonton sebuah konser ada $48.750$ orang. Berapa nilai angka 8?','A concert has $48.750$ people in the audience. What is the value of the digit 8?'],stem:'{0}',acc:[['8000']],ex:[
+  ['Posisi: 4 PR, 8 R, 7 Rt, 5 P, 0 S.','Places: 4 TTh, 8 Th, 7 H, 5 T, 0 O.'],
+  ['$8 \\times 1.000 = 8.000$.','$8 \\times 1.000 = 8.000$.']],ans:'$8.000$'},
+ {t:'sort',q:['Jumlah penduduk empat desa. Urutkan dari yang <b>terbanyak</b>.','The populations of four villages. Order them from the <b>largest</b>.'],items:[['Desa A: $25.430$','Village A: $25.430$'],['Desa D: $25.403$','Village D: $25.403$'],['Desa B: $25.340$','Village B: $25.340$'],['Desa C: $24.530$','Village C: $24.530$']],ex:[
+  ['Puluh ribuan semua 2. Ribuan: C punya 4, lainnya 5 → C paling sedikit.','All ten thousands are 2. Thousands: C has 4, the others 5 → C is the smallest.'],
+  ['A, D, B: ratusan 4, 4, 3 → B lebih kecil dari A dan D.','A, D, B: hundreds 4, 4, 3 → B is smaller than A and D.'],
+  ['A vs D: puluhan $3 &gt; 0$ → A lebih banyak. Urutan: A, D, B, C.','A vs D: tens $3 &gt; 0$ → A is larger. Order: A, D, B, C.']]},
+ {t:'tf',q:['Tentukan benar atau salah.','Decide true or false.'],s:[
+  ['Rp $100.000$ sama dengan 10 lembar Rp $10.000$.','Rp $100.000$ equals 10 notes of Rp $10.000$.',true],
+  ['Rp $100.000$ sama dengan 100 koin Rp $100$.','Rp $100.000$ equals 100 coins of Rp $100$.',false],
+  ['$99.999 + 1 = 100.000$','$99.999 + 1 = 100.000$',true]],ex:[
+  ['$10 \\times 10.000 = 100.000$ → benar.','$10 \\times 10.000 = 100.000$ → true.'],
+  ['$100 \\times 100 = 10.000$, bukan $100.000$ → salah. (Perlu $1.000$ koin.)','$100 \\times 100 = 10.000$, not $100.000$ → false. (You would need $1.000$ coins.)'],
+  ['Bilangan sesudah $99.999$ adalah $100.000$ → benar.','The number after $99.999$ is $100.000$ → true.']]},
+ {t:'cb',q:['Pilih <b>semua</b> bilangan yang berada di antara $60.000$ dan $70.000$ <b>dan</b> angka ratusannya 5.','Select <b>all</b> numbers that are between $60.000$ and $70.000$ <b>and</b> have 5 in the hundreds place.'],o:['$65.512$','$60.500$','$70.500$','$56.500$','$69.050$'],a:[0,1],ex:[
+  ['Di antara $60.000$ dan $70.000$ → angka puluh ribuan harus 6. Gugur: $70.500$ (7) dan $56.500$ (5).','Between $60.000$ and $70.000$ → the ten thousands digit must be 6. Out: $70.500$ (7) and $56.500$ (5).'],
+  ['Cek ratusan (angka ketiga dari kanan): $65.512$ → 5 ✓; $60.500$ → 5 ✓; $69.050$ → 0 ✗.','Check the hundreds (third digit from the right): $65.512$ → 5 ✓; $60.500$ → 5 ✓; $69.050$ → 0 ✗.']],ans:'$65.512$, $60.500$'},
+ {t:'fill',q:['Bilangan berapakah yang $1.000$ lebih dari $39.250$?','What number is $1.000$ more than $39.250$?'],stem:'{0}',acc:[['40250']],ex:[
+  ['Menambah $1.000$ menambah angka ribuan sebanyak 1: ribuan 9 + 1 = 10.','Adding $1.000$ adds 1 to the thousands digit: thousands 9 + 1 = 10.'],
+  ['10 ribuan = 1 puluh ribuan, jadi ribuan menjadi 0 dan puluh ribuan naik dari 3 ke 4.','10 thousands = 1 ten thousand, so the thousands becomes 0 and the ten thousands goes from 3 to 4.'],
+  ['$39.250 + 1.000 = 40.250$.','$39.250 + 1.000 = 40.250$.']],ans:'$40.250$'},
+ {t:'mc',q:['Bilangan yang $10.000$ kurang dari $52.817$ adalah ...','The number that is $10.000$ less than $52.817$ is ...'],o:['$42.817$','$51.817$','$52.807$','$52.717$'],a:0,ex:[
+  ['Mengurangi $10.000$ hanya mengubah angka puluh ribuan: $5 - 1 = 4$.','Subtracting $10.000$ changes only the ten thousands digit: $5 - 1 = 4$.'],
+  ['$52.817 - 10.000 = 42.817$.','$52.817 - 10.000 = 42.817$.']],ans:'$42.817$'},
+ {t:'pair',q:['Pasangkan bacaan bahasa Inggris dengan bacaan bahasa Indonesia.','Match each English reading with its Indonesian reading.'],p:[['thirty thousand','tiga puluh ribu'],['thirteen thousand','tiga belas ribu'],['three thousand thirty','tiga ribu tiga puluh'],['thirty-three thousand','tiga puluh tiga ribu']],ex:[
+  ['thirty = tiga puluh ($30$); thirteen = tiga belas ($13$); thirty-three = tiga puluh tiga ($33$).','thirty = tiga puluh ($30$); thirteen = tiga belas ($13$); thirty-three = tiga puluh tiga ($33$).'],
+  ['Lambangnya: $30.000$, $13.000$, $3.030$, $33.000$.','Numerals: $30.000$, $13.000$, $3.030$, $33.000$.']]},
+ {t:'drag',q:['Garis bilangan ini meloncat $10.000$ setiap langkah. Seret bilangan yang tepat ke kotak kosong.','This number line jumps by $10.000$ at each step. Drag the correct numbers into the empty boxes.'],stem:nlStem(),chips:['20.000','40.000','60.000','35.000','15.000'],sol:['20.000','40.000','60.000'],ex:[
+  ['Mulai $10.000$, tambah $10.000$ setiap langkah.','Start at $10.000$ and add $10.000$ each step.'],
+  ['$10.000 + 10.000 = 20.000$; $30.000 + 10.000 = 40.000$; $50.000 + 10.000 = 60.000$.','$10.000 + 10.000 = 20.000$; $30.000 + 10.000 = 40.000$; $50.000 + 10.000 = 60.000$.']],ans:'$20.000$ ; $40.000$ ; $60.000$'},
+ {t:'fill',q:['Teka-teki: Aku bilangan 5 angka. Angka puluh ribuanku 4. Angka ribuanku dua kali angka puluh ribuanku. Angka ratusanku 0. Angka puluhan dan satuanku sama-sama 3. Siapakah aku?','Riddle: I am a 5-digit number. My ten thousands digit is 4. My thousands digit is twice my ten thousands digit. My hundreds digit is 0. My tens and ones digits are both 3. Who am I?'],stem:'{0}',acc:[['48033']],ex:[
+  ['PR = 4. R = $2 \\times 4 = 8$. Rt = 0. P = 3. S = 3.','TTh = 4. Th = $2 \\times 4 = 8$. H = 0. T = 3. O = 3.'],
+  ['Bilangannya $48.033$ (empat puluh delapan ribu tiga puluh tiga).','The number is $48.033$ (forty-eight thousand thirty-three).']],ans:'$48.033$'}
+]};
+
+/* ---------- ENGINE ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=x=>Array.isArray(x)?`${x[0]}<span class="en">${x[1]}</span>`:x;
+const norm=s=>String(s).toLowerCase().replace(/[\s.,]/g,'');
+const KX={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
+const math=el=>{try{if(window.renderMathInElement)renderMathInElement(el,KX)}catch(e){}};
+const TYPE={mc:['Pilihan ganda','Multiple choice'],cb:['Pilih semua yang benar','Select all that apply'],fill:['Isian','Fill in the blank'],tf:['Benar atau Salah','True or False'],sort:['Mengurutkan','Sorting'],pair:['Menjodohkan','Matching'],drag:['Seret & Lepas','Drag & Drop']};
+const Q={},ST={};
+
+function body(q,id){
+  if(q.t==='mc'||q.t==='cb'){const ty=q.t==='mc'?'radio':'checkbox';return `<div class="opts">${shuf(q.o.map((_,i)=>i)).map(i=>`<label class="opt"><input type="${ty}" name="${id}" value="${i}"><span>${B(q.o[i])}</span></label>`).join('')}</div>`}
+  if(q.t==='fill')return `<p class="hint">Ketik jawabanmu di kotak. <i>Type your answer in the box.</i></p><div class="stem">${q.stem.replace(/\{(\d+)\}/g,(m,k)=>`<input class="blank" data-k="${k}" aria-label="isian ${+k+1}" autocomplete="off" spellcheck="false">`)}</div>`;
+  if(q.t==='tf')return `<div class="tf">${shuf(q.s.map((_,i)=>i)).map(i=>`<div class="tfr" data-i="${i}"><div>${B(q.s[i].slice(0,2))}</div><div class="tfb"><label><input type="radio" name="${id}-${i}" value="1"><span>Benar <i>True</i></span></label><label><input type="radio" name="${id}-${i}" value="0"><span>Salah <i>False</i></span></label></div></div>`).join('')}</div>`;
+  if(q.t==='sort'){let o;do{o=shuf(q.items.map((_,i)=>i))}while(o.every((v,i)=>v===i));return `<p class="hint">Seret kartu atau pakai tombol ▲ ▼ untuk mengubah urutan. <i>Drag the cards or use the ▲ ▼ buttons to change the order.</i></p><ol class="sl">${o.map(i=>`<li draggable="true" data-i="${i}"><span class="grip" aria-hidden="true">⋮⋮</span><span class="it">${B(q.items[i])}</span><span class="mv"><button type="button" class="up" aria-label="Naik / Up">▲</button><button type="button" class="dn" aria-label="Turun / Down">▼</button></span></li>`).join('')}</ol>`}
+  if(q.t==='pair'){const R=shuf(q.p.map((_,i)=>i)),txt=r=>Array.isArray(r)?r[0]+' / '+r[1]:r;return `<p class="hint">Pilih pasangan yang tepat dari menu. <i>Choose the correct match from the menu.</i></p><div class="pr">${shuf(q.p.map((_,i)=>i)).map(i=>`<div class="prr" data-i="${i}"><div class="pl">${B(q.p[i][0])}</div><span class="arrow">→</span><select aria-label="pasangan / match"><option value="">— pilih / choose —</option>${R.map(j=>`<option value="${j}">${esc(txt(q.p[j][1]))}</option>`).join('')}</select></div>`).join('')}</div>`}
+  if(q.t==='drag')return `<p class="hint">Ketuk kartu, lalu ketuk kotak (atau seret kartu ke kotak). Ketuk kartu di kotak untuk mengembalikannya. <i>Tap a card, then tap a box (or drag the card into the box). Tap a card in a box to send it back.</i></p><div class="stem">${q.stem.replace(/\{(\d+)\}/g,(m,k)=>`<span class="slot" data-k="${k}" tabindex="0" role="button" aria-label="kotak ${+k+1}"></span>`)}</div><div class="bank">${shuf(q.chips.map((_,i)=>i)).map(i=>`<button type="button" class="chip" draggable="true" data-v="${esc(q.chips[i])}">${esc(q.chips[i])}</button>`).join('')}</div>`;
+  return '';
+}
+function answerLine(q){
+  let a=q.ans;
+  if(!a){
+    if(q.t==='tf')a=[q.s.map((s,i)=>`(${i+1}) ${s[2]?'Benar':'Salah'}`).join(' &nbsp; '),q.s.map((s,i)=>`(${i+1}) ${s[2]?'True':'False'}`).join(' &nbsp; ')];
+    else if(q.t==='sort')a=q.items.map(x=>Array.isArray(x)?x[0]:x).join(' → ');
+    else if(q.t==='pair')a=q.p.map(p=>`${Array.isArray(p[0])?p[0][0]:p[0]} → ${Array.isArray(p[1])?p[1][0]:p[1]}`).join('; ');
+  }
+  return `<div class="ans">Jawaban <i>Answer</i>: ${B(a)}</div>`;
+}
+function card(q,id,n){
+  Q[id]=q;const fig=q.fig?`<div class="fig sm">${q.fig()}</div>`:'';
+  return `<article class="q" id="${id}"><header><span class="qn">${n}</span><span class="qt">${TYPE[q.t][0]} / <i>${TYPE[q.t][1]}</i></span></header><div class="qq">${B(q.q)}</div>${fig}<div class="qb">${body(q,id)}</div><div class="qa"><button type="button" class="chk">Periksa <i>Check</i></button><button type="button" class="rst">Ulangi &amp; acak <i>Retry &amp; shuffle</i></button><div class="fb" aria-live="polite"></div></div><details class="sol"><summary>Pembahasan <i>/ Solution</i></summary><ol>${q.ex.map(e=>`<li>${B(e)}</li>`).join('')}</ol>${answerLine(q)}</details></article>`;
+}
+function renderSet(k){const box=$(`.qs[data-set="${k}"]`);if(!box)return;box.innerHTML=D[k].map((q,i)=>card(q,`${k}-${i+1}`,i+1)).join('');math(box)}
+function score(k){const n=D[k].length,ok=Object.keys(ST).filter(x=>x.startsWith(k+'-')&&ST[x]).length,txt=`${ok}/${n}`;$$(`[data-score="${k}"]`).forEach(e=>e.textContent=txt);$$(`[data-sscore="${k}"]`).forEach(e=>e.textContent=`Skor / Score: ${txt}`)}
+
+function check(art){
+  const q=Q[art.id];let ok=true,miss=false;
+  const mark=(el,g)=>{el.classList.remove('ok','bad');el.classList.add(g?'ok':'bad');if(!g)ok=false};
+  $$('.ok,.bad',art).forEach(e=>e.classList.remove('ok','bad'));
+  if(q.t==='mc'){const c=$('input:checked',art);if(!c)miss=true;else mark(c.closest('.opt'),+c.value===q.a)}
+  else if(q.t==='cb'){const c=$$('input:checked',art);if(!c.length)miss=true;else{$$('.opt',art).forEach(l=>{const inp=$('input',l),i=+inp.value,sh=q.a.includes(i);if(inp.checked)mark(l,sh);else if(sh)ok=false})}}
+  else if(q.t==='fill'){$$('.blank',art).forEach(inp=>{if(!inp.value.trim()){miss=true;return}const acc=q.acc[+inp.dataset.k];mark(inp,acc.some(a=>norm(a)===norm(inp.value)))})}
+  else if(q.t==='tf'){$$('.tfr',art).forEach(r=>{const c=$('input:checked',r);if(!c){miss=true;return}mark(r,(c.value==='1')===q.s[+r.dataset.i][2])})}
+  else if(q.t==='sort'){$$('ol.sl li',art).forEach((li,i)=>mark(li,+li.dataset.i===i))}
+  else if(q.t==='pair'){$$('.prr',art).forEach(r=>{const s=$('select',r);if(s.value===''){miss=true;return}mark(r,s.value===r.dataset.i)})}
+  else if(q.t==='drag'){$$('.slot',art).forEach(s=>{const c=$('.chip',s);if(!c){miss=true;return}mark(s,c.dataset.v===q.sol[+s.dataset.k])})}
+  const fb=$('.fb',art);fb.classList.remove('good','no');
+  if(miss){fb.innerHTML='Jawab semua bagian terlebih dahulu. <i>Answer every part first.</i>';fb.classList.add('no');return}
+  if(ok){fb.innerHTML='Benar! Kerja bagus. <i>Correct! Well done.</i>';fb.classList.add('good')}
+  else{fb.innerHTML='Belum tepat. Perbaiki bagian yang merah atau buka Pembahasan. <i>Not quite. Fix the red parts or open the Solution.</i>';fb.classList.add('no')}
+  ST[art.id]=ok;score(art.id.replace(/-\d+$/,''));
+}
+function retry(art){const id=art.id,k=id.replace(/-\d+$/,''),n=+id.split('-').pop();const t=document.createElement('div');t.innerHTML=card(Q[id],id,n);const neu=t.firstElementChild;art.replaceWith(neu);math(neu);delete ST[id];score(k)}
+
+/* interactions */
+let selChip=null,dragEl=null;
+const bankOf=el=>$('.bank',el.closest('.q'));
+function place(chip,slot){if(!chip||!slot||chip.closest('.q')!==slot.closest('.q'))return;const old=$('.chip',slot);if(old&&old!==chip)bankOf(slot).appendChild(old);slot.appendChild(chip);chip.classList.remove('sel');selChip=null}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const chk=t.closest('.chk');if(chk){check(chk.closest('.q'));return}
+  const rst=t.closest('.rst');if(rst){retry(rst.closest('.q'));return}
+  const up=t.closest('.up,.dn');if(up){const li=up.closest('li');if(up.classList.contains('up')){if(li.previousElementSibling)li.parentNode.insertBefore(li,li.previousElementSibling)}else if(li.nextElementSibling)li.parentNode.insertBefore(li.nextElementSibling,li);up.focus();return}
+  const chip=t.closest('.chip');
+  if(chip){if(chip.parentElement.classList.contains('slot')){bankOf(chip).appendChild(chip);return}if(selChip===chip){chip.classList.remove('sel');selChip=null;return}if(selChip)selChip.classList.remove('sel');selChip=chip;chip.classList.add('sel');return}
+  const slot=t.closest('.slot');if(slot&&selChip){place(selChip,slot);return}
+});
+document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.slot');if(s&&(e.key==='Enter'||e.key===' ')&&selChip){e.preventDefault();place(selChip,s)}});
+document.addEventListener('dragstart',e=>{const el=e.target.closest&&e.target.closest('.chip,ol.sl li');if(!el)return;dragEl=el;el.classList.add('dragging');try{e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move'}catch(_){}});
+document.addEventListener('dragend',()=>{if(dragEl)dragEl.classList.remove('dragging');dragEl=null;$$('.slot.hot').forEach(s=>s.classList.remove('hot'))});
+document.addEventListener('dragover',e=>{
+  if(!dragEl)return;
+  if(dragEl.matches('.chip')){const s=e.target.closest('.slot,.bank');if(s&&s.closest('.q')===dragEl.closest('.q')){e.preventDefault();if(s.classList.contains('slot'))s.classList.add('hot')}}
+  else{const li=e.target.closest('ol.sl li');if(li&&li!==dragEl&&li.parentNode===dragEl.parentNode){e.preventDefault();const r=li.getBoundingClientRect();li.parentNode.insertBefore(dragEl,e.clientY>r.top+r.height/2?li.nextSibling:li)}else if(e.target.closest('ol.sl')===dragEl.parentNode)e.preventDefault()}
+});
+document.addEventListener('dragleave',e=>{const s=e.target.closest&&e.target.closest('.slot');if(s)s.classList.remove('hot')});
+document.addEventListener('drop',e=>{if(!dragEl)return;e.preventDefault();if(dragEl.matches('.chip')){const s=e.target.closest('.slot');if(s)place(dragEl,s);else{const b=e.target.closest('.bank');if(b&&b.closest('.q')===dragEl.closest('.q'))b.appendChild(dragEl)}$$('.slot.hot').forEach(x=>x.classList.remove('hot'))}});
+
+/* figures in static content */
+$$('[data-fig]').forEach(el=>{const f=el.dataset.fig,n=+el.dataset.n;el.innerHTML=f==='pv'?figPV(n,+el.dataset.c||5):f==='abacus'?figAbacus(n):f==='money'?figMoney(el.dataset.m):f==='cards'?figCards(n):''});
+$('#digitRow').innerHTML=[0,1,2,3,4,5,6,7,8,9].map(d=>`<span style="background:${PV[d%5].c}">${d}</span>`).join('');
+
+/* routing */
+const ids=$$('section.sec').map(s=>s.id);
+function show(){const h=location.hash.slice(1),id=ids.includes(h)?h:'warmup';$$('section.sec').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav.side a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const nv=a.parentElement;nv.scrollLeft=a.offsetLeft-nv.clientWidth/2+a.clientWidth/2}});window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);
+
+/* modal */
+const md=$('#rules');
+$('#openRules').addEventListener('click',()=>{md.classList.add('open');$('#closeRules').focus()});
+$('#closeRules').addEventListener('click',()=>md.classList.remove('open'));
+md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('open')});
+
+/* init */
+math(document.getElementById('main'));
+Object.keys(D).forEach(k=>{renderSet(k);score(k)});
+show();
+}
+</script>
+</body>
+</html>
